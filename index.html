@@ -79,7 +79,7 @@ button:active{transform:scale(.97)}
 .bar{height:2px;background:var(--line);margin-top:7px;position:relative;overflow:hidden}
 .bar b{position:absolute;inset:0 auto 0 0;background:var(--ember);width:0;transition:width .7s var(--eo)}
 .s .df{font-size:10.5px;color:var(--mute);margin-top:6px;line-height:1.45}
-@media (max-height:1020px) and (min-width:901px){.s .df{display:none}#src .s:hover .df{display:block}}
+@media (min-width:901px){.lang{margin-right:-8px}#src .s{position:relative}#src:not(.dfon) .s .df{display:none}#src:not(.dfon) .s:hover .df{display:block;position:absolute;right:calc(100% + 18px);top:8px;width:250px;margin:0;padding:10px 12px;background:rgba(6,7,9,.95);border:1px solid #2a2b2f;color:var(--ink);text-shadow:none;z-index:5}}
 .s.hf .bar{display:none}
 #head.settle #read,#head.settle #theory,#head.settle #hist{opacity:0}#read,#theory,#hist{transition:opacity .5s}
 #theory{margin-top:clamp(14px,2vw,22px);max-width:36ch;padding-top:12px;border-top:1px solid var(--line)}
@@ -902,8 +902,12 @@ function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);C.aspect=w
   $('#scrimT').style.height=(top+30)+'px';$('#scrimB').style.height=(h-bot+30)+'px';
   oy=h/2-(top+bot)/2;
   if(!userZoom){const t=.384,a=w/h;tdist=Math.min(11,Math.max(5.7,h/(gh/2.7)/2/t,2.05/(t*a)));}}
- C.setViewOffset(w,h,w>900?-w*.06:0,oy,w,h);C.updateProjectionMatrix();U.px.value=R.getPixelRatio()*(Math.min(w,h)/900+.4)}
-function fitLeft(){const ids=['web','readTr','read','hist','theory'].map(i=>document.getElementById(i));ids.forEach(e=>e&&e.classList.remove('fx'));
+ let ox=0;if(w>900){const hl=$('#head').getBoundingClientRect().right+12,sr=$('#src').getBoundingClientRect().left-12,hg=Math.max(200,(sr-hl)/2);ox=w/2-(hl+sr)/2;if(!userZoom)tdist=Math.min(11,Math.max(5.7,2.15*(w/2)/(.384*(w/h)*hg)))}
+ C.setViewOffset(w,h,ox,oy,w,h);C.updateProjectionMatrix();U.px.value=R.getPixelRatio()*(Math.min(w,h)/900+.4)}
+let OBST=[];function fitRight(){if(innerWidth<=900){OBST=[];return}const s=$('#src'),f=$('#foot').getBoundingClientRect().top-14,opt=[$('#s-hf'),$('#s-ai')];s.classList.add('dfon');opt.forEach(e=>e&&e.classList.remove('fx'));const over=()=>s.getBoundingClientRect().bottom>f;if(over())s.classList.remove('dfon');for(const e of opt){if(!over())break;e&&e.classList.add('fx')}
+ const L=[s,$('#foot'),$('#feed'),...$('#head').children];OBST=L.filter(e=>e&&e.offsetParent!==null&&!e.hidden).map(e=>e.getBoundingClientRect()).filter(r=>r.width>2&&r.height>2)}
+function hitO(x,y,w,h){for(const r of OBST)if(x<r.right+6&&x+w>r.left-6&&y<r.bottom+4&&y+h>r.top-4)return true;return false}
+function fitLeft(){fitRight();const ids=['web','readTr','read','hist','theory'].map(i=>document.getElementById(i));ids.forEach(e=>e&&e.classList.remove('fx'));
  if(innerWidth<=900)return;const f=$('#foot').getBoundingClientRect().top-18;
  for(const e of ids){if($('#head').getBoundingClientRect().bottom<=f)break;e&&e.classList.add('fx')}}
 setInterval(fitLeft,1500);addEventListener('resize',fitLeft);
@@ -942,7 +946,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')$('#shp').classList.remove('o
 function toggleFs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>{})}
 if(document.fullscreenEnabled){$('#fsBtn').hidden=false;$('#fsBtn').onclick=toggleFs}
 function fsLabel(){const on=!!document.fullscreenElement;$('#fsBtn span').textContent=st(on?'fsx':'fs');$('#fsBtn').setAttribute('aria-label',st(on?'fsx':'fs'));$('#shBtn span').textContent=st('share');$('#shBtn').setAttribute('aria-label',st('share'))}
-document.addEventListener('fullscreenchange',fsLabel);document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',fsLabel));fsLabel();
+document.addEventListener('fullscreenchange',()=>{fsLabel();setTimeout(()=>{size();fitLeft()},120)});document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',fsLabel));fsLabel();
 
 new MutationObserver(()=>requestAnimationFrame(fitLeft)).observe($('#head'),{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
 {const ro=new ResizeObserver(size);ro.observe(document.body);ro.observe($('#head'));ro.observe($('#src'));}size();
@@ -962,9 +966,9 @@ function frame(now){
  G.updateMatrixWorld();
  for(const k in HUB){tmp.copy(HUB[k]);tmp.y+=.95;tmp.applyMatrix4(G.matrixWorld).project(C);const el=hubEls[k];
   const hx=Math.min(innerWidth-(el.offsetWidth||60)-8,Math.max(8,(tmp.x*.5+.5)*innerWidth-30)),hy=(-tmp.y*.5+.5)*innerHeight;
-  el.style.transform=`translate(${hx}px,${hy}px)`;el.style.opacity=tmp.z<1&&hy>BAND[0]&&hy<BAND[1]-12&&(k!=='ai'||crawlers.length)&&(k!=='x'||xn)?1:0}
+  el.style.transform=`translate(${hx}px,${hy}px)`;el.style.opacity=tmp.z<1&&hy>BAND[0]&&hy<BAND[1]-12&&(k!=='ai'||crawlers.length)&&(k!=='x'||xn)&&!hitO(hx,hy,el.offsetWidth,el.offsetHeight)?1:0}
  for(const c of crawlers){const q=cluster('ai',c.name);tmp.set(q.x,q.y+.08,q.z).applyMatrix4(G.matrixWorld).project(C);
-  c.el.style.transform=`translate(${(tmp.x*.5+.5)*innerWidth+6}px,${(-tmp.y*.5+.5)*innerHeight-8}px)`;const cy=(-tmp.y*.5+.5)*innerHeight;c.el.style.opacity=tmp.z<1&&cy>BAND[0]&&cy<BAND[1]-12?.95:0}
+  c.el.style.transform=`translate(${(tmp.x*.5+.5)*innerWidth+6}px,${(-tmp.y*.5+.5)*innerHeight-8}px)`;const cy=(-tmp.y*.5+.5)*innerHeight,cx=(tmp.x*.5+.5)*innerWidth+6;c.el.style.opacity=tmp.z<1&&cy>BAND[0]&&cy<BAND[1]-12&&!hitO(cx,cy-8,c.el.offsetWidth,c.el.offsetHeight)?.95:0}
  if(!window.__still)requestAnimationFrame(frame);
 }
 window.__frame=frame;
