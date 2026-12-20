@@ -1,0 +1,19 @@
+# Dead Internet Theory · Live
+
+> A live, open-data observatory of the "dead internet theory". It measures what share of public internet activity is made by machines right now, from real event streams, and explains what the theory claims and which parts hold up.
+
+The headline number is "at least X%": the equal-weight mean of the machine share across open networks (Wikipedia/Wikidata edits, Bluesky posts, GitHub events, Nostr notes, Lemmy posts) in the last 60 seconds, measured in the visitor's browser. It is a lower bound: only machines that identify themselves or behave mechanically (bot flags, very high posting cadence, the same text from several accounts) are counted. It does not measure all web traffic or all AI-written content.
+
+## Pages
+- [Live observatory](https://deadinternettheory.live/): the 3D network, the live headline and per-network panels. English by default, Portuguese available.
+
+## Data
+- [Hourly history](https://deadinternettheory.live/data/history.json): 5-minute samples every hour, per network, with sample sizes and quality gates.
+- [Cloudflare Radar snapshot](https://deadinternettheory.live/data/radar.json): bot share of web requests and top AI crawlers, refreshed hourly (Cloudflare Radar data, CC BY-NC 4.0).
+
+## Method and sources
+- Wikimedia EventStreams, Bluesky Jetstream, GitHub public events API, Nostr relays, Lemmy API, Hugging Face API, Wikimedia pageviews API, Cloudflare Radar.
+- Source code: https://github.com/vinimrdi/deadinternet
+
+## Context
+- The dead internet theory: https://en.wikipedia.org/wiki/Dead_Internet_theory (Wikidata Q108370415). It began on the Agora Road forum in January 2021 and reached the mainstream through The Atlantic in August 2021.
