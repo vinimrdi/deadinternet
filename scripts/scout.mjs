@@ -8,7 +8,7 @@ const GH = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
 const REPO = process.env.GITHUB_REPOSITORY || 'vinimrdi/deadinternet';
 const DRY = !!process.env.DRY_RUN;
 const UA = 'deadinternettheory.live scout (https://deadinternettheory.live)';
-const HARD_STOP = Date.now() + 12 * 60000; // budget exit
+const HARD_STOP = Date.now() + 14 * 60000; // budget exit
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const day = d => new Date(Date.now() - d * 864e5).toISOString().slice(0, 10);
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
@@ -19,9 +19,11 @@ async function getJSON(url, opt = {}) {
   return { json: await r.json(), headers: r.headers };
 }
 const ghHeaders = { Accept: 'application/vnd.github+json', ...(GH ? { Authorization: `Bearer ${GH}` } : {}) };
+// Search runs without the token: the Actions token only sees this repository, so public search counts come back 0.
+const pubHeaders = { Accept: 'application/vnd.github+json' };
 async function ghSearch(kind, q) {
   for (let i = 0; i < 4; i++) {
-    try { return (await getJSON(`https://api.github.com/search/${kind}?per_page=10&q=${encodeURIComponent(q)}`, { headers: ghHeaders })).json; }
+    try { return (await getJSON(`https://api.github.com/search/${kind}?per_page=10&q=${encodeURIComponent(q)}`, { headers: pubHeaders })).json; }
     catch (e) { if (!/403|429/.test(e.message)) throw e; log('rate limit, waiting 65 s'); await sleep(65000); }
   }
   throw new Error('search rate limit');
@@ -39,7 +41,7 @@ async function agentPrefixes() {
     if (Date.now() > HARD_STOP) break;
     const j = await ghSearch('issues', `is:pr created:${d} head:${p}`);
     out.push({ prefix: p, prs: j.total_count });
-    await sleep(2300);
+    await sleep(6500);
   }
   const base = await ghSearch('issues', `is:pr created:${d} head:claude/`);
   return { date: d, known: KNOWN, reference_claude: base.total_count, found: out.filter(x => x.prs >= 500).sort((a, b) => b.prs - a.prs), all: out };
@@ -83,7 +85,7 @@ async function newRepos() {
     if (Date.now() > HARD_STOP) break;
     const j = await ghSearch('repositories', `${q} created:>${d} stars:>=15`);
     for (const r of j.items || []) out.push({ repo: r.full_name, stars: r.stargazers_count, about: (r.description || '').slice(0, 140) });
-    await sleep(2300);
+    await sleep(6500);
   }
   return [...new Map(out.map(r => [r.repo, r])).values()].sort((a, b) => b.stars - a.stars).slice(0, 10);
 }
@@ -109,12 +111,12 @@ async function health() {
 // 6. Optional summary in plain Portuguese by GitHub Models (free inside Actions). Never a source of numbers.
 async function summarize(found) {
   if (!GH) return null;
-  try {
+  for (const model of [process.env.SCOUT_MODEL || 'openai/gpt-4.1-mini', 'openai/gpt-4o-mini']) try {
     const r = await fetch('https://models.github.ai/inference/chat/completions', {
       method: 'POST',
-      headers: { Authorization: `Bearer ${GH}`, 'Content-Type': 'application/json' },
+      headers: { Authorization: `Bearer ${GH}`, 'Content-Type': 'application/json', Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' },
       body: JSON.stringify({
-        model: process.env.SCOUT_MODEL || 'openai/gpt-4.1-mini',
+        model,
         temperature: 0.2,
         messages: [
           { role: 'system', content: 'Você é o editor de dados do site deadinternettheory.live, um observatório ao vivo da teoria da internet morta. Escreva em português do Brasil, frases curtas, sem travessão. Use SOMENTE os números do JSON. Não invente fontes. Para cada achado diga em uma linha se vale entrar no site e por quê, e o que precisa ser checado antes. Termine com no máximo 3 recomendações priorizadas.' },
@@ -122,9 +124,11 @@ async function summarize(found) {
         ],
       }),
     });
-    if (!r.ok) { log('models', r.status); return null; }
-    return (await r.json()).choices?.[0]?.message?.content || null;
-  } catch (e) { log('models error', e.message); return null; }
+    const txt = await r.text();
+    if (!r.ok) { log('models', model, r.status, txt.slice(0, 200)); continue; }
+    try { const c = JSON.parse(txt).choices?.[0]?.message?.content; if (c) return c; } catch { log('models', model, 'not json:', txt.slice(0, 200)); }
+  } catch (e) { log('models error', e.message); }
+  return null;
 }
 
 const run = async (name, f) => { try { return await f(); } catch (e) { log(name, 'failed', e.message); return { error: e.message.slice(0, 120) }; } };
