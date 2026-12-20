@@ -2,22 +2,22 @@
  "source": "Cloudflare Radar",
  "license": "CC BY-NC 4.0",
  "url": "https://radar.cloudflare.com",
- "generated": "2026-12-20T23:39:19.940Z",
- "ok": 7,
+ "generated": "2026-12-20T23:46:14.304Z",
+ "ok": 9,
  "fail": 0,
  "blocks": {
   "traffic_world_1d": {
    "data": {
-    "human": 60.715655,
-    "bot": 39.284345
+    "human": 60.712771,
+    "bot": 39.287229
    },
    "range": {
     "startTime": "2026-12-19T23:00:00Z",
     "endTime": "2026-12-20T23:00:00Z"
    },
-   "updated": "2026-12-20T22:50:00Z",
+   "updated": "2026-12-20T23:05:00Z",
    "confidence": null,
-   "fetched": "2026-12-20T23:39:16.247Z"
+   "fetched": "2026-12-20T23:46:09.975Z"
   },
   "traffic_world_prev_1d": {
    "data": {
@@ -30,7 +30,7 @@
    },
    "updated": "2026-12-20T23:05:00Z",
    "confidence": null,
-   "fetched": "2026-12-20T23:39:17.444Z"
+   "fetched": "2026-12-20T23:46:10.650Z"
   },
   "traffic_br_1d": {
    "data": {
@@ -43,12 +43,12 @@
    },
    "updated": "2026-12-20T23:05:00Z",
    "confidence": null,
-   "fetched": "2026-12-20T23:39:18.005Z"
+   "fetched": "2026-12-20T23:46:11.320Z"
   },
   "traffic_us_1d": {
    "data": {
-    "bot": 55.256803,
-    "human": 44.743197
+    "bot": 55.443508,
+    "human": 44.556492
    },
    "range": {
     "startTime": "2026-12-19T23:00:00Z",
@@ -56,7 +56,7 @@
    },
    "updated": "2026-12-20T23:05:00Z",
    "confidence": null,
-   "fetched": "2026-12-20T23:39:18.582Z"
+   "fetched": "2026-12-20T23:46:11.767Z"
   },
   "ai_bots_7d": {
    "data": {
@@ -77,7 +77,7 @@
    },
    "updated": "2026-12-20T14:30:00Z",
    "confidence": null,
-   "fetched": "2026-12-20T23:39:18.977Z"
+   "fetched": "2026-12-20T23:46:12.206Z"
   },
   "ai_purpose_7d": {
    "data": {
@@ -93,7 +93,7 @@
    },
    "updated": "2026-12-20T14:30:00Z",
    "confidence": null,
-   "fetched": "2026-12-20T23:39:19.481Z"
+   "fetched": "2026-12-20T23:46:12.684Z"
   },
   "crawl_refer_7d": {
    "data": {
@@ -113,7 +113,95 @@
    },
    "updated": "2026-12-20T14:30:00Z",
    "confidence": null,
-   "fetched": "2026-12-20T23:39:19.940Z"
+   "fetched": "2026-12-20T23:46:13.196Z"
+  },
+  "ai_bots_all_7d": {
+   "data": {
+    "Googlebot": 27.058389,
+    "Bingbot": 11.096018,
+    "ClaudeBot": 10.79977,
+    "GPTBot": 9.411647,
+    "Meta-ExternalAgent": 7.871696,
+    "ShapBot": 7.502073,
+    "Applebot": 7.501216,
+    "OAI-SearchBot": 6.749822,
+    "Amazonbot": 3.609197,
+    "Bytespider": 2.93862,
+    "Claude-SearchBot": 2.702107,
+    "PerplexityBot": 1.456362,
+    "ChatGPT-User": 0.303509,
+    "imgproxy": 0.271893,
+    "Bravebot": 0.186476,
+    "YouBot": 0.146022,
+    "DuckAssistBot": 0.097946,
+    "Claude-User": 0.068127,
+    "Google-Agent": 0.065859,
+    "Google-CloudVertexBot": 0.026351,
+    "MistralAI-User": 0.026208,
+    "img2dataset": 0.02102,
+    "CCBot": 0.019288,
+    "Google-NotebookLM": 0.018414,
+    "Qualifiedbot": 0.011691,
+    "Meta-ExternalFetcher": 0.010368,
+    "EchoboxBot": 0.006435,
+    "Perplexity-User": 0.003666,
+    "cohere-ai": 0.002175,
+    "AI Search": 0.002098,
+    "TikTokSpider": 0.001994,
+    "Timpibot": 0.001976,
+    "NovaAct": 0.001972,
+    "anthropic-ai": 0.00194,
+    "Claude-Web": 0.001759,
+    "atlassian-bot": 0.001361,
+    "Grok": 0.000727,
+    "AI2Bot": 0.000695,
+    "KlaviyoAIBot": 0.000671,
+    "other": 0.002444
+   },
+   "range": {
+    "startTime": "2026-12-13T23:00:00Z",
+    "endTime": "2026-12-20T23:00:00Z"
+   },
+   "updated": "2026-12-20T14:30:00Z",
+   "confidence": null,
+   "fetched": "2026-12-20T23:46:13.672Z"
+  },
+  "genai_rank": {
+   "data": {
+    "ChatGPT / OpenAI": 1,
+    "Claude / Anthropic": 2,
+    "DeepSeek": 3,
+    "Grok / xAI": 4,
+    "Perplexity": 5,
+    "Doubao": 6,
+    "GitHub Copilot": 7,
+    "Hugging Face": 8,
+    "Meta AI": 9,
+    "Character.AI": 10,
+    "Cursor": 11,
+    "Suno AI": 12,
+    "Google Gemini": 13,
+    "Dola/Cici": 14,
+    "Windsurf AI": 15,
+    "QuillBot": 16,
+    "ElevenLabs": 17,
+    "Runway ml": 18,
+    "OpenAI API": 19,
+    "GliaCloud": 20,
+    "Manus": 21,
+    "Mistral AI": 22,
+    "Krisp": 23,
+    "lovable.dev": 24,
+    "Civitai": 25,
+    "Replit": 26,
+    "Builder.io": 27,
+    "Speechify": 28,
+    "Candy AI": 29,
+    "Otter AI": 30
+   },
+   "range": "2026-12-20",
+   "updated": null,
+   "fetched": "2026-12-20T23:46:14.304Z"
   }
  }
 }
