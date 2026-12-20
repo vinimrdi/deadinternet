@@ -81,6 +81,15 @@ button:active{transform:scale(.97)}
 .s .df{font-size:10.5px;color:var(--mute);margin-top:6px;line-height:1.45}
 @media (max-height:1020px) and (min-width:901px){.s .df{display:none}#src .s:hover .df{display:block}}
 .s.hf .bar{display:none}
+#theory{margin-top:clamp(14px,2vw,22px);max-width:36ch;padding-top:12px;border-top:1px solid var(--line)}
+#theory .k{font-size:10.5px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+#theory .tw{min-height:7.4em;transition:opacity .45s}#theory .tw.out{opacity:0}
+#theory q{display:block;font:italic 400 17px/1.3 var(--serif);color:#eae5d9;margin-top:8px;quotes:none}
+#theory .vd{display:inline-block;margin-top:8px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#060709;background:#ff5a1f;padding:2px 6px}
+#theory .vd.no{background:none;color:#ff5a1f;box-shadow:inset 0 0 0 1px #ff5a1f}
+#theory p{font:400 13.5px/1.4 var(--serif);color:#cfc9bc;margin-top:6px}#theory p small{display:block;font:10px/1.4 var(--mono,monospace);color:var(--mute);margin-top:3px}
+#theory .dots{display:flex;gap:6px;margin-top:8px}#theory .dots b{width:5px;height:5px;border-radius:50%;background:var(--line)}#theory .dots b.on{background:#ff5a1f}
+@media (prefers-reduced-motion:reduce){#theory .tw{transition:none}}
 #read{margin-top:clamp(16px,2.2vw,26px);max-width:34ch;padding-top:12px;border-top:1px solid var(--line)}
 #read .k{font-size:10.5px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
 #read .v{font:300 clamp(30px,3.2vw,44px)/1 var(--serif);letter-spacing:-.03em;color:var(--ink);margin-top:6px;font-variant-numeric:tabular-nums}
@@ -143,7 +152,7 @@ button:active{transform:scale(.97)}
  #clock{margin-top:8px;font-size:11px;gap:8px}
  #big{margin-top:12px}#big .n{font-size:clamp(52px,16vw,80px)}#big .al{font-size:10px}
  #big p{font-size:15px;line-height:1.35;max-width:32ch;margin-top:4px}#big p em{display:none}
- #read{display:none}#hist{display:none!important}#feed{display:none}
+ #read{display:none}#theory{display:none!important}#hist{display:none!important}#feed{display:none}
  .lang{position:fixed;top:max(6px,env(safe-area-inset-top));right:6px;margin:0;display:flex;z-index:3}
  .lang button{min-width:44px;min-height:44px;padding:0}
  #src{position:fixed;top:auto;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 108px);width:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 8px}
@@ -186,6 +195,7 @@ button:active{transform:scale(.97)}
  <h1 data-i18n-html="title">How dead is<br><i>the internet,</i> right now?</h1>
  <div id="clock"><span class="rec off" id="rec"><b></b><span data-i18n="connecting">connecting</span></span><span id="now">–</span><span id="eps">–</span></div>
  <div id="big"><div class="al" data-i18n="atLeast">at least</div><div class="n" id="all">–<small>%</small></div><p data-i18n-html="allDef">of the public activity we can see in the last 60 seconds was made by machines.</p><div id="hist" hidden></div></div>
+ <div id="theory" hidden><div class="k" data-i18n="thK">The theory, checked now</div><div class="tw" id="thW"></div><div class="dots" id="thD"></div></div>
  <div id="read" hidden><div class="k" data-i18n="readK">Reading, not writing</div><div class="v" id="readV">–</div><p id="readP"></p><div class="mx" id="readMx"></div><div class="tr" id="readTr"></div><div class="web" id="web"></div></div>
 </div>
 
@@ -299,7 +309,7 @@ en:{title:'How dead is<br><i>the internet,</i> right now?',connecting:'connectin
  hist1:(d,n)=>`Hourly 5-min sample: <b>${d}%</b><br>history started Dec 20 · ${n} so far`,
  readP:(tot,day)=>`of ${tot} Wikimedia page views on ${day} came from crawlers and automated traffic. <em>Official Wikimedia data, last full day.</em>`,
  readMx:'people · declared crawlers · automated',
- ctx:'The bigger picture',aiNm:'AI crawlers · Cloudflare',aiHub:'AI CRAWLERS',xHub:'X · SEALED',agSub:(p,d)=>`AI agents opened ${p}% of new PRs · ${d}`,xSub:(p,m)=>`${p}% of Community Notes flag AI fakes · ${m}× vs 2024`,aiDef:'Who is reading the web to feed AI. The orange cluster pulses in proportion to each crawler’s share of AI crawling (Cloudflare Radar, last 7 days, refreshed hourly). Lines show them reaching into the live network. Not counted in the headline.',aiPc:()=>`bots on the web (24 h)`,aiSub:r=>`crawls ${r} pages per visit sent back`,trend:'machine share, last 30 days',web:(v,br)=>`<b>${v}%</b> of web page requests were bots in the last 24 h${br?`, ${br}% in Brazil`:''}. <em>Cloudflare Radar.</em>`,
+ ctx:'The bigger picture',aiNm:'AI crawlers · Cloudflare',aiHub:'AI CRAWLERS',xHub:'X · SEALED',thK:'The theory, checked now',agSub:(p,d)=>`AI agents opened ${p}% of new PRs · ${d}`,xSub:(p,m)=>`${p}% of Community Notes flag AI fakes · ${m}× vs 2024`,aiDef:'Who is reading the web to feed AI. The orange cluster pulses in proportion to each crawler’s share of AI crawling (Cloudflare Radar, last 7 days, refreshed hourly). Lines show them reaching into the live network. Not counted in the headline.',aiPc:()=>`bots on the web (24 h)`,aiSub:r=>`crawls ${r} pages per visit sent back`,trend:'machine share, last 30 days',web:(v,br)=>`<b>${v}%</b> of web page requests were bots in the last 24 h${br?`, ${br}% in Brazil`:''}. <em>Cloudflare Radar.</em>`,
  ctxHTML:`<h2 id="mt">The bigger picture</h2>
 <p>The live network shows the last two minutes. This page puts it next to the slower, larger measurements: who moves traffic across the web, who writes it, and which claims about a "dead internet" hold up.</p>
 <h3>What the theory says</h3>
@@ -374,7 +384,7 @@ pt:{title:'Quão morta está<br><i>a internet,</i> agora?',connecting:'conectand
  hist1:(d,n)=>`Amostra de 5 min a cada hora: <b>${d}%</b><br>histórico começou em 20/12 · ${n} até agora`,
  readP:(tot,day)=>`das ${tot} visualizações de páginas da Wikimedia em ${day} vieram de robôs e tráfego automatizado. <em>Dado oficial da Wikimedia, último dia completo.</em>`,
  readMx:'pessoas · robôs declarados · automatizado',
- ctx:'O quadro maior',aiNm:'Robôs de IA · Cloudflare',aiHub:'ROBÔS DE IA',xHub:'X · FECHADO',agSub:(p,d)=>`agentes de IA abriram ${p}% dos PRs novos · ${d}`,xSub:(p,m)=>`${p}% das Notas da Comunidade já apontam falso feito por IA · ${m}× desde 2024`,aiDef:'Quem está lendo a web para alimentar IA. O aglomerado laranja pulsa na proporção da fatia de cada robô no rastreamento de IA (Cloudflare Radar, últimos 7 dias, atualizado a cada hora). As linhas mostram eles alcançando a rede ao vivo. Não entra no número principal.',aiPc:()=>`de bots na web (24 h)`,aiSub:r=>`rastreia ${r} páginas por visita devolvida`,trend:'fatia das máquinas, últimos 30 dias',web:(v,br)=>`<b>${v}%</b> dos pedidos de páginas na web foram de bots nas últimas 24 h${br?`, ${br}% no Brasil`:''}. <em>Cloudflare Radar.</em>`,
+ ctx:'O quadro maior',aiNm:'Robôs de IA · Cloudflare',aiHub:'ROBÔS DE IA',xHub:'X · FECHADO',thK:'A teoria, checada agora',agSub:(p,d)=>`agentes de IA abriram ${p}% dos PRs novos · ${d}`,xSub:(p,m)=>`${p}% das Notas da Comunidade já apontam falso feito por IA · ${m}× desde 2024`,aiDef:'Quem está lendo a web para alimentar IA. O aglomerado laranja pulsa na proporção da fatia de cada robô no rastreamento de IA (Cloudflare Radar, últimos 7 dias, atualizado a cada hora). As linhas mostram eles alcançando a rede ao vivo. Não entra no número principal.',aiPc:()=>`de bots na web (24 h)`,aiSub:r=>`rastreia ${r} páginas por visita devolvida`,trend:'fatia das máquinas, últimos 30 dias',web:(v,br)=>`<b>${v}%</b> dos pedidos de páginas na web foram de bots nas últimas 24 h${br?`, ${br}% no Brasil`:''}. <em>Cloudflare Radar.</em>`,
  ctxHTML:`<h2 id="mt">O quadro maior</h2>
 <p>A rede ao vivo mostra os últimos dois minutos. Esta página coloca isso ao lado das medições maiores e mais lentas: quem move o tráfego da web, quem escreve o conteúdo e quais afirmações sobre a "internet morta" se sustentam.</p>
 <h3>O que a teoria diz</h3>
@@ -446,7 +456,7 @@ function applyLang(){
  document.getElementById('min').innerHTML=t(typeof ovl!=='undefined'&&ovl==='ctx'?'ctxHTML':'methodHTML');if(typeof ovl!=='undefined'&&ovl==='ctx')fillCtx();
  for(const k in S)setStatus(k,S[k].status);
 }
-document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;localStorage.setItem('dit-lang',lang);history.replaceState(null,'','#'+lang);applyLang();renderStats();renderRead();renderTrend();renderWeb();renderAI();renderHist();renderX();renderAg()});
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;localStorage.setItem('dit-lang',lang);history.replaceState(null,'','#'+lang);applyLang();renderStats();renderRead();renderTrend();renderWeb();renderAI();renderHist();renderX();renderAg();renderTheory()});
 const M=document.getElementById('method');
 let ovl='method';function openOv(k){ovl=k;document.getElementById('min').innerHTML=t(k==='ctx'?'ctxHTML':'methodHTML');if(k==='ctx')fillCtx();M.classList.add('open');M.scrollTop=0}
 document.getElementById('methodBtn').onclick=()=>openOv('method');
@@ -741,6 +751,20 @@ let ag=null;async function loadAg(){try{const r=await fetch('data/ghagents.json'
 const agDate=(d,pt)=>new Date(d+'T12:00:00Z').toLocaleDateString(pt?'pt-BR':'en-US',{day:'numeric',month:'short'});
 let so=null;async function loadSo(){try{const r=await fetch('data/stackoverflow.json',{cache:'no-store'});if(!r.ok)return;const d=await r.json();
  if(!d.generated||!d.months||Date.now()-Date.parse(d.generated)>10*864e5)return;so=d}catch(e){}}
+/* the theory's own claims, each next to the live number that tests it */
+let thI=0;function thClaims(){const pt=lang==='pt',f=v=>num(v),C=[];
+ const w=radar&&radar.blocks&&radar.blocks.traffic_world_1d;
+ if(w){const b=w.data.bot;C.push([pt?'"Os bots já são maioria na internet."':'"Bots outnumber people online."',b>=50?(pt?'verdade':'true'):(pt?'ainda não':'not yet'),b>=50,pt?`${f(b)}% dos pedidos de página na web nas últimas 24 h vieram de bots.`:`${f(b)}% of web page requests in the last 24 h came from bots.`,'Cloudflare Radar'])}
+ if(readData){const {u,s:sp,a}=readData,pc=100*(sp+a)/(u+sp+a);C.push([pt?'"Quem visita a internet não é gente."':'"The internet is visited by machines."',pc>=50?(pt?'verdade na Wikipédia':'true on Wikipedia'):(pt?'ainda não':'not yet'),pc>=50,pt?`${f(pc)}% das visualizações da Wikimedia ontem foram de robôs.`:`${f(pc)}% of Wikimedia page views yesterday were robots.`,'Wikimedia'])}
+ if(ag){const L=ag.latest,Y=ag.yearAgo;C.push([pt?'"A IA está escrevendo a internet."':'"AI is writing the internet."',pt?'crescendo rápido':'growing fast',true,pt?`${f(L.pc)}% do código novo no GitHub público veio de agentes de IA${Y?`, contra ${f(Y.pc)}% um ano antes`:''}.`:`${f(L.pc)}% of new code on public GitHub came from AI agents${Y?`, up from ${f(Y.pc)}% a year earlier`:''}.`,pt?'GitHub, piso':'GitHub, a floor'])}
+ if(xn){const b24=xYear('2024');C.push([pt?'"As redes estão cheias de falsos feitos por IA."':'"Social feeds are full of AI fakes."',pt?'crescendo':'growing',true,pt?`${f(xn.last30.pc)}% das checagens da comunidade no X apontam falso feito por IA. Em 2024 eram ${f(b24)}%.`:`${f(xn.last30.pc)}% of X community fact-checks flag AI fakes. In 2024 it was ${f(b24)}%.`,pt?'Notas da Comunidade do X':'X Community Notes'])}
+ if(so){const P=so.peak,L=so.latest;C.push([pt?'"As pessoas pararam de escrever em público."':'"People stopped writing in public."',pt?'verdade aqui':'true here',true,pt?`As perguntas novas no Stack Overflow caíram ${f(100*(1-L.n/P.n))}% desde o pico.`:`New questions on Stack Overflow fell ${f(100*(1-L.n/P.n))}% from the peak.`,'Stack Exchange'])}
+ return C}
+function renderTheory(step){const C=thClaims(),el=$('#theory');if(!C.length)return;el.hidden=false;if(step)thI=(thI+1)%C.length;thI%=C.length;
+ const [q,v,yes,ev,src]=C[thI],w=$('#thW');const paint=()=>{w.innerHTML=`<q>${q}</q><span class="vd${yes?'':' no'}">${v}</span><p>${ev}<small>${src}</small></p>`;w.classList.remove('out')};
+ if(step&&!matchMedia('(prefers-reduced-motion: reduce)').matches){w.classList.add('out');setTimeout(paint,450)}else paint();
+ $('#thD').innerHTML=C.map((_,i)=>`<b class="${i===thI?'on':''}"></b>`).join('')}
+setInterval(()=>renderTheory(true),8000);
 function renderAg(){if(!ag)return;$('#ghAg').textContent=t('agSub')(num(ag.latest.pc),agDate(ag.latest.d,lang==='pt'))}
 function xYear(y){const a=xn.months.filter(m=>m.m.startsWith(y)).reduce((s,m)=>[s[0]+m.n,s[1]+m.ai],[0,0]);return a[0]?100*a[1]/a[0]:null}
 function renderX(){if(!xn)return;const b24=xYear('2024'),mult=b24?xn.last30.pc/b24:null;$('#h-x span').textContent=t('xSub')(num(xn.last30.pc),mult?num(mult):'?')}
@@ -854,7 +878,7 @@ function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);C.aspect=w
   oy=h/2-(top+bot)/2;
   if(!userZoom){const t=.384,a=w/h;tdist=Math.min(11,Math.max(5.7,h/(gh/2.7)/2/t,2.05/(t*a)));}}
  C.setViewOffset(w,h,w>900?-w*.06:0,oy,w,h);C.updateProjectionMatrix();U.px.value=R.getPixelRatio()*(Math.min(w,h)/900+.4)}
-function fitLeft(){const ids=['web','readTr','read','hist'].map(i=>document.getElementById(i));ids.forEach(e=>e&&e.classList.remove('fx'));
+function fitLeft(){const ids=['web','readTr','read','hist','theory'].map(i=>document.getElementById(i));ids.forEach(e=>e&&e.classList.remove('fx'));
  if(innerWidth<=900)return;const f=$('#foot').getBoundingClientRect().top-18;
  for(const e of ids){if($('#head').getBoundingClientRect().bottom<=f)break;e&&e.classList.add('fx')}}
 setInterval(fitLeft,1500);addEventListener('resize',fitLeft);
@@ -883,7 +907,7 @@ function frame(now){
 window.__frame=frame;
 applyLang();renderStats();
 requestAnimationFrame(frame);
-connectWiki();connectSky();pollGh();NR.forEach(connectNostr);pollLemmy();pollHf();loadRead();loadTrend();loadRadar();loadX();loadAg();loadSo();setInterval(loadRadar,15*60e3);
+connectWiki();connectSky();pollGh();NR.forEach(connectNostr);pollLemmy();pollHf();loadRead();loadTrend();loadRadar();loadX();loadAg();loadSo();setTimeout(renderTheory,2500);setTimeout(renderTheory,6000);setInterval(loadRadar,15*60e3);
 </script>
 </body>
 </html>
