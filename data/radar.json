@@ -1,0 +1,99 @@
+{
+ "source": "Cloudflare Radar",
+ "license": "CC BY-NC 4.0",
+ "url": "https://radar.cloudflare.com",
+ "generated": "2026-12-20T15:50:00.074Z",
+ "ok": 6,
+ "fail": 1,
+ "blocks": {
+  "traffic_world_1d": {
+   "data": {
+    "human": 60.723471,
+    "bot": 39.276529
+   },
+   "range": {
+    "startTime": "2026-12-19T15:00:00Z",
+    "endTime": "2026-12-20T15:00:00Z"
+   },
+   "updated": "2026-12-20T15:05:00Z",
+   "confidence": null,
+   "fetched": "2026-12-20T15:49:56.381Z"
+  },
+  "traffic_world_prev_1d": {
+   "data": {
+    "human": 61.852385,
+    "bot": 38.147615
+   },
+   "range": {
+    "startTime": "2026-12-12T15:00:00Z",
+    "endTime": "2026-12-13T15:00:00Z"
+   },
+   "updated": "2026-12-20T15:05:00Z",
+   "confidence": null,
+   "fetched": "2026-12-20T15:49:56.973Z"
+  },
+  "traffic_br_1d": {
+   "data": {
+    "human": 73.166428,
+    "bot": 26.833572
+   },
+   "range": {
+    "startTime": "2026-12-19T15:00:00Z",
+    "endTime": "2026-12-20T15:00:00Z"
+   },
+   "updated": "2026-12-20T15:05:00Z",
+   "confidence": null,
+   "fetched": "2026-12-20T15:49:57.617Z"
+  },
+  "traffic_us_1d": {
+   "data": {
+    "bot": 55.109069,
+    "human": 44.890931
+   },
+   "range": {
+    "startTime": "2026-12-19T15:00:00Z",
+    "endTime": "2026-12-20T15:00:00Z"
+   },
+   "updated": "2026-12-20T15:05:00Z",
+   "confidence": null,
+   "fetched": "2026-12-20T15:49:58.404Z"
+  },
+  "ai_bots_7d": {
+   "data": {
+    "Googlebot": 27.302013,
+    "Bingbot": 11.11167,
+    "ClaudeBot": 10.743018,
+    "GPTBot": 9.204135,
+    "Meta-ExternalAgent": 7.856423,
+    "Applebot": 7.662888,
+    "ShapBot": 7.551235,
+    "OAI-SearchBot": 6.63841,
+    "Amazonbot": 3.565412,
+    "other": 8.364792
+   },
+   "range": {
+    "startTime": "2026-12-13T15:00:00Z",
+    "endTime": "2026-12-20T15:00:00Z"
+   },
+   "updated": "2026-12-20T07:30:00Z",
+   "confidence": null,
+   "fetched": "2026-12-20T15:49:58.911Z"
+  },
+  "ai_purpose_7d": {
+   "data": {
+    "Mixed Purpose": 45.988874,
+    "Training": 41.953206,
+    "Search": 11.130607,
+    "User Action": 0.595088,
+    "Undeclared": 0.332225
+   },
+   "range": {
+    "startTime": "2026-12-13T15:00:00Z",
+    "endTime": "2026-12-20T15:00:00Z"
+   },
+   "updated": "2026-12-20T07:30:00Z",
+   "confidence": null,
+   "fetched": "2026-12-20T15:49:59.742Z"
+  }
+ }
+}
