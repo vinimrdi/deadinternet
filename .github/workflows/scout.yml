@@ -1,0 +1,25 @@
+name: Scout (weekly new-signal report)
+on:
+  schedule:
+    - cron: '11 7 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+  models: read
+concurrency:
+  group: scout
+  cancel-in-progress: false
+jobs:
+  scout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Look for new signals and open an issue (never edits the site)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/scout.mjs
