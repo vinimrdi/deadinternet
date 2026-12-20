@@ -127,6 +127,10 @@ button:active{transform:scale(.97)}
  .s .pc small{display:block;margin:4px 0 0}.hub span{display:none}
  #ctxBtn{position:fixed;top:72px;right:16px;margin:0}
 }
+.crl{text-shadow:0 0 3px #060709,0 0 6px #060709,0 0 10px #060709;position:fixed;left:0;top:0;z-index:1;pointer-events:none;white-space:nowrap;will-change:transform;transition:opacity .4s;font:400 10.5px var(--mono);color:#ff8a5c;letter-spacing:0}
+.crl small{display:block;color:var(--mute);font-size:9.5px;margin-top:1px}
+#h-ai b{color:#ff5a1f}#h-ai{text-shadow:0 0 4px #060709,0 0 8px #060709}
+@media (max-width:900px){.crl small{display:none}.crl:nth-child(n+4){display:none}#s-ai{display:none}}
 @media (prefers-reduced-motion:reduce){#clock .rec b{animation:none}#tick li{animation:none}.bar b{transition:none}}
 </style>
 </head>
@@ -154,6 +158,8 @@ button:active{transform:scale(.97)}
   <div class="pc">–<small></small></div><div class="bar"><b></b></div><div class="df" data-i18n="lemmyDef"></div></div>
  <div class="s hf" id="s-hf"><div class="r1"><span class="nm">Hugging Face</span><span class="st"><i></i><span class="stt" data-i18n="connecting">connecting</span></span></div>
   <div class="pc">–<small></small></div><div class="bar"><b></b></div><div class="df" data-i18n="hfDef"></div></div>
+ <div class="s ai" id="s-ai"><div class="r1"><span class="nm" data-i18n="aiNm">AI crawlers · Cloudflare</span><span class="st"><i></i><span class="stt" data-i18n="connecting">connecting</span></span></div>
+  <div class="pc">–<small></small></div><div class="bar"><b></b></div><div class="df" data-i18n="aiDef"></div></div>
  <button id="ctxBtn" data-i18n="ctx">The bigger picture</button>
  <button id="methodBtn" data-i18n="method">How this is measured</button>
 </div>
@@ -169,6 +175,8 @@ button:active{transform:scale(.97)}
 <div class="hub" id="h-nostr"><b>NOSTR</b><span></span></div>
 <div class="hub" id="h-lemmy"><b>LEMMY</b><span></span></div>
 <div class="hub" id="h-hf"><b>HUGGING FACE</b><span></span></div>
+<div class="hub" id="h-ai"><b data-i18n="aiHub">AI CRAWLERS</b><span></span></div>
+<div id="crl"></div>
 
 <div id="blocked"><span data-i18n="blocked">The live streams are blocked in this preview.</span><small data-i18n="blockedSub">This page only connects to public data streams. Open it on its own address to watch it run.</small></div>
 
@@ -191,7 +199,7 @@ en:{title:'How dead is<br><i>the internet,</i> right now?',connecting:'connectin
  readK:'Reading, not writing',
  readP:(tot,day)=>`of ${tot} Wikimedia page views on ${day} came from crawlers and automated traffic. <em>Official Wikimedia data, last full day.</em>`,
  readMx:'people · declared crawlers · automated',
- ctx:'The bigger picture',trend:'machine share, last 30 days',web:(v,br)=>`<b>${v}%</b> of web page requests were bots in the last 24 h${br?`, ${br}% in Brazil`:''}. <em>Cloudflare Radar.</em>`,
+ ctx:'The bigger picture',aiNm:'AI crawlers · Cloudflare',aiHub:'AI CRAWLERS',aiDef:'Who is reading the web to feed AI. The orange cluster pulses in proportion to each crawler’s share of AI crawling (Cloudflare Radar, last 7 days, refreshed hourly). Lines show them reaching into the live network. Not counted in the headline.',aiPc:()=>`bots on the web (24 h)`,aiSub:r=>`crawls ${r} pages per visit sent back`,trend:'machine share, last 30 days',web:(v,br)=>`<b>${v}%</b> of web page requests were bots in the last 24 h${br?`, ${br}% in Brazil`:''}. <em>Cloudflare Radar.</em>`,
  ctxHTML:`<h2 id="mt">The bigger picture</h2>
 <p>The live network shows the last two minutes. This page puts it next to the slower, larger measurements: who moves traffic across the web, who writes it, and which claims about a "dead internet" hold up.</p>
 <h3>What the theory says</h3>
@@ -259,7 +267,7 @@ pt:{title:'Quão morta está<br><i>a internet,</i> agora?',connecting:'conectand
  readK:'Leitura, não escrita',
  readP:(tot,day)=>`das ${tot} visualizações de páginas da Wikimedia em ${day} vieram de robôs e tráfego automatizado. <em>Dado oficial da Wikimedia, último dia completo.</em>`,
  readMx:'pessoas · robôs declarados · automatizado',
- ctx:'O quadro maior',trend:'fatia das máquinas, últimos 30 dias',web:(v,br)=>`<b>${v}%</b> dos pedidos de páginas na web foram de bots nas últimas 24 h${br?`, ${br}% no Brasil`:''}. <em>Cloudflare Radar.</em>`,
+ ctx:'O quadro maior',aiNm:'Robôs de IA · Cloudflare',aiHub:'ROBÔS DE IA',aiDef:'Quem está lendo a web para alimentar IA. O aglomerado laranja pulsa na proporção da fatia de cada robô no rastreamento de IA (Cloudflare Radar, últimos 7 dias, atualizado a cada hora). As linhas mostram eles alcançando a rede ao vivo. Não entra no número principal.',aiPc:()=>`de bots na web (24 h)`,aiSub:r=>`rastreia ${r} páginas por visita devolvida`,trend:'fatia das máquinas, últimos 30 dias',web:(v,br)=>`<b>${v}%</b> dos pedidos de páginas na web foram de bots nas últimas 24 h${br?`, ${br}% no Brasil`:''}. <em>Cloudflare Radar.</em>`,
  ctxHTML:`<h2 id="mt">O quadro maior</h2>
 <p>A rede ao vivo mostra os últimos dois minutos. Esta página coloca isso ao lado das medições maiores e mais lentas: quem move o tráfego da web, quem escreve o conteúdo e quais afirmações sobre a "internet morta" se sustentam.</p>
 <h3>O que a teoria diz</h3>
@@ -326,7 +334,7 @@ function applyLang(){
  document.getElementById('min').innerHTML=t(typeof ovl!=='undefined'&&ovl==='ctx'?'ctxHTML':'methodHTML');if(typeof ovl!=='undefined'&&ovl==='ctx')fillCtx();
  for(const k in S)setStatus(k,S[k].status);
 }
-document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;localStorage.setItem('dit-lang',lang);history.replaceState(null,'','#'+lang);applyLang();renderStats();renderRead();renderTrend();renderWeb()});
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;localStorage.setItem('dit-lang',lang);history.replaceState(null,'','#'+lang);applyLang();renderStats();renderRead();renderTrend();renderWeb();renderAI()});
 const M=document.getElementById('method');
 let ovl='method';function openOv(k){ovl=k;document.getElementById('min').innerHTML=t(k==='ctx'?'ctxHTML':'methodHTML');if(k==='ctx')fillCtx();M.classList.add('open');M.scrollTop=0}
 document.getElementById('methodBtn').onclick=()=>openOv('method');
@@ -337,7 +345,7 @@ const fmt=n=>n.toLocaleString(lang==='pt'?'pt-BR':'en-US');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- live state ---------- */
-const S={wiki:{status:'wait',ev:[]},sky:{status:'wait',ev:[]},gh:{status:'wait',ev:[]},nostr:{status:'wait',ev:[]},lemmy:{status:'wait',ev:[]},hf:{status:'wait',ev:[]}};
+const S={wiki:{status:'wait',ev:[]},sky:{status:'wait',ev:[]},gh:{status:'wait',ev:[]},nostr:{status:'wait',ev:[]},lemmy:{status:'wait',ev:[]},hf:{status:'wait',ev:[]},ai:{status:'wait',ev:[]}};
 const K5=['wiki','sky','gh','nostr','lemmy'];
 let total=0,totalM=0;
 const SEC=600,start=Date.now();
@@ -364,8 +372,8 @@ const cvs=document.getElementById('g');
 const R=new THREE.WebGLRenderer({canvas:cvs,antialias:true,alpha:false,preserveDrawingBuffer:!!window.__test});
 R.setPixelRatio(Math.min(2,devicePixelRatio));R.setClearColor(0x060709,1);
 const SC=new THREE.Scene(),C=new THREE.PerspectiveCamera(42,1,.1,100),G=new THREE.Group();SC.add(G);
-const HUB={wiki:new THREE.Vector3(-1.2,.3,.3),sky:new THREE.Vector3(1.15,.22,-.2),gh:new THREE.Vector3(-.2,-1.05,-.7),nostr:new THREE.Vector3(1.05,-.85,.65),lemmy:new THREE.Vector3(-.45,1.1,-.75),hf:new THREE.Vector3(.1,.05,1.05)};
-const HUBI={wiki:0,sky:1,gh:2,nostr:3,lemmy:4,hf:5};
+const HUB={wiki:new THREE.Vector3(-1.2,.3,.3),sky:new THREE.Vector3(1.15,.22,-.2),gh:new THREE.Vector3(-.2,-1.05,-.7),nostr:new THREE.Vector3(1.05,-.85,.65),lemmy:new THREE.Vector3(-.45,1.1,-.75),hf:new THREE.Vector3(.1,.05,1.05),ai:new THREE.Vector3(-1.85,-.15,-.55)};
+const HUBI={wiki:0,sky:1,gh:2,nostr:3,lemmy:4,hf:5,ai:6};
 const MAXN=9000,MAXL=12000;
 const nPos=new Float32Array(MAXN*3).fill(999),nBirth=new Float32Array(MAXN).fill(-1e4),nKind=new Float32Array(MAXN),nHub=new Float32Array(MAXN),nSeed=new Float32Array(MAXN);
 for(let i=0;i<MAXN;i++)nSeed[i]=Math.random();
@@ -374,9 +382,9 @@ const A=(arr,n)=>{const a=new THREE.BufferAttribute(arr,n);a.setUsage(THREE.Dyna
 const aP=A(nPos,3),aB=A(nBirth,1),aK=A(nKind,1),aH=A(nHub,1);
 ng.setAttribute('position',aP);ng.setAttribute('birth',aB);ng.setAttribute('kind',aK);ng.setAttribute('hub',aH);ng.setAttribute('seed',new THREE.BufferAttribute(nSeed,1));
 ng.boundingSphere=new THREE.Sphere(new THREE.Vector3(),20);
-const U={t:{value:0},px:{value:1},hubs:{value:[HUB.wiki,HUB.sky,HUB.gh,HUB.nostr,HUB.lemmy,HUB.hf]},tau:{value:38},fl:{value:reduce?0:1}};
-const VS_COMMON=`uniform float t;uniform vec3 hubs[6];uniform float tau;
-vec3 drift(vec3 p,float h,float age){vec3 c=h<.5?hubs[0]:h<1.5?hubs[1]:h<2.5?hubs[2]:h<3.5?hubs[3]:h<4.5?hubs[4]:hubs[5];vec3 d=p-c;float l=length(d)+1e-4;return p+d/l*age*.006+d*age*.0035;}`;
+const U={t:{value:0},px:{value:1},hubs:{value:[HUB.wiki,HUB.sky,HUB.gh,HUB.nostr,HUB.lemmy,HUB.hf,HUB.ai]},tau:{value:38},fl:{value:reduce?0:1}};
+const VS_COMMON=`uniform float t;uniform vec3 hubs[7];uniform float tau;
+vec3 drift(vec3 p,float h,float age){vec3 c=h<.5?hubs[0]:h<1.5?hubs[1]:h<2.5?hubs[2]:h<3.5?hubs[3]:h<4.5?hubs[4]:h<5.5?hubs[5]:hubs[6];vec3 d=p-c;float l=length(d)+1e-4;return p+d/l*age*.006+d*age*.0035;}`;
 const nm=new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
  vertexShader:VS_COMMON+`uniform float px;uniform float fl;attribute float birth;attribute float kind;attribute float hub;attribute float seed;varying float vA;varying float vK;varying float vF;
  void main(){float age=max(0.,t-birth);vec3 p=drift(position,hub,age);
@@ -407,7 +415,9 @@ G.add(new THREE.LineSegments(lg,lm));
 /* sub-cluster layout: stable hash -> point on a shell around the hub */
 const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
 const clusterCache=new Map();
+const AIPOS={};
 function cluster(src,key){const id=src+'|'+key;let c=clusterCache.get(id);if(c)return c;const h=hash(id);
+ if(src==='ai'&&AIPOS[key]){const P=AIPOS[key];c={x:P[0],y:P[1],z:P[2],last:-1,lastB:0};clusterCache.set(id,c);return c}
  const u=(h%1000)/1000,v=((h>>>10)%1000)/1000,rr=.32+((h>>>20)%1000)/1000*.55;
  const th=u*Math.PI*2,ph=Math.acos(2*v-1);const H=HUB[src];
  c={x:H.x+rr*Math.sin(ph)*Math.cos(th),y:H.y+rr*Math.cos(ph)*.8,z:H.z+rr*Math.sin(ph)*Math.sin(th),last:-1,lastB:0};clusterCache.set(id,c);
@@ -592,10 +602,25 @@ function renderTrend(){if(!readTrend||readTrend.length<2)return;const w=120,h=22
 /* ---------- Cloudflare Radar snapshot (written hourly by a GitHub Action) ---------- */
 let radar=null;
 async function loadRadar(){try{const r=await fetch('data/radar.json',{cache:'no-store'});if(!r.ok)return;const d=await r.json();
- if(!d.generated||Date.now()-Date.parse(d.generated)>72*3600e3)return;radar=d;renderWeb()}catch(e){}}
+ if(!d.generated||Date.now()-Date.parse(d.generated)>72*3600e3)return;radar=d;renderWeb();renderAI()}catch(e){}}
 const num=(v,d=1)=>Number(v).toFixed(d).replace('.',lang==='pt'?',':'.');
 function renderWeb(){const b=radar&&radar.blocks;if(!b||!b.traffic_world_1d)return;const el=$('#web');
  el.innerHTML=t('web')(num(b.traffic_world_1d.data.bot),b.traffic_br_1d?num(b.traffic_br_1d.data.bot):null);el.style.display='block'}
+/* AI crawlers in the 3D network: pulse rate proportional to measured 7-day share */
+let crawlers=[];const OWNER={ClaudeBot:'Anthropic','Claude-User':'Anthropic','Claude-SearchBot':'Anthropic',GPTBot:'OpenAI','OAI-SearchBot':'OpenAI','ChatGPT-User':'OpenAI',PerplexityBot:'Perplexity','Perplexity-User':'Perplexity',Googlebot:'Google',Bingbot:'Microsoft',Bytespider:'ByteDance',YandexBot:'Yandex',Baiduspider:'Baidu',DuckAssistBot:'DuckDuckGo'};
+function renderAI(){const b=radar&&radar.blocks;if(!b||!b.ai_bots_7d)return;const box=$('#crl');
+ const ent=Object.entries(b.ai_bots_7d.data).filter(([k])=>k!=='other').sort((x,y)=>y[1]-x[1]);const ratio=(b.crawl_refer_7d||{}).data||{};
+ box.innerHTML='';const H=HUB.ai;ent.forEach(([name],i)=>{AIPOS[name]=[H.x+(i%2?.14:-.06),H.y+.62-i*.19,H.z+(i%3-1)*.1];clusterCache.delete('ai|'+name)});
+ crawlers=ent.map(([name,sh],i)=>{const el=document.createElement('div');el.className='crl';
+  const r=ratio[OWNER[name]];el.innerHTML=`${esc(name)} ${num(sh)}%${r?`<small>${t('aiSub')(fmt(Math.round(r))+':1')}</small>`:''}`;
+  if(i<5)box.appendChild(el);return{name,sh,el}});
+ const sa=$('#s-ai');setStatus('ai','on');sa.querySelector('.stt').textContent=lang==='pt'?'a cada hora':'hourly';
+ if(b.traffic_world_1d){const v=b.traffic_world_1d.data.bot;sa.querySelector('.pc').innerHTML=`${num(v)}<small>% ${t('aiPc')()}</small>`;sa.querySelector('.bar b').style.width=v+'%'}
+ const top=ent[0];if(top)$('#h-ai span').textContent=`${top[0]} ${num(top[1])}%`}
+function pickCrawler(){const tot=crawlers.reduce((a,c)=>a+c.sh,0);let r=Math.random()*tot;for(const c of crawlers){if((r-=c.sh)<=0)return c}return crawlers[0]}
+
+setInterval(()=>{if(!crawlers.length||document.hidden)return;const c=pickCrawler();const n=spawn('ai',c.name,null,1);
+ if(Math.random()<.35)for(let k=0;k<12;k++){const j=((n[0]-1-Math.floor(Math.random()*900))%MAXN+MAXN)%MAXN;if(nHub[j]!==6&&nHub[j]!==5&&tNow-nBirth[j]<25){addLink(n[0],j,1,6);break}}},reduce?900:260);
 function bars(obj,fmtV,max){const e=Object.entries(obj).filter(([k])=>k!=='other').sort((a,b)=>b[1]-a[1]).slice(0,10);const top=max||Math.max(...e.map(x=>x[1]));
  return '<div class="bars">'+e.map(([k,v])=>`<div class="row"><span>${esc(k)}</span><i><b style="width:${(100*v/top).toFixed(1)}%"></b></i><span>${fmtV(v)}</span></div>`).join('')+'</div>'}
 function fillCtx(){const k=$('#ctxKpis');if(!k)return;const pt=lang==='pt';const out=[];
@@ -661,7 +686,7 @@ cvs.addEventListener('wheel',e=>{e.preventDefault();idle=0;tdist=Math.min(11.5,M
 function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);C.aspect=w/h;
  C.setViewOffset(w,h,w>900?-w*.06:0,w>900?-h*.02:-h*.07,w,h);C.updateProjectionMatrix();U.px.value=R.getPixelRatio()*(Math.min(w,h)/900+.4)}
 new ResizeObserver(size).observe(document.body);size();
-const hubEls={wiki:$('#h-wiki'),sky:$('#h-sky'),gh:$('#h-gh'),nostr:$('#h-nostr'),lemmy:$('#h-lemmy'),hf:$('#h-hf')},tmp=new THREE.Vector3();
+const hubEls={wiki:$('#h-wiki'),sky:$('#h-sky'),gh:$('#h-gh'),nostr:$('#h-nostr'),lemmy:$('#h-lemmy'),hf:$('#h-hf'),ai:$('#h-ai')},tmp=new THREE.Vector3();
 let last=performance.now(),t0=last;
 function frame(now){
  const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=Math.max(last,now);tNow=(now-t0)/1000;U.t.value=tNow;
@@ -676,7 +701,9 @@ function frame(now){
  R.render(SC,C);
  G.updateMatrixWorld();
  for(const k in HUB){tmp.copy(HUB[k]);tmp.y+=.95;tmp.applyMatrix4(G.matrixWorld).project(C);const el=hubEls[k];
-  el.style.transform=`translate(${(tmp.x*.5+.5)*innerWidth-30}px,${(-tmp.y*.5+.5)*innerHeight}px)`;el.style.opacity=tmp.z<1?1:0}
+  el.style.transform=`translate(${(tmp.x*.5+.5)*innerWidth-30}px,${(-tmp.y*.5+.5)*innerHeight}px)`;el.style.opacity=tmp.z<1&&(k!=='ai'||crawlers.length)?1:0}
+ for(const c of crawlers){const q=cluster('ai',c.name);tmp.set(q.x,q.y+.08,q.z).applyMatrix4(G.matrixWorld).project(C);
+  c.el.style.transform=`translate(${(tmp.x*.5+.5)*innerWidth+6}px,${(-tmp.y*.5+.5)*innerHeight-8}px)`;c.el.style.opacity=tmp.z<1?.95:0}
  if(!window.__still)requestAnimationFrame(frame);
 }
 window.__frame=frame;
