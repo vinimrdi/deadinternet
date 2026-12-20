@@ -1,0 +1,40 @@
+{
+ "source": "GDELT 2.0 event stream URLs (English news); detector tabularisai/ai-text-detection",
+ "method": {
+  "threshold": 0.95,
+  "fpr": 0.016,
+  "tpr": 0.71,
+  "min_words": 150,
+  "max_per_domain": 2,
+  "calibration": "FPR on pre-ChatGPT human news (CC-News 2017, DACTYL); TPR on 2024-LLM news (DACTYL). Rogan-Gladen corrected; floor, newer models evade more."
+ },
+ "updated": "2026-12-20T20:23Z",
+ "latest": {
+  "date": "2026-12-20",
+  "window_end": "2026-12-20T20:15Z",
+  "hours": 6.0,
+  "n": 300,
+  "domains": 243,
+  "flagged": 18,
+  "raw": 6.0,
+  "est": 6.3,
+  "lo": 3.2,
+  "hi": 11.1,
+  "median_words": 504
+ },
+ "days": [
+  {
+   "date": "2026-12-20",
+   "window_end": "2026-12-20T20:15Z",
+   "hours": 6.0,
+   "n": 300,
+   "domains": 243,
+   "flagged": 18,
+   "raw": 6.0,
+   "est": 6.3,
+   "lo": 3.2,
+   "hi": 11.1,
+   "median_words": 504
+  }
+ ]
+}
