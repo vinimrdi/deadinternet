@@ -39,6 +39,9 @@ button:active{transform:scale(.97)}
 #big .n small{font-size:.42em;color:var(--mute);letter-spacing:0;margin-left:.08em}
 #big p{font:400 clamp(15px,1.3vw,18px)/1.4 var(--serif);color:var(--ink);max-width:30ch;margin-top:8px}
 #big p em{font-style:normal;color:var(--mute)}
+#big .al{font-size:10.5px;color:var(--mute);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+#hist{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:10.5px;line-height:1.35;color:var(--mute);max-width:36ch}
+#hist[hidden]{display:none}#hist svg{flex:0 0 96px;width:96px;height:24px;overflow:visible}#hist b{color:var(--ink);font-weight:400}
 /* right: sources */
 #src{top:clamp(16px,3vw,36px);right:clamp(16px,3vw,40px);width:300px}
 .lang{display:flex;justify-content:flex-end;gap:2px;margin-bottom:22px}
@@ -118,7 +121,7 @@ button:active{transform:scale(.97)}
 @media (max-height:980px) and (min-width:901px){#feed{display:none}}
 @media (max-width:900px){
  #src{position:fixed;top:auto;bottom:130px;left:16px;right:16px;width:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px 10px}
- #read{display:none}
+ #read{display:none}#hist{display:none!important}
  .lang{position:fixed;top:14px;right:12px;margin:0}
  .s{border:0!important;padding:0}.s .df{display:none}.s .pc{font-size:24px}.s .r1{flex-direction:column;gap:2px}
  #methodBtn{position:fixed;top:44px;right:16px;margin:0}
@@ -140,7 +143,7 @@ button:active{transform:scale(.97)}
 <div class="hud" id="head">
  <h1 data-i18n-html="title">How dead is<br><i>the internet,</i> right now?</h1>
  <div id="clock"><span class="rec off" id="rec"><b></b><span data-i18n="connecting">connecting</span></span><span id="now">–</span><span id="eps">–</span></div>
- <div id="big"><div class="n" id="all">–<small>%</small></div><p data-i18n-html="allDef">of the public activity we can see in the last 60 seconds was made by machines.</p></div>
+ <div id="big"><div class="al" data-i18n="atLeast">at least</div><div class="n" id="all">–<small>%</small></div><p data-i18n-html="allDef">of the public activity we can see in the last 60 seconds was made by machines.</p><div id="hist" hidden></div></div>
  <div id="read" hidden><div class="k" data-i18n="readK">Reading, not writing</div><div class="v" id="readV">–</div><p id="readP"></p><div class="mx" id="readMx"></div><div class="tr" id="readTr"></div><div class="web" id="web"></div></div>
 </div>
 
@@ -188,7 +191,7 @@ button:active{transform:scale(.97)}
 /* ---------- text ---------- */
 const T={
 en:{title:'How dead is<br><i>the internet,</i> right now?',connecting:'connecting',live:'live',retry:'reconnecting',err:'blocked',
- allDef:'of the public activity we can see in the last 60 seconds was made by machines. <em>Five open networks, measured in your browser.</em>',
+ allDef:'of the public activity we can see in the last 60 seconds was made by machines. <em>Five open networks, measured in your browser, equal weight each.</em>',
  wikiDef:'Edits by accounts flagged as bots, plus unflagged accounts making 10+ edits a minute. All 900+ wikis.',
  skyDef:'New posts from accounts posting at machine cadence (8+ in 10 min, not threads), or the same text posted by different accounts.',
  ghDef:'Public events by bot accounts (pushes, pull requests, comments). Arrives in batches, a few minutes late.',
@@ -196,7 +199,9 @@ en:{title:'How dead is<br><i>the internet,</i> right now?',connecting:'connectin
  lemmyDef:'Posts and comments from accounts their own server marks as bots. lemmy.world, with federated content.',
  hfDef:'New public AI models and datasets on the Hugging Face Hub. Not counted in the headline.',
  hfRate:n=>`new models & datasets / hour`,
- readK:'Reading, not writing',
+ readK:'Reading, not writing',atLeast:'at least',
+ hist:(d,w,n)=>`Last 24 h: <b>${d}%</b>${w?` · 7 days: <b>${w}%</b>`:''}<br>hourly 5-min sample · ${n} hours so far`,
+ hist1:(d,n)=>`Hourly 5-min sample: <b>${d}%</b><br>history started Dec 20 · ${n} so far`,
  readP:(tot,day)=>`of ${tot} Wikimedia page views on ${day} came from crawlers and automated traffic. <em>Official Wikimedia data, last full day.</em>`,
  readMx:'people · declared crawlers · automated',
  ctx:'The bigger picture',aiNm:'AI crawlers · Cloudflare',aiHub:'AI CRAWLERS',aiDef:'Who is reading the web to feed AI. The orange cluster pulses in proportion to each crawler’s share of AI crawling (Cloudflare Radar, last 7 days, refreshed hourly). Lines show them reaching into the live network. Not counted in the headline.',aiPc:()=>`bots on the web (24 h)`,aiSub:r=>`crawls ${r} pages per visit sent back`,trend:'machine share, last 30 days',web:(v,br)=>`<b>${v}%</b> of web page requests were bots in the last 24 h${br?`, ${br}% in Brazil`:''}. <em>Cloudflare Radar.</em>`,
@@ -246,6 +251,8 @@ en:{title:'How dead is<br><i>the internet,</i> right now?',connecting:'connectin
 <li><b>Hugging Face</b> is not part of the headline. It shows how fast new AI is being born, not who is posting.</li></ul>
 <h3>Reading, not writing</h3>
 <p>The block under the headline uses the official Wikimedia pageview statistics, which split every page view into <code>user</code>, <code>spider</code> (declared crawlers) and <code>automated</code> (traffic Wikimedia detected as bots that pretend to be people). It covers the last full day in UTC, because Wikimedia publishes it with a delay.</p>
+<h3>The headline and the hourly record</h3>
+<p>The big number gives each of the five networks the same weight, so the busiest one cannot drown out the rest. It reads "at least" because every rule here only catches machines that show themselves. Once an hour a job on GitHub Actions listens to the same five networks for five minutes, applies the same rules, and keeps the result in a public file (<a href="data/history.json" target="_blank" rel="noopener">data/history.json</a>). A separate check decides whether each number is usable: a minimum sample per network, a value between 0 and 100, and a jump of more than three times the recent average is kept but marked and left out of the average. Networks that fail six hours in a row are marked down. The record started on 20 December 2026.</p>
 <h3>Limits, said plainly</h3>
 <ul><li>This is not the whole internet. It is six open windows into it, chosen because they publish live data anyone can check.</li>
 <li>The cadence rules are a floor. They catch rhythm and copying, not a single well-written AI post. A human live-posting an event can trip the cadence rule.</li>
@@ -256,7 +263,7 @@ en:{title:'How dead is<br><i>the internet,</i> right now?',connecting:'connectin
 <h3>What comes next</h3>
 <p>Machine traffic from Cloudflare Radar, broken down by AI company crawler (OpenAI, Anthropic, Meta, Google and others), refreshed every hour. Then our own lab: a public sample of posts classified by two independent AI-text detectors, with the error rate published next to every number.</p>`},
 pt:{title:'Quão morta está<br><i>a internet,</i> agora?',connecting:'conectando',live:'ao vivo',retry:'reconectando',err:'bloqueado',
- allDef:'da atividade pública que vemos nos últimos 60 segundos foi feita por máquinas. <em>Cinco redes abertas, medidas no seu navegador.</em>',
+ allDef:'da atividade pública que vemos nos últimos 60 segundos foi feita por máquinas. <em>Cinco redes abertas, medidas no seu navegador, com peso igual.</em>',
  wikiDef:'Edições de contas marcadas como bot, mais contas sem marca fazendo 10+ edições por minuto. Todas as 900+ wikis.',
  skyDef:'Posts novos de contas em ritmo de máquina (8+ em 10 min, sem contar fios) ou o mesmo texto postado por contas diferentes.',
  ghDef:'Eventos públicos de contas bot (pushes, pull requests, comentários). Chega em lotes, com minutos de atraso.',
@@ -264,7 +271,9 @@ pt:{title:'Quão morta está<br><i>a internet,</i> agora?',connecting:'conectand
  lemmyDef:'Posts e comentários de contas que o próprio servidor marca como bot. lemmy.world, com conteúdo federado.',
  hfDef:'Modelos e bases de dados públicos de IA novos no Hugging Face Hub. Não entra no número principal.',
  hfRate:n=>`modelos e bases novos / hora`,
- readK:'Leitura, não escrita',
+ readK:'Leitura, não escrita',atLeast:'pelo menos',
+ hist:(d,w,n)=>`Últimas 24 h: <b>${d}%</b>${w?` · 7 dias: <b>${w}%</b>`:''}<br>amostra de 5 min a cada hora · ${n} horas até agora`,
+ hist1:(d,n)=>`Amostra de 5 min a cada hora: <b>${d}%</b><br>histórico começou em 20/12 · ${n} até agora`,
  readP:(tot,day)=>`das ${tot} visualizações de páginas da Wikimedia em ${day} vieram de robôs e tráfego automatizado. <em>Dado oficial da Wikimedia, último dia completo.</em>`,
  readMx:'pessoas · robôs declarados · automatizado',
  ctx:'O quadro maior',aiNm:'Robôs de IA · Cloudflare',aiHub:'ROBÔS DE IA',aiDef:'Quem está lendo a web para alimentar IA. O aglomerado laranja pulsa na proporção da fatia de cada robô no rastreamento de IA (Cloudflare Radar, últimos 7 dias, atualizado a cada hora). As linhas mostram eles alcançando a rede ao vivo. Não entra no número principal.',aiPc:()=>`de bots na web (24 h)`,aiSub:r=>`rastreia ${r} páginas por visita devolvida`,trend:'fatia das máquinas, últimos 30 dias',web:(v,br)=>`<b>${v}%</b> dos pedidos de páginas na web foram de bots nas últimas 24 h${br?`, ${br}% no Brasil`:''}. <em>Cloudflare Radar.</em>`,
@@ -314,6 +323,8 @@ pt:{title:'Quão morta está<br><i>a internet,</i> agora?',connecting:'conectand
 <li><b>Hugging Face</b> não entra no número principal. Ele mostra a velocidade com que IA nova nasce, não quem está postando.</li></ul>
 <h3>Leitura, não escrita</h3>
 <p>O bloco abaixo do número principal usa as estatísticas oficiais de visualização da Wikimedia, que separam cada visita em <code>user</code> (pessoas), <code>spider</code> (robôs declarados) e <code>automated</code> (tráfego que a Wikimedia detectou como robô se passando por gente). Vale para o último dia completo em UTC, porque a Wikimedia publica com atraso.</p>
+<h3>A manchete e o registro por hora</h3>
+<p>O número grande dá o mesmo peso a cada uma das cinco redes, para a mais movimentada não abafar as outras. Ele diz "pelo menos" porque toda regra aqui só pega máquinas que se mostram. Uma vez por hora, um job no GitHub Actions escuta as mesmas cinco redes por cinco minutos, aplica as mesmas regras e guarda o resultado num arquivo público (<a href="data/history.json" target="_blank" rel="noopener">data/history.json</a>). Uma verificação separada decide se cada número vale: amostra mínima por rede, valor entre 0 e 100, e um salto maior que três vezes a média recente fica guardado, marcado e fora da média. Rede que falha seis horas seguidas aparece como fora do ar. O registro começou em 20 de dezembro de 2026.</p>
 <h3>Limites, sem rodeio</h3>
 <ul><li>Isso não é a internet inteira. São seis janelas abertas para ela, escolhidas porque publicam dado ao vivo que qualquer um pode conferir.</li>
 <li>As regras de ritmo são um piso. Pegam ritmo e cópia, não um post único bem escrito por IA. Um humano cobrindo um evento ao vivo pode cair na regra de ritmo.</li>
@@ -334,7 +345,7 @@ function applyLang(){
  document.getElementById('min').innerHTML=t(typeof ovl!=='undefined'&&ovl==='ctx'?'ctxHTML':'methodHTML');if(typeof ovl!=='undefined'&&ovl==='ctx')fillCtx();
  for(const k in S)setStatus(k,S[k].status);
 }
-document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;localStorage.setItem('dit-lang',lang);history.replaceState(null,'','#'+lang);applyLang();renderStats();renderRead();renderTrend();renderWeb();renderAI()});
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;localStorage.setItem('dit-lang',lang);history.replaceState(null,'','#'+lang);applyLang();renderStats();renderRead();renderTrend();renderWeb();renderAI();renderHist()});
 const M=document.getElementById('method');
 let ovl='method';function openOv(k){ovl=k;document.getElementById('min').innerHTML=t(k==='ctx'?'ctxHTML':'methodHTML');if(k==='ctx')fillCtx();M.classList.add('open');M.scrollTop=0}
 document.getElementById('methodBtn').onclick=()=>openOv('method');
@@ -601,6 +612,19 @@ function renderTrend(){if(!readTrend||readTrend.length<2)return;const w=120,h=22
 
 /* ---------- Cloudflare Radar snapshot (written hourly by a GitHub Action) ---------- */
 let radar=null;
+let HIST=null;
+async function loadHist(){try{const r=await fetch('data/history.json',{cache:'no-store'});if(!r.ok)return;HIST=await r.json();renderHist()}catch(e){}}
+function renderHist(){const el=$('#hist');if(!HIST||!HIST.points)return;const now=Date.now(),P=HIST.points.filter(p=>p.eq!=null);if(!P.length)return;
+ if(now-Date.parse(P[P.length-1].t)>72*3600e3){el.hidden=true;return}
+ const f=v=>v.toFixed(1).replace('.',lang==='pt'?',':'.'),avg=a=>a.reduce((x,p)=>x+p.eq,0)/a.length;
+ const d=P.filter(p=>now-Date.parse(p.t)<24*3600e3),w=P.filter(p=>now-Date.parse(p.t)<7*24*3600e3);
+ const span=(Date.parse(P[P.length-1].t)-Date.parse(P[0].t))/3600e3;
+ let txt;if(P.length<3)txt=t('hist1')(f(P[P.length-1].eq),P.length);else txt=t('hist')(f(avg(d.length?d:P.slice(-1))),span>=48?f(avg(w)):null,P.length);
+ let svg='';if(w.length>=2){const W=96,H=24,t0=Date.parse(w[0].t),t1=Date.parse(w[w.length-1].t),mn=Math.min(...w.map(p=>p.eq)),mx=Math.max(...w.map(p=>p.eq)),sp=Math.max(2,mx-mn);
+  const pts=w.map(p=>[(W*(Date.parse(p.t)-t0)/Math.max(1,t1-t0)).toFixed(1),(H-2-(H-4)*(p.eq-mn)/sp).toFixed(1)]);const l=pts[pts.length-1];
+  svg=`<svg viewBox="0 0 ${W} ${H}"><polyline fill="none" stroke="#ff5a1f" stroke-width="1.2" points="${pts.map(p=>p.join(',')).join(' ')}"/><circle cx="${l[0]}" cy="${l[1]}" r="2" fill="#ff5a1f"/></svg>`}
+ el.innerHTML=svg+`<span>${txt}</span>`;el.hidden=false}
+loadHist();setInterval(loadHist,10*60000);
 async function loadRadar(){try{const r=await fetch('data/radar.json',{cache:'no-store'});if(!r.ok)return;const d=await r.json();
  if(!d.generated||Date.now()-Date.parse(d.generated)>72*3600e3)return;radar=d;renderWeb();renderAI()}catch(e){}}
 const num=(v,d=1)=>Number(v).toFixed(d).replace('.',lang==='pt'?',':'.');
@@ -649,7 +673,8 @@ function renderStats(){
   const hubEl=$('#h-'+k+' span');hubEl.textContent=n?t({wiki:'hubW',sky:'hubS',gh:'hubG',nostr:'hubN',lemmy:'hubL'}[k])(fmt(n)):''}
  if(hfRate){const el=$('#s-hf');el.querySelector('.pc').innerHTML=`${fmt(Math.round(hfRate))}<small>${t('hfRate')()}</small>`;$('#h-hf span').textContent=t('hubH')(fmt(Math.round(hfRate)))}
  if(S.nostr.status==='on')$('#s-nostr .stt').textContent=noWarm?t('live'):(lang==='pt'?'lendo últimos 10 min':'reading last 10 min');
- if(N>0){const v=100*Mm/N;$('#all').innerHTML=`${v.toFixed(1).replace('.',lang==='pt'?',':'.')}<small>%</small>`}
+ let EQ=0,EQn=0;for(const k of K5){const[n,m]=windowStats(k);if(n>=10){EQ+=100*m/n;EQn++}}
+ if(EQn>=3){const v=EQ/EQn;$('#all').innerHTML=`${v.toFixed(1).replace('.',lang==='pt'?',':'.')}<small>%</small>`}
  const s=Math.floor((Date.now()-start)/1000);let r=0;for(let i=Math.max(0,s-5);i<s;i++)if(secs[i])r+=secs[i][0];
  $('#eps').textContent=t('eps')(fmt(Math.round(r/5)));
  $('#session').textContent=total?t('sess')(fmt(total),fmt(totalM)):'';
