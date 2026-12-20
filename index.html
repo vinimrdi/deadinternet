@@ -98,6 +98,22 @@ button:active{transform:scale(.97)}
 #method p,#method li{font:400 17px/1.55 var(--serif);color:#cfc9bc;max-width:62ch}
 #method ul{padding-left:1.1em}
 #method code{font:12.5px var(--mono);color:var(--ink)}
+#read .tr{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:10.5px;color:var(--mute)}#read .tr svg{width:120px;height:22px;overflow:visible}
+#read .web{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:10.5px;color:var(--mute);display:none}
+#read .web b{font:300 22px/1 var(--serif);color:var(--ink);letter-spacing:-.02em;margin-right:4px;font-weight:300}
+#ctxBtn{display:block;margin-top:10px;color:var(--ink);font-size:11px;letter-spacing:.04em;padding:6px 0;border-bottom:1px solid var(--ember);transition:color .2s var(--eo)}
+#ctxBtn:hover{color:var(--ember)}
+.bars{margin:10px 0 6px;max-width:560px}
+.bars .row{display:grid;grid-template-columns:170px 1fr 70px;gap:10px;align-items:center;font:12px var(--mono);color:#cfc9bc;padding:4px 0}
+.bars .row i{display:block;height:6px;background:var(--line);position:relative}.bars .row i b{position:absolute;inset:0 auto 0 0;background:var(--ember)}
+.bars .row span:last-child{text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px 26px;margin:14px 0}
+.kpis div{border-top:1px solid var(--line);padding-top:10px}
+.kpis b{display:block;font:300 40px/1 var(--serif);color:var(--ink);letter-spacing:-.03em}
+.kpis small{display:block;font:11px/1.5 var(--mono);color:var(--mute);margin-top:6px}
+.tl{list-style:none;padding:0!important}.tl li{display:grid;grid-template-columns:84px 1fr;gap:14px;padding:6px 0;border-top:1px solid var(--line)}.tl li code{color:var(--ember)!important}
+.myth{border-left:2px solid var(--ember);padding:4px 0 4px 14px;margin:12px 0}
+.myth p{margin:2px 0}
 #close{position:fixed;top:18px;right:22px;z-index:6;font-size:12px;color:var(--mute);padding:8px}
 @media (max-height:980px) and (min-width:901px){#feed{display:none}}
 @media (max-width:900px){
@@ -109,6 +125,7 @@ button:active{transform:scale(.97)}
  #feed{display:none}
  #head{max-width:calc(100vw - 32px)}
  .s .pc small{display:block;margin:4px 0 0}.hub span{display:none}
+ #ctxBtn{position:fixed;top:72px;right:16px;margin:0}
 }
 @media (prefers-reduced-motion:reduce){#clock .rec b{animation:none}#tick li{animation:none}.bar b{transition:none}}
 </style>
@@ -120,7 +137,7 @@ button:active{transform:scale(.97)}
  <h1 data-i18n-html="title">How dead is<br><i>the internet,</i> right now?</h1>
  <div id="clock"><span class="rec off" id="rec"><b></b><span data-i18n="connecting">connecting</span></span><span id="now">–</span><span id="eps">–</span></div>
  <div id="big"><div class="n" id="all">–<small>%</small></div><p data-i18n-html="allDef">of the public activity we can see in the last 60 seconds was made by machines.</p></div>
- <div id="read" hidden><div class="k" data-i18n="readK">Reading, not writing</div><div class="v" id="readV">–</div><p id="readP"></p><div class="mx" id="readMx"></div></div>
+ <div id="read" hidden><div class="k" data-i18n="readK">Reading, not writing</div><div class="v" id="readV">–</div><p id="readP"></p><div class="mx" id="readMx"></div><div class="tr" id="readTr"></div><div class="web" id="web"></div></div>
 </div>
 
 <div class="hud" id="src">
@@ -137,6 +154,7 @@ button:active{transform:scale(.97)}
   <div class="pc">–<small></small></div><div class="bar"><b></b></div><div class="df" data-i18n="lemmyDef"></div></div>
  <div class="s hf" id="s-hf"><div class="r1"><span class="nm">Hugging Face</span><span class="st"><i></i><span class="stt" data-i18n="connecting">connecting</span></span></div>
   <div class="pc">–<small></small></div><div class="bar"><b></b></div><div class="df" data-i18n="hfDef"></div></div>
+ <button id="ctxBtn" data-i18n="ctx">The bigger picture</button>
  <button id="methodBtn" data-i18n="method">How this is measured</button>
 </div>
 
@@ -173,6 +191,30 @@ en:{title:'How dead is<br><i>the internet,</i> right now?',connecting:'connectin
  readK:'Reading, not writing',
  readP:(tot,day)=>`of ${tot} Wikimedia page views on ${day} came from crawlers and automated traffic. <em>Official Wikimedia data, last full day.</em>`,
  readMx:'people · declared crawlers · automated',
+ ctx:'The bigger picture',trend:'machine share, last 30 days',web:(v,br)=>`<b>${v}%</b> of web page requests were bots in the last 24 h${br?`, ${br}% in Brazil`:''}. <em>Cloudflare Radar.</em>`,
+ ctxHTML:`<h2 id="mt">The bigger picture</h2>
+<p>The live network shows the last two minutes. This page puts it next to the slower, larger measurements: who moves traffic across the web, who writes it, and which claims about a "dead internet" hold up.</p>
+<h3>What the theory says</h3>
+<p>The dead internet theory was posted on January 5, 2021 by a user called IlluminatiPirate on the Agora Road forum, and went mainstream with The Atlantic in August 2021. It has two layers. The <b>observable</b> one says bots and machine-made content are displacing people online. The <b>conspiratorial</b> one says governments or companies do this on purpose to steer us. This site only measures the first. Nothing here can prove or disprove intent.</p>
+<h3>The numbers that matter now</h3>
+<div class="kpis" id="ctxKpis"></div>
+<h3>Who is crawling the web</h3>
+<div id="ctxRadar"></div>
+<h3>Claims, checked</h3>
+<div class="myth"><p><b>"90% of online content will be AI-generated by 2026."</b></p><p>A 2022 forecast quoted in a Europol report, repeated as fact ever since. No measurement supports it. The best sample we know (Graphite, 55,400 pages from Common Crawl, three detectors) puts new English-language articles at about half AI-written since 2025, and flat.</p></div>
+<div class="myth"><p><b>"Most of the internet is bots."</b></p><p>True for traffic, not for people. Imperva counted automated traffic at 53% of all web traffic in 2025, and Cloudflare saw bots send about 60% of page requests in 2026. That measures requests, not accounts or posts. Human traffic also grew.</p></div>
+<div class="myth"><p><b>"Social feeds are mostly bots."</b></p><p>It depends on the network. Right now, on this page, Bluesky runs around 5 to 9% machine by our rules, while Nostr can pass 50% because a few accounts post every second. There is no single number for "social media".</p></div>
+<h3>Timeline</h3>
+<ul class="tl"><li><code>2016</code><span>Imperva reports bots at 52% of web traffic. Believers later call this the year the internet "died".</span></li>
+<li><code>Jan 2021</code><span>"Dead Internet Theory: Most of the Internet is Fake" is posted on Agora Road.</span></li>
+<li><code>Aug 2021</code><span>The Atlantic publishes "Maybe You Missed It, but the Internet 'Died' Five Years Ago".</span></li>
+<li><code>Nov 2022</code><span>ChatGPT launches. Machine-written text becomes cheap.</span></li>
+<li><code>2024</code><span>AI images like "Shrimp Jesus" flood Facebook feeds and become the theory's mascot.</span></li>
+<li><code>Jan 2025</code><span>Meta removes AI-run profiles from Instagram and Facebook after backlash.</span></li>
+<li><code>Sep 2025</code><span>Sam Altman: "I never took the dead internet theory that seriously but it seems like there are really a lot of LLM-run twitter accounts now".</span></li>
+<li><code>2026</code><span>Digg relaunches, then shuts down over an "unprecedented bot problem". Imperva: automated traffic 53%. Cloudflare: bots about 60% of page requests.</span></li></ul>
+<h3>Sources</h3>
+<ul><li>Cloudflare Radar, live API, CC BY-NC 4.0, refreshed hourly when connected.</li><li>Wikimedia pageview statistics, daily, public domain.</li><li>Imperva / Thales, Bad Bot Report 2026 (2025 data).</li><li>Graphite, AI vs human articles in Common Crawl, 2020 to 2026, via Axios.</li><li>Cloudflare Radar Year in Review 2026, via MIT Technology Review (Dec 16, 2026).</li><li>Wikipedia, "Dead Internet theory".</li></ul>`,
  hubN:n=>`${n} notes/min`,hubL:n=>`${n} posts+comments/min`,hubH:n=>`${n} new / hour`,
  method:'How this is measured',close:'Close',pulse:'Machine share, second by second, since you opened this page',
  blocked:'The live streams are blocked in this preview.',blockedSub:'This page only connects to public data streams. Open it on its own address to watch it run.',
@@ -217,6 +259,30 @@ pt:{title:'Quão morta está<br><i>a internet,</i> agora?',connecting:'conectand
  readK:'Leitura, não escrita',
  readP:(tot,day)=>`das ${tot} visualizações de páginas da Wikimedia em ${day} vieram de robôs e tráfego automatizado. <em>Dado oficial da Wikimedia, último dia completo.</em>`,
  readMx:'pessoas · robôs declarados · automatizado',
+ ctx:'O quadro maior',trend:'fatia das máquinas, últimos 30 dias',web:(v,br)=>`<b>${v}%</b> dos pedidos de páginas na web foram de bots nas últimas 24 h${br?`, ${br}% no Brasil`:''}. <em>Cloudflare Radar.</em>`,
+ ctxHTML:`<h2 id="mt">O quadro maior</h2>
+<p>A rede ao vivo mostra os últimos dois minutos. Esta página coloca isso ao lado das medições maiores e mais lentas: quem move o tráfego da web, quem escreve o conteúdo e quais afirmações sobre a "internet morta" se sustentam.</p>
+<h3>O que a teoria diz</h3>
+<p>A teoria da internet morta foi postada em 5 de janeiro de 2021 por um usuário chamado IlluminatiPirate no fórum Agora Road, e virou assunto geral com a The Atlantic em agosto de 2021. Ela tem duas camadas. A <b>observável</b> diz que bots e conteúdo feito por máquina estão tomando o lugar das pessoas online. A <b>conspiratória</b> diz que governos ou empresas fazem isso de propósito para nos manipular. Este site mede só a primeira. Nada aqui prova ou descarta intenção.</p>
+<h3>Os números que importam agora</h3>
+<div class="kpis" id="ctxKpis"></div>
+<h3>Quem está rastreando a web</h3>
+<div id="ctxRadar"></div>
+<h3>Afirmações, checadas</h3>
+<div class="myth"><p><b>"90% do conteúdo online será gerado por IA até 2026."</b></p><p>Uma previsão de 2022 citada num relatório da Europol e repetida como fato desde então. Nenhuma medição sustenta isso. A melhor amostra que conhecemos (Graphite, 55.400 páginas do Common Crawl, três detectores) mostra cerca de metade dos artigos novos em inglês escritos por IA desde 2025, e estável.</p></div>
+<div class="myth"><p><b>"A maior parte da internet é bot."</b></p><p>Verdade para tráfego, não para pessoas. A Imperva mediu tráfego automatizado em 53% de toda a web em 2025, e a Cloudflare viu bots fazendo cerca de 60% dos pedidos de páginas em 2026. Isso mede requisições, não contas nem posts. O tráfego humano também cresceu.</p></div>
+<div class="myth"><p><b>"As redes sociais são quase só bots."</b></p><p>Depende da rede. Agora, nesta página, o Bluesky fica entre 5 e 9% de máquina pelas nossas regras, enquanto o Nostr pode passar de 50% porque poucas contas postam a cada segundo. Não existe um número único para "redes sociais".</p></div>
+<h3>Linha do tempo</h3>
+<ul class="tl"><li><code>2016</code><span>A Imperva registra bots em 52% do tráfego. Depois, quem acredita na teoria chama esse de o ano em que a internet "morreu".</span></li>
+<li><code>jan 2021</code><span>"Dead Internet Theory: Most of the Internet is Fake" é postado no Agora Road.</span></li>
+<li><code>ago 2021</code><span>A The Atlantic publica "Maybe You Missed It, but the Internet 'Died' Five Years Ago".</span></li>
+<li><code>nov 2022</code><span>Lançamento do ChatGPT. Texto escrito por máquina fica barato.</span></li>
+<li><code>2024</code><span>Imagens de IA como o "Shrimp Jesus" inundam o Facebook e viram mascote da teoria.</span></li>
+<li><code>jan 2025</code><span>A Meta remove perfis tocados por IA do Instagram e do Facebook depois da reação negativa.</span></li>
+<li><code>set 2025</code><span>Sam Altman: "nunca levei a teoria da internet morta tão a sério, mas parece que agora existem muitas contas no Twitter tocadas por LLM".</span></li>
+<li><code>2026</code><span>O Digg relança e fecha por um "problema de bots sem precedentes". Imperva: tráfego automatizado em 53%. Cloudflare: bots em cerca de 60% dos pedidos de páginas.</span></li></ul>
+<h3>Fontes</h3>
+<ul><li>Cloudflare Radar, API ao vivo, CC BY-NC 4.0, atualizado a cada hora quando conectado.</li><li>Estatísticas de visualização da Wikimedia, diárias, domínio público.</li><li>Imperva / Thales, Bad Bot Report 2026 (dados de 2025).</li><li>Graphite, artigos de IA x humanos no Common Crawl, 2020 a 2026, via Axios.</li><li>Cloudflare Radar Year in Review 2026, via MIT Technology Review (16/12/2026).</li><li>Wikipédia, "Dead Internet theory".</li></ul>`,
  hubN:n=>`${n} notas/min`,hubL:n=>`${n} posts+coment./min`,hubH:n=>`${n} novos / hora`,
  method:'Como medimos',close:'Fechar',pulse:'Fatia das máquinas, segundo a segundo, desde que você abriu a página',
  blocked:'Os fluxos ao vivo estão bloqueados nesta prévia.',blockedSub:'A página só conecta em fluxos públicos de dados. Abra no endereço próprio para ver rodando.',
@@ -257,12 +323,14 @@ function applyLang(){
  document.querySelectorAll('[data-i18n]').forEach(e=>{const v=t(e.dataset.i18n);if(typeof v==='string')e.textContent=v});
  document.querySelectorAll('[data-i18n-html]').forEach(e=>e.innerHTML=t(e.dataset.i18nHtml));
  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
- document.getElementById('min').innerHTML=t('methodHTML');
+ document.getElementById('min').innerHTML=t(typeof ovl!=='undefined'&&ovl==='ctx'?'ctxHTML':'methodHTML');if(typeof ovl!=='undefined'&&ovl==='ctx')fillCtx();
  for(const k in S)setStatus(k,S[k].status);
 }
-document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;localStorage.setItem('dit-lang',lang);history.replaceState(null,'','#'+lang);applyLang();renderStats();renderRead()});
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;localStorage.setItem('dit-lang',lang);history.replaceState(null,'','#'+lang);applyLang();renderStats();renderRead();renderTrend();renderWeb()});
 const M=document.getElementById('method');
-document.getElementById('methodBtn').onclick=()=>M.classList.add('open');
+let ovl='method';function openOv(k){ovl=k;document.getElementById('min').innerHTML=t(k==='ctx'?'ctxHTML':'methodHTML');if(k==='ctx')fillCtx();M.classList.add('open');M.scrollTop=0}
+document.getElementById('methodBtn').onclick=()=>openOv('method');
+document.getElementById('ctxBtn').onclick=()=>openOv('ctx');
 document.getElementById('close').onclick=()=>M.classList.remove('open');
 addEventListener('keydown',e=>{if(e.key==='Escape')M.classList.remove('open')});
 const fmt=n=>n.toLocaleString(lang==='pt'?'pt-BR':'en-US');
@@ -510,6 +578,42 @@ function renderRead(){if(!readData)return;const {u,s:sp,a,date}=readData,tot=u+s
  $('#readMx').innerHTML=`<b style="width:${100*u/tot}%;background:#c9c3b4"></b><b style="width:${100*sp/tot}%;background:#a8401a"></b><b style="width:${100*a/tot}%;background:var(--ember)"></b>`;
  $('#readMx').title=t('readMx')}
 
+/* ---------- Wikimedia 30-day trend ---------- */
+let readTrend=null;
+async function loadTrend(){const p2=n=>String(n).padStart(2,'0'),f=d=>`${d.getUTCFullYear()}${p2(d.getUTCMonth()+1)}${p2(d.getUTCDate())}00`;
+ const end=new Date(Date.now()-864e5),start=new Date(Date.now()-31*864e5);
+ try{const v=await Promise.all(['user','spider','automated'].map(async a=>{const r=await fetch(`https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/all-projects/all-access/${a}/daily/${f(start)}/${f(end)}`);if(!r.ok)throw 0;return (await r.json()).items.map(x=>x.views)}));
+  const n=Math.min(...v.map(x=>x.length));readTrend=[];for(let i=0;i<n;i++){const u=v[0][i],m=v[1][i]+v[2][i];readTrend.push(100*m/(u+m))}renderTrend()}catch(e){}}
+function renderTrend(){if(!readTrend||readTrend.length<2)return;const w=120,h=22,mn=Math.min(...readTrend),mx=Math.max(...readTrend),sp=Math.max(1,mx-mn);
+ const pts=readTrend.map((v,i)=>`${(i/(readTrend.length-1)*w).toFixed(1)},${(h-2-(v-mn)/sp*(h-4)).toFixed(1)}`).join(' ');
+ const dec=x=>x.toFixed(0);
+ $('#readTr').innerHTML=`<svg viewBox="0 0 ${w} ${h}"><polyline points="${pts}" fill="none" stroke="#ff5a1f" stroke-width="1.2"/></svg><span>${t('trend')} · ${dec(mn)}–${dec(mx)}%</span>`}
+
+/* ---------- Cloudflare Radar snapshot (written hourly by a GitHub Action) ---------- */
+let radar=null;
+async function loadRadar(){try{const r=await fetch('data/radar.json',{cache:'no-store'});if(!r.ok)return;const d=await r.json();
+ if(!d.generated||Date.now()-Date.parse(d.generated)>72*3600e3)return;radar=d;renderWeb()}catch(e){}}
+const num=(v,d=1)=>Number(v).toFixed(d).replace('.',lang==='pt'?',':'.');
+function renderWeb(){const b=radar&&radar.blocks;if(!b||!b.traffic_world_1d)return;const el=$('#web');
+ el.innerHTML=t('web')(num(b.traffic_world_1d.data.bot),b.traffic_br_1d?num(b.traffic_br_1d.data.bot):null);el.style.display='block'}
+function bars(obj,fmtV,max){const e=Object.entries(obj).filter(([k])=>k!=='other').sort((a,b)=>b[1]-a[1]).slice(0,10);const top=max||Math.max(...e.map(x=>x[1]));
+ return '<div class="bars">'+e.map(([k,v])=>`<div class="row"><span>${esc(k)}</span><i><b style="width:${(100*v/top).toFixed(1)}%"></b></i><span>${fmtV(v)}</span></div>`).join('')+'</div>'}
+function fillCtx(){const k=$('#ctxKpis');if(!k)return;const pt=lang==='pt';const out=[];
+ const b=radar&&radar.blocks;
+ if(b&&b.traffic_world_1d)out.push([num(b.traffic_world_1d.data.bot)+'%',pt?'dos pedidos de páginas na web foram de bots nas últimas 24 h (Cloudflare Radar)':'of web page requests were bots in the last 24 h (Cloudflare Radar)']);
+ if(b&&b.traffic_br_1d)out.push([num(b.traffic_br_1d.data.bot)+'%',pt?'no Brasil, mesmo período (Cloudflare Radar)':'in Brazil, same period (Cloudflare Radar)']);
+ if(readData){const {u,s:sp,a}=readData;out.push([num(100*(sp+a)/(u+sp+a))+'%',pt?'das visualizações da Wikimedia ontem foram de robôs (Wikimedia)':'of Wikimedia page views yesterday were machines (Wikimedia)'])}
+ out.push(['53%',pt?'do tráfego web foi automatizado em 2025 (Imperva, Bad Bot Report 2026)':'of web traffic was automated in 2025 (Imperva, Bad Bot Report 2026)']);
+ out.push(['~50%',pt?'dos artigos novos em inglês são escritos por IA desde 2025 (Graphite)':'of new English-language articles are AI-written since 2025 (Graphite)']);
+ const[n,m]=K5.reduce((a,k)=>{const[x,y]=windowStats(k);return[a[0]+x,a[1]+y]},[0,0]);if(n)out.push([num(100*m/n)+'%',pt?'dos eventos nas 5 redes ao vivo no último minuto foram de máquinas (esta página)':'of events across the 5 live networks in the last minute were machines (this page)']);
+ k.innerHTML=out.map(([v,l])=>`<div><b>${v}</b><small>${l}</small></div>`).join('');
+ const c=$('#ctxRadar');
+ if(!b||!b.ai_bots_7d){c.innerHTML=`<p>${pt?'A conexão com o Cloudflare Radar está sendo ligada. Assim que estiver ativa, aqui aparece a fatia de cada robô de IA (OpenAI, Anthropic, Meta, Google e outros) no tráfego de rastreamento, atualizada a cada hora.':'The Cloudflare Radar connection is being switched on. Once it is live, this shows each AI crawler’s share (OpenAI, Anthropic, Meta, Google and others), refreshed every hour.'}</p>`;return}
+ let h=`<p>${pt?'Fatia de cada robô de IA no tráfego de rastreamento de IA, últimos 7 dias:':'Share of each AI crawler in AI crawling traffic, last 7 days:'}</p>`+bars(b.ai_bots_7d.data,v=>num(v)+'%');
+ if(b.ai_purpose_7d)h+=`<p>${pt?'Para que rastreiam:':'What they crawl for:'}</p>`+bars(b.ai_purpose_7d.data,v=>num(v)+'%');
+ if(b.crawl_refer_7d)h+=`<p>${pt?'Páginas rastreadas para cada visita que devolvem a um site (quanto maior, mais tiram do que dão):':'Pages crawled for every visit sent back to a site (higher means they take more than they give):'}</p>`+bars(b.crawl_refer_7d.data,v=>fmt(Math.round(v))+':1');
+ h+=`<p><em>Cloudflare Radar, CC BY-NC 4.0. ${pt?'Atualizado em':'Updated'} ${new Date(radar.generated).toLocaleString(pt?'pt-BR':'en-US',{dateStyle:'medium',timeStyle:'short'})}.</em></p>`;c.innerHTML=h}
+
 /* ---------- stats & pulse ---------- */
 let shown=null;
 function renderStats(){
@@ -578,7 +682,7 @@ function frame(now){
 window.__frame=frame;
 applyLang();renderStats();
 requestAnimationFrame(frame);
-connectWiki();connectSky();pollGh();NR.forEach(connectNostr);pollLemmy();pollHf();loadRead();
+connectWiki();connectSky();pollGh();NR.forEach(connectNostr);pollLemmy();pollHf();loadRead();loadTrend();loadRadar();setInterval(loadRadar,15*60e3);
 </script>
 </body>
 </html>
