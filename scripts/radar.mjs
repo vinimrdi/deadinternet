@@ -18,6 +18,8 @@ const JOBS = {
   ai_bots_7d: 'ai/bots/summary/USER_AGENT?dateRange=7d&limitPerGroup=10',
   ai_purpose_7d: 'ai/bots/summary/CRAWL_PURPOSE?dateRange=7d',
   crawl_refer_7d: 'bots/crawlers/summary/CRAWL_REFER_RATIO?dateRange=7d',
+  ai_bots_all_7d: 'ai/bots/summary/USER_AGENT?dateRange=7d&limitPerGroup=40',
+  genai_rank: 'ranking/internet_services/top?serviceCategory=Generative%20AI&limit=30',
 };
 
 // Gate: every block must be a non-empty map of finite numbers; shares must add up to ~100.
@@ -54,6 +56,14 @@ for (const [name, path] of Object.entries(JOBS)) {
   try {
     const r = await get(path);
     let data;
+    if (name === 'genai_rank') {
+      // Ordinal ranking of Generative AI services by Cloudflare DNS popularity: {service: rank}
+      const top = Array.isArray(r.top_0) ? r.top_0 : [];
+      data = Object.fromEntries(top.filter(x => x && x.service && Number.isFinite(+x.rank)).map(x => [String(x.service).slice(0, 40), +x.rank]));
+      if (Object.keys(data).length < 5) { const e = new Error('ranking too short'); e.raw = JSON.stringify(r).slice(0, 600); throw e; }
+      blocks[name] = { data, range: r.meta?.top_0?.date || null, updated: r.meta?.lastUpdated || null, fetched: new Date().toISOString() };
+      ok++; continue;
+    }
     try { data = check(name, r.summary_0); } catch (e) { e.raw = JSON.stringify({ keys: Object.keys(r || {}), summary_0: r?.summary_0 }).slice(0, 600); throw e; }
     blocks[name] = { data, range: r.meta?.dateRange?.[0] || null, updated: r.meta?.lastUpdated || null, confidence: r.meta?.confidenceInfo?.level ?? null, fetched: new Date().toISOString() };
     ok++;
