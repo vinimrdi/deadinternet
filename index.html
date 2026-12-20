@@ -3,8 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>How Dead Is the Internet? Live</title>
-<meta name="description" content="A live neural map of public internet activity. Every point is a real event from the last minutes, coloured by whether a human or a machine made it.">
+<title>Dead Internet Theory, live: how dead is the internet right now?</title>
+<meta name="description" content="Dead Internet Theory, measured live: what share of public internet activity is made by machines right now. Every dot is a real event from Wikipedia, Bluesky, GitHub, Nostr, Lemmy and Hugging Face, with open method and sources.">
+<link rel="canonical" href="https://deadinternettheory.live/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#060709">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dead Internet Theory · Live">
+<meta property="og:url" content="https://deadinternettheory.live/">
+<meta property="og:title" content="How dead is the internet, right now?">
+<meta property="og:description" content="The Dead Internet Theory, measured live. Every dot is a real public event, coloured human or machine. Open method and sources.">
+<meta property="og:image" content="https://deadinternettheory.live/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A 3D network of live internet events, orange for machine and white for human, next to the question: How dead is the internet, right now?">
+<meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How dead is the internet, right now?">
+<meta name="twitter:description" content="The Dead Internet Theory, measured live with open data.">
+<meta name="twitter:image" content="https://deadinternettheory.live/og.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://deadinternettheory.live/#site", "url": "https://deadinternettheory.live/", "name": "Dead Internet Theory · Live", "alternateName": "How dead is the internet, right now?", "inLanguage": ["en", "pt-BR"], "description": "Dead Internet Theory, measured live: what share of public internet activity is made by machines right now. Every dot is a real event from Wikipedia, Bluesky, GitHub, Nostr, Lemmy and Hugging Face, with open method and sources.", "about": {"@type": "Thing", "name": "Dead Internet theory", "sameAs": ["https://www.wikidata.org/wiki/Q108370415", "https://en.wikipedia.org/wiki/Dead_Internet_theory"]}, "sameAs": ["https://github.com/vinimrdi/deadinternet"]}, {"@type": "Dataset", "@id": "https://deadinternettheory.live/#dataset", "name": "Live machine share of public internet activity", "description": "Hourly 5-minute samples of the share of public events made by machines (bots, automated accounts, copied or high-cadence posting) across Wikipedia/Wikidata, Bluesky, GitHub, Nostr and Lemmy, averaged with equal weight per network. Plus hourly Cloudflare Radar bot and AI-crawler shares.", "url": "https://deadinternettheory.live/", "isAccessibleForFree": true, "creator": {"@id": "https://deadinternettheory.live/#site"}, "about": {"@type": "Thing", "name": "Dead Internet theory", "sameAs": "https://www.wikidata.org/wiki/Q108370415"}, "keywords": ["dead internet theory", "bot traffic", "AI crawlers", "automated accounts", "Wikipedia bots", "Bluesky bots"], "temporalCoverage": "2026-12-20/..", "measurementTechnique": "Event-level classification in the browser and in an hourly GitHub Actions job: platform bot flags, posting cadence, cross-account text copies. Equal-weight mean across networks with a minimum sample per network.", "isBasedOn": ["https://stream.wikimedia.org/", "https://docs.bsky.app/", "https://docs.github.com/en/rest/activity/events", "https://radar.cloudflare.com/"], "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://deadinternettheory.live/data/history.json"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://deadinternettheory.live/data/radar.json"}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -207,7 +224,56 @@ button:active{transform:scale(.97)}
 
 <div id="blocked"><span data-i18n="blocked">The live streams are blocked in this preview.</span><small data-i18n="blockedSub">This page only connects to public data streams. Open it on its own address to watch it run.</small></div>
 
-<div id="method" role="dialog" aria-modal="true" aria-labelledby="mt"><button id="close" data-i18n="close">Close</button><div class="in" id="min"></div></div>
+<div id="method" role="dialog" aria-modal="true" aria-labelledby="mt"><button id="close" data-i18n="close">Close</button><div class="in" id="min"><article><h2 id="mt">The bigger picture</h2>
+<p>The live network shows the last two minutes. This page puts it next to the slower, larger measurements: who moves traffic across the web, who writes it, and which claims about a "dead internet" hold up.</p>
+<h3>What the theory says</h3>
+<p>The dead internet theory was posted on January 5, 2021 by a user called IlluminatiPirate on the Agora Road forum, and went mainstream with The Atlantic in August 2021. It has two layers. The <b>observable</b> one says bots and machine-made content are displacing people online. The <b>conspiratorial</b> one says governments or companies do this on purpose to steer us. This site only measures the first. Nothing here can prove or disprove intent.</p>
+<h3>The numbers that matter now</h3>
+<div class="kpis" id="ctxKpis"></div>
+<h3>Who is crawling the web</h3>
+<div id="ctxRadar"></div>
+<h3>Claims, checked</h3>
+<div class="myth"><p><b>"90% of online content will be AI-generated by 2026."</b></p><p>A 2022 forecast quoted in a Europol report, repeated as fact ever since. No measurement supports it. The best sample we know (Graphite, 55,400 pages from Common Crawl, three detectors) puts new English-language articles at about half AI-written since 2025, and flat.</p></div>
+<div class="myth"><p><b>"Most of the internet is bots."</b></p><p>True for traffic, not for people. Imperva counted automated traffic at 53% of all web traffic in 2025, and Cloudflare saw bots send about 60% of page requests in 2026. That measures requests, not accounts or posts. Human traffic also grew.</p></div>
+<div class="myth"><p><b>"Social feeds are mostly bots."</b></p><p>It depends on the network. Right now, on this page, Bluesky runs around 5 to 9% machine by our rules, while Nostr can pass 50% because a few accounts post every second. There is no single number for "social media".</p></div>
+<h3>Timeline</h3>
+<ul class="tl"><li><code>2016</code><span>Imperva reports bots at 52% of web traffic. Believers later call this the year the internet "died".</span></li>
+<li><code>Jan 2021</code><span>"Dead Internet Theory: Most of the Internet is Fake" is posted on Agora Road.</span></li>
+<li><code>Aug 2021</code><span>The Atlantic publishes "Maybe You Missed It, but the Internet 'Died' Five Years Ago".</span></li>
+<li><code>Nov 2022</code><span>ChatGPT launches. Machine-written text becomes cheap.</span></li>
+<li><code>2024</code><span>AI images like "Shrimp Jesus" flood Facebook feeds and become the theory's mascot.</span></li>
+<li><code>Jan 2025</code><span>Meta removes AI-run profiles from Instagram and Facebook after backlash.</span></li>
+<li><code>Sep 2025</code><span>Sam Altman: "I never took the dead internet theory that seriously but it seems like there are really a lot of LLM-run twitter accounts now".</span></li>
+<li><code>2026</code><span>Digg relaunches, then shuts down over an "unprecedented bot problem". Imperva: automated traffic 53%. Cloudflare: bots about 60% of page requests.</span></li></ul>
+<h3>Sources</h3>
+<ul><li>Cloudflare Radar, live API, CC BY-NC 4.0, refreshed hourly when connected.</li><li>Wikimedia pageview statistics, daily, public domain.</li><li>Imperva / Thales, Bad Bot Report 2026 (2025 data).</li><li>Graphite, AI vs human articles in Common Crawl, 2020 to 2026, via Axios.</li><li>Cloudflare Radar Year in Review 2026, via MIT Technology Review (Dec 16, 2026).</li><li>Wikipedia, "Dead Internet theory".</li></ul></article><article><h2 id="mt-m">How this is measured</h2>
+<p>Every point in the network is one real event that happened in the last few minutes. Nothing is simulated, replayed or estimated by a model. Points are white when a human made them and ember when a machine did. Hollow ember rings are new AI models and datasets being published. Older points drift outward and fade, so the shape you see is the last two minutes of the internet, in three dimensions plus time.</p>
+<h3>What we watch, live</h3>
+<ul><li><b>Wikimedia EventStreams</b>: every edit on Wikipedia, Wikidata, Commons and the other 900+ wikis, pushed to your browser as it happens.</li>
+<li><b>Bluesky Jetstream</b>: every new public post on the Bluesky network, in real time.</li>
+<li><b>Nostr</b>: new public notes from open Nostr relays (Primal, Damus, nos.lol), in real time.</li>
+<li><b>Lemmy</b>: new posts and comments on lemmy.world, the largest Lemmy server, which also shows posts federated from other servers. Polled every 30 seconds.</li>
+<li><b>GitHub public events</b>: the public activity feed of GitHub, polled every 20 seconds.</li>
+<li><b>Hugging Face Hub</b>: every new public model and dataset, polled every 30 seconds.</li></ul>
+<h3>What counts as a machine</h3>
+<ul><li><b>Wikimedia</b>: the edit carries the official bot flag, or the account made 10 or more edits in the last 60 seconds without the flag.</li>
+<li><b>Bluesky and Nostr</b>: the account posted 8 or more top-level posts in the last 10 minutes, or the same text (30+ characters, links and numbers removed) was posted by two or more different accounts in that window. Matching copies are joined by an ember line.</li>
+<li><b>Lemmy</b>: the account is marked as a bot by its own server. Lemmy asks bot operators to set this flag.</li>
+<li><b>GitHub</b>: the account is a registered bot (its name ends in <code>[bot]</code>).</li>
+<li><b>Hugging Face</b> is not part of the headline. It shows how fast new AI is being born, not who is posting.</li></ul>
+<h3>Reading, not writing</h3>
+<p>The block under the headline uses the official Wikimedia pageview statistics, which split every page view into <code>user</code>, <code>spider</code> (declared crawlers) and <code>automated</code> (traffic Wikimedia detected as bots that pretend to be people). It covers the last full day in UTC, because Wikimedia publishes it with a delay.</p>
+<h3>The headline and the hourly record</h3>
+<p>The big number gives each of the five networks the same weight, so the busiest one cannot drown out the rest. It reads "at least" because every rule here only catches machines that show themselves. Once an hour a job on GitHub Actions listens to the same five networks for five minutes, applies the same rules, and keeps the result in a public file (<a href="data/history.json" target="_blank" rel="noopener">data/history.json</a>). A separate check decides whether each number is usable: a minimum sample per network, a value between 0 and 100, and a jump of more than three times the recent average is kept but marked and left out of the average. Networks that fail six hours in a row are marked down. The record started on 20 December 2026.</p>
+<h3>Limits, said plainly</h3>
+<ul><li>This is not the whole internet. It is six open windows into it, chosen because they publish live data anyone can check.</li>
+<li>The cadence rules are a floor. They catch rhythm and copying, not a single well-written AI post. A human live-posting an event can trip the cadence rule.</li>
+<li>The headline number adds events from five streams in the last 60 seconds. Wikimedia and Bluesky weigh most because they are the busiest.</li>
+<li>The Bluesky and Nostr rules need history. When the page opens it reads the last 10 minutes of each stream to learn cadence and repeated texts. Those posts are not drawn or counted.</li>
+<li>Lemmy only knows the bots that declare themselves. GitHub delays its public feed by up to several minutes and caps what it shows.</li>
+<li>No post text or human username is stored or shown. Numbers are computed in your browser and vanish when you close the page.</li></ul>
+<h3>What comes next</h3>
+<p>Machine traffic from Cloudflare Radar, broken down by AI company crawler (OpenAI, Anthropic, Meta, Google and others), refreshed every hour. Then our own lab: a public sample of posts classified by two independent AI-text detectors, with the error rate published next to every number.</p></article></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
