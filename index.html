@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://huggingface.co https://wikimedia.org https://stream.wikimedia.org https://lemmy.world wss://*.bsky.network wss://relay.primal.net wss://relay.damus.io wss://nos.lol; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dead Internet Theory, live: how dead is the internet right now?</title>
 <meta name="description" content="Dead Internet Theory, measured live: what share of public internet activity is made by machines right now. Every dot is a real event from Wikipedia, Bluesky, GitHub, Nostr, Lemmy and Hugging Face, with open method and sources.">
@@ -304,7 +306,7 @@ button:active{transform:scale(.97)}
 <h3>AI-written text, measured daily</h3>
 <p>Once a day a robot takes about 300 fresh English news articles from the GDELT stream (at most 2 per site, 150+ words each) and runs an open AI-text detector (tabularisai/ai-text-detection). Before using it we tested it: it wrongly flags 1.6% of human news written before ChatGPT and catches 71% of news written by 2024 AI models. The published share removes that known error (Rogan-Gladen correction), so it is a floor. We tried the same on short Bluesky posts and dropped it: the detector scored human tweets from 2017 the same as posts from today. Results live in <a href="data/aiweb.json" target="_blank" rel="noopener">data/aiweb.json</a>. No site is named.</p></article></div></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
 "use strict";
 /* ---------- text ---------- */
@@ -502,6 +504,8 @@ function tick(src,machine,label){const now=performance.now();if(now-tkLast<260||
  li.innerHTML=`<span>${d.toTimeString().slice(0,8)}</span><span class="k">${src}</span><span><span class="w">${machine?t('machine'):t('human')}</span> · ${label}</span>`;
  TK.appendChild(li);while(TK.children.length>9)TK.firstChild.remove()}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const BAD=/(nigg|\bfag|retard|kike|chink|tranny|porra|caralho|buceta|viado|\bputa\b|fuck|shit|cunt|nazi|hitler|porn|xxx|casino|crypto|airdrop|onlyfans|bitcoin|telegram|t\.me|http|www)/i;
+const nmz=(s,n)=>{s=String(s||'').normalize('NFKC').replace(/[^\p{L}\p{N}._\-\[\]:/ ]/gu,'').slice(0,n);return BAD.test(s)?'•••':esc(s)};
 
 /* ---------- 3D ---------- */
 const cvs=document.getElementById('g');
@@ -596,7 +600,7 @@ function connectWiki(){
   record('wiki',machine);
   spawn('wiki',e.wiki||'?',u,machine);
   const site=(e.server_name||e.wiki||'').replace('.org','');
-  tick('WIKI',machine,machine?`${e.bot?t('bot')+' · '+esc(u).slice(0,28):t('fast')+' · 10+/min'} · ${esc(site)}`:`${t('edit')} · ${esc(site)}`)};
+  tick('WIKI',machine,machine?`${e.bot?t('bot')+' · '+nmz(u,28):t('fast')+' · 10+/min'} · ${esc(site)}`:`${t('edit')} · ${esc(site)}`)};
  es.onerror=()=>{if(!opened){es.close();setStatus('wiki','err');setTimeout(connectWiki,15000)}else setStatus('wiki','retry')};
 }
 setInterval(()=>{const cut=Date.now()-60000;for(const[k,r]of wikiRate)if(!r.length||r[r.length-1]<cut)wikiRate.delete(k)},10000);
@@ -624,7 +628,7 @@ function connectSky(){
   const lg=(rec.langs&&rec.langs[0])||'und';
   const node=spawn('sky',lg,did,machine,linkTo);
   if(n.length>=30){const x=texts.get(n);if(x&&!x.node)x.node=node}
-  tick('SKY',machine,machine?`${dup?t('dup'):t('cad')} · ${dup?'':r.length+'/10min · '}${esc(lg)}`:`${t('post')} · ${esc(lg)}`)};
+  tick('SKY',machine,machine?`${dup?t('dup'):t('cad')} · ${dup?'':r.length+'/10min · '}${nmz(lg,8)}`:`${t('post')} · ${nmz(lg,8)}`)};
  ws.onclose=()=>{setStatus('sky',skyOpened?'retry':'err');jsI=(jsI+1)%JS.length;setTimeout(connectSky,skyOpened?1500:15000)};
 }
 setInterval(()=>{const cut=Date.now()-600000;for(const[k,r]of skyRate)if(!r.length||r[r.length-1]<cut)skyRate.delete(k);for(const[k,x]of texts)if(x.t<cut)texts.delete(k)},15000);
@@ -646,7 +650,7 @@ async function pollGh(){
 setInterval(()=>{const n=Math.ceil(ghQueue.length/40);for(let k=0;k<n&&ghQueue.length;k++){const e=ghQueue.shift();const login=(e.actor&&e.actor.login)||'?';
  const p=e.payload||{},ref=String(p.ref||(p.pull_request&&p.pull_request.head&&p.pull_request.head.ref)||'').replace(/^refs\/heads\//,'');
  const agent=AGENT_RE.exec(ref),machine=/\[bot\]$/.test(login)||!!agent;record('gh',machine);spawn('gh',(e.type||'Event').replace('Event',''),login,machine);
- tick('GH',machine,agent?`${t('agent')} · ${esc(agent[1])} · ${esc((e.type||'').replace('Event',''))}`:machine?`${esc(login).slice(0,26)} · ${esc((e.type||'').replace('Event',''))}`:`${esc((e.type||'').replace('Event',''))}`)}},500);
+ tick('GH',machine,agent?`${t('agent')} · ${esc(agent[1])} · ${esc((e.type||'').replace('Event',''))}`:machine?`${nmz(login,26)} · ${esc((e.type||'').replace('Event',''))}`:`${esc((e.type||'').replace('Event',''))}`)}},500);
 const AGENT_RE=/^(claude|codex|cursor|copilot|devin|jules)\//;
 
 const $=s=>document.querySelector(s);
@@ -672,7 +676,7 @@ function connectNostr(url){
   const cl=(tags.find(x=>x[0]==='client')||[])[1]||'other';
   const node=spawn('nostr',String(cl).slice(0,24),pk,machine,linkTo);
   if(n.length>=30){const x=noTexts.get(n);if(x&&!x.node)x.node=node}
-  tick('NOSTR',machine,machine?`${dup?t('dup'):t('cad')}${dup?'':' · '+r.length+'/10min'}`:`${t('post')} · ${esc(String(cl).slice(0,18))}`)};
+  tick('NOSTR',machine,machine?`${dup?t('dup'):t('cad')}${dup?'':' · '+r.length+'/10min'}`:`${t('post')} · ${nmz(cl,18)}`)};
  ws.onclose=()=>{if(opened)noOpen--;if(!noOpen)setStatus('nostr',noEver?'retry':'err');setTimeout(()=>connectNostr(url),opened?3000:20000)};
 }
 setInterval(()=>{const cut=Date.now()-600000;for(const[k,r]of noRate)if(!r.length||r[r.length-1]<cut)noRate.delete(k);for(const[k,x]of noTexts)if(x.t<cut)noTexts.delete(k)},15000);
@@ -693,7 +697,7 @@ async function pollLemmy(){
  setTimeout(pollLemmy,30000)}
 setInterval(()=>{const n=Math.ceil(lmQueue.length/60);for(let k=0;k<n&&lmQueue.length;k++){const x=lmQueue.shift();
  record('lemmy',x.bot);spawn('lemmy',x.com,x.actor,x.bot);
- tick('LEMMY',x.bot,`${x.bot?t('bot')+' · ':''}${x.kind==='post'?t('post'):(lang==='pt'?'comentário':'comment')} · ${esc(x.com).slice(0,22)}`)}},500);
+ tick('LEMMY',x.bot,`${x.bot?t('bot')+' · ':''}${x.kind==='post'?t('post'):(lang==='pt'?'comentário':'comment')} · ${nmz(x.com,22)}`)}},500);
 
 /* ---------- Hugging Face ---------- */
 let hfSeen=new Set(),hfQueue=[],hfOk=false,hfFirst=true,hfRate=0;
@@ -711,7 +715,7 @@ async function pollHf(){
  }catch(e){setStatus('hf',hfOk?'retry':'err')}
  setTimeout(pollHf,30000)}
 setInterval(()=>{if(!hfQueue.length)return;const x=hfQueue.shift();spawn('hf',x.tag,x.author,2);
- tick('HF',false,`${x.kind==='model'?(lang==='pt'?'novo modelo':'new model'):(lang==='pt'?'nova base':'new dataset')} · ${esc(x.tag).slice(0,22)}`)},1500);
+ tick('HF',false,`${x.kind==='model'?(lang==='pt'?'novo modelo':'new model'):(lang==='pt'?'nova base':'new dataset')} · ${nmz(x.tag,22)}`)},1500);
 
 /* ---------- Wikimedia pageviews: who reads ---------- */
 let readData=null;
