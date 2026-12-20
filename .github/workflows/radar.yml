@@ -6,7 +6,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: data-writer
+  group: radar
   cancel-in-progress: false
 jobs:
   snapshot:

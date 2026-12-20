@@ -1,0 +1,38 @@
+name: Keeper (hourly heartbeat)
+# GitHub's own schedule can be late or skip runs. This job wakes the data robots once an hour,
+# then hands over to a fresh copy of itself before the 6-hour job limit.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '50 */6 * * *'
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  group: keeper
+  cancel-in-progress: false
+jobs:
+  keep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Wake the robots every hour
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          for i in 1 2 3 4 5; do
+            H=$(date -u +%H)
+            gh workflow run pulse.yml -R "$REPO" || echo "pulse dispatch failed"
+            gh workflow run radar.yml -R "$REPO" || echo "radar dispatch failed"
+            if [ "$H" = "08" ]; then gh workflow run xnotes.yml -R "$REPO" || true; fi
+            if [ "$H" = "03" ]; then gh workflow run ghagents.yml -R "$REPO" || true; fi
+            if [ "$H" = "04" ]; then gh workflow run stackoverflow.yml -R "$REPO" || true; fi
+            echo "woke robots at $(date -u +%H:%M)"
+            sleep 3540
+          done
+      - name: Hand over to the next keeper
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run keeper.yml -R "${{ github.repository }}"
