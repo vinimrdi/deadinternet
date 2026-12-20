@@ -1,0 +1,30 @@
+name: Stack Overflow (monthly questions)
+on:
+  schedule:
+    - cron: '29 4 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: stackoverflow
+  cancel-in-progress: false
+jobs:
+  stackoverflow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Count new Stack Overflow questions
+        run: node scripts/stackoverflow.mjs
+      - name: Commit
+        run: |
+          git add data/stackoverflow.json
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git config user.name "pulse-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Stack Overflow $(date -u +%Y-%m-%d)"
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && exit 0; sleep $((i*5)); done
+          exit 1
