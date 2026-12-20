@@ -6,7 +6,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: data-writer
+  group: xnotes
   cancel-in-progress: false
 jobs:
   xnotes:
