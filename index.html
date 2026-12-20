@@ -81,6 +81,7 @@ button:active{transform:scale(.97)}
 .s .df{font-size:10.5px;color:var(--mute);margin-top:6px;line-height:1.45}
 @media (max-height:1020px) and (min-width:901px){.s .df{display:none}#src .s:hover .df{display:block}}
 .s.hf .bar{display:none}
+#head.settle #read,#head.settle #theory,#head.settle #hist{opacity:0}#read,#theory,#hist{transition:opacity .5s}
 #theory{margin-top:clamp(14px,2vw,22px);max-width:36ch;padding-top:12px;border-top:1px solid var(--line)}
 #theory .k{font-size:10.5px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
 #theory .tw{min-height:7.4em;transition:opacity .45s}#theory .tw.out{opacity:0}
@@ -191,7 +192,7 @@ button:active{transform:scale(.97)}
 <canvas id="g" aria-label="Live 3D network of internet activity"></canvas>
 <div id="scrimT"></div><div id="scrimB"></div>
 
-<div class="hud" id="head">
+<div class="hud settle" id="head">
  <h1 data-i18n-html="title">How dead is<br><i>the internet,</i> right now?</h1>
  <div id="clock"><span class="rec off" id="rec"><b></b><span data-i18n="connecting">connecting</span></span><span id="now">–</span><span id="eps">–</span></div>
  <div id="big"><div class="al" data-i18n="atLeast">at least</div><div class="n" id="all">–<small>%</small></div><p data-i18n-html="allDef">of the public activity in the last 60 seconds came from machines.</p><div id="hist" hidden></div></div>
@@ -892,6 +893,7 @@ function fitLeft(){const ids=['web','readTr','read','hist','theory'].map(i=>docu
  if(innerWidth<=900)return;const f=$('#foot').getBoundingClientRect().top-18;
  for(const e of ids){if($('#head').getBoundingClientRect().bottom<=f)break;e&&e.classList.add('fx')}}
 setInterval(fitLeft,1500);addEventListener('resize',fitLeft);
+new MutationObserver(()=>requestAnimationFrame(fitLeft)).observe($('#head'),{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
 {const ro=new ResizeObserver(size);ro.observe(document.body);ro.observe($('#head'));ro.observe($('#src'));}size();
 const hubEls={wiki:$('#h-wiki'),sky:$('#h-sky'),gh:$('#h-gh'),nostr:$('#h-nostr'),lemmy:$('#h-lemmy'),hf:$('#h-hf'),ai:$('#h-ai'),x:$('#h-x')},tmp=new THREE.Vector3();
 let last=performance.now(),t0=last;
@@ -917,7 +919,7 @@ function frame(now){
 window.__frame=frame;
 applyLang();renderStats();
 requestAnimationFrame(frame);
-connectWiki();connectSky();pollGh();NR.forEach(connectNostr);pollLemmy();pollHf();loadRead();loadTrend();loadRadar();loadX();loadAg();loadSo();loadAw();setTimeout(renderTheory,2500);setTimeout(renderTheory,6000);setInterval(loadRadar,15*60e3);
+connectWiki();connectSky();pollGh();NR.forEach(connectNostr);pollLemmy();pollHf();loadRead();loadTrend();loadRadar();loadX();loadAg();loadSo();loadAw();setTimeout(renderTheory,1200);setTimeout(()=>{renderTheory();fitLeft();$('#head').classList.remove('settle')},2500);setTimeout(renderTheory,6000);setInterval(loadRadar,15*60e3);
 </script>
 </body>
 </html>
