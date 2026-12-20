@@ -44,7 +44,7 @@ button:active{transform:scale(.97)}
 .lang{display:flex;justify-content:flex-end;gap:2px;margin-bottom:22px}
 .lang button{padding:4px 8px;color:var(--dim);font-size:11px;letter-spacing:.06em;transition:color .2s var(--eo)}
 .lang button[aria-pressed=true]{color:var(--ink)}
-.s{padding:14px 0;border-top:1px solid var(--line)}
+.s{padding:10px 0;border-top:1px solid var(--line)}
 .s:last-of-type{border-bottom:1px solid var(--line)}
 .s .r1{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .s .nm{font-size:12px;color:var(--ink)}
@@ -52,11 +52,21 @@ button:active{transform:scale(.97)}
 .s .st i{width:6px;height:6px;border-radius:50%;background:var(--dim)}
 .s .st.on i{background:#c9c3b4}
 .s .st.err i{background:transparent;box-shadow:inset 0 0 0 1px var(--mute)}
-.s .pc{font:300 34px/1 var(--serif);font-variant-numeric:tabular-nums;margin-top:6px;letter-spacing:-.02em}
+.s .pc{font:300 27px/1 var(--serif);font-variant-numeric:tabular-nums;margin-top:4px;letter-spacing:-.02em}
 .s .pc small{font:400 11px var(--mono);color:var(--mute);letter-spacing:0;margin-left:6px}
-.bar{height:2px;background:var(--line);margin-top:9px;position:relative;overflow:hidden}
+.bar{height:2px;background:var(--line);margin-top:7px;position:relative;overflow:hidden}
 .bar b{position:absolute;inset:0 auto 0 0;background:var(--ember);width:0;transition:width .7s var(--eo)}
-.s .df{font-size:10.5px;color:var(--mute);margin-top:7px;line-height:1.45}
+.s .df{font-size:10.5px;color:var(--mute);margin-top:6px;line-height:1.45}
+@media (max-height:1020px) and (min-width:901px){.s .df{display:none}#src .s:hover .df{display:block}}
+.s.hf .bar{display:none}
+#read{margin-top:clamp(16px,2.2vw,26px);max-width:34ch;padding-top:12px;border-top:1px solid var(--line)}
+#read .k{font-size:10.5px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+#read .v{font:300 clamp(30px,3.2vw,44px)/1 var(--serif);letter-spacing:-.03em;color:var(--ink);margin-top:6px;font-variant-numeric:tabular-nums}
+#read .v small{font-size:.5em;color:var(--mute);letter-spacing:0}
+#read p{font:400 14px/1.4 var(--serif);color:#cfc9bc;margin-top:6px}
+#read p em{font-style:normal;color:var(--mute)}
+#read .mx{display:flex;height:3px;margin-top:10px;gap:2px}#read .mx b{display:block;height:100%}
+@media (max-height:820px) and (min-width:901px){#read{display:none}}
 #methodBtn{margin-top:16px;color:var(--mute);font-size:11px;letter-spacing:.04em;padding:6px 0;border-bottom:1px solid var(--dim);transition:color .2s var(--eo)}
 #methodBtn:hover{color:var(--ink)}
 /* bottom: pulse + ticker */
@@ -89,9 +99,10 @@ button:active{transform:scale(.97)}
 #method ul{padding-left:1.1em}
 #method code{font:12.5px var(--mono);color:var(--ink)}
 #close{position:fixed;top:18px;right:22px;z-index:6;font-size:12px;color:var(--mute);padding:8px}
-@media (max-height:760px) and (min-width:901px){#feed{display:none}}
+@media (max-height:980px) and (min-width:901px){#feed{display:none}}
 @media (max-width:900px){
- #src{position:fixed;top:auto;bottom:150px;left:16px;right:16px;width:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+ #src{position:fixed;top:auto;bottom:130px;left:16px;right:16px;width:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px 10px}
+ #read{display:none}
  .lang{position:fixed;top:14px;right:12px;margin:0}
  .s{border:0!important;padding:0}.s .df{display:none}.s .pc{font-size:24px}.s .r1{flex-direction:column;gap:2px}
  #methodBtn{position:fixed;top:44px;right:16px;margin:0}
@@ -109,6 +120,7 @@ button:active{transform:scale(.97)}
  <h1 data-i18n-html="title">How dead is<br><i>the internet,</i> right now?</h1>
  <div id="clock"><span class="rec off" id="rec"><b></b><span data-i18n="connecting">connecting</span></span><span id="now">–</span><span id="eps">–</span></div>
  <div id="big"><div class="n" id="all">–<small>%</small></div><p data-i18n-html="allDef">of the public activity we can see in the last 60 seconds was made by machines.</p></div>
+ <div id="read" hidden><div class="k" data-i18n="readK">Reading, not writing</div><div class="v" id="readV">–</div><p id="readP"></p><div class="mx" id="readMx"></div></div>
 </div>
 
 <div class="hud" id="src">
@@ -119,6 +131,12 @@ button:active{transform:scale(.97)}
   <div class="pc">–<small></small></div><div class="bar"><b></b></div><div class="df" data-i18n="skyDef">New posts from accounts posting at machine cadence (8+ in 10 min, not threads), or the same text posted by different accounts.</div></div>
  <div class="s" id="s-gh"><div class="r1"><span class="nm">GitHub</span><span class="st"><i></i><span class="stt" data-i18n="connecting">connecting</span></span></div>
   <div class="pc">–<small></small></div><div class="bar"><b></b></div><div class="df" data-i18n="ghDef">Public events by bot accounts (pushes, pull requests, comments). Arrives in batches, a few minutes late.</div></div>
+ <div class="s" id="s-nostr"><div class="r1"><span class="nm">Nostr</span><span class="st"><i></i><span class="stt" data-i18n="connecting">connecting</span></span></div>
+  <div class="pc">–<small></small></div><div class="bar"><b></b></div><div class="df" data-i18n="nostrDef"></div></div>
+ <div class="s" id="s-lemmy"><div class="r1"><span class="nm">Lemmy</span><span class="st"><i></i><span class="stt" data-i18n="connecting">connecting</span></span></div>
+  <div class="pc">–<small></small></div><div class="bar"><b></b></div><div class="df" data-i18n="lemmyDef"></div></div>
+ <div class="s hf" id="s-hf"><div class="r1"><span class="nm">Hugging Face</span><span class="st"><i></i><span class="stt" data-i18n="connecting">connecting</span></span></div>
+  <div class="pc">–<small></small></div><div class="bar"><b></b></div><div class="df" data-i18n="hfDef"></div></div>
  <button id="methodBtn" data-i18n="method">How this is measured</button>
 </div>
 
@@ -130,6 +148,9 @@ button:active{transform:scale(.97)}
 <div class="hub" id="h-wiki"><b>WIKI</b><span></span></div>
 <div class="hub" id="h-sky"><b>BLUESKY</b><span></span></div>
 <div class="hub" id="h-gh"><b>GITHUB</b><span></span></div>
+<div class="hub" id="h-nostr"><b>NOSTR</b><span></span></div>
+<div class="hub" id="h-lemmy"><b>LEMMY</b><span></span></div>
+<div class="hub" id="h-hf"><b>HUGGING FACE</b><span></span></div>
 
 <div id="blocked"><span data-i18n="blocked">The live streams are blocked in this preview.</span><small data-i18n="blockedSub">This page only connects to public data streams. Open it on its own address to watch it run.</small></div>
 
@@ -141,63 +162,93 @@ button:active{transform:scale(.97)}
 /* ---------- text ---------- */
 const T={
 en:{title:'How dead is<br><i>the internet,</i> right now?',connecting:'connecting',live:'live',retry:'reconnecting',err:'blocked',
- allDef:'of the public activity we can see in the last 60 seconds was made by machines. <em>Three open streams, measured in your browser.</em>',
+ allDef:'of the public activity we can see in the last 60 seconds was made by machines. <em>Five open networks, measured in your browser.</em>',
  wikiDef:'Edits by accounts flagged as bots, plus unflagged accounts making 10+ edits a minute. All 900+ wikis.',
  skyDef:'New posts from accounts posting at machine cadence (8+ in 10 min, not threads), or the same text posted by different accounts.',
  ghDef:'Public events by bot accounts (pushes, pull requests, comments). Arrives in batches, a few minutes late.',
+ nostrDef:'Notes from open relays. Same rules as Bluesky: machine cadence or the same text from different accounts.',
+ lemmyDef:'Posts and comments from accounts their own server marks as bots. lemmy.world, with federated content.',
+ hfDef:'New public AI models and datasets on the Hugging Face Hub. Not counted in the headline.',
+ hfRate:n=>`new models & datasets / hour`,
+ readK:'Reading, not writing',
+ readP:(tot,day)=>`of ${tot} Wikimedia page views on ${day} came from crawlers and automated traffic. <em>Official Wikimedia data, last full day.</em>`,
+ readMx:'people · declared crawlers · automated',
+ hubN:n=>`${n} notes/min`,hubL:n=>`${n} posts+comments/min`,hubH:n=>`${n} new / hour`,
  method:'How this is measured',close:'Close',pulse:'Machine share, second by second, since you opened this page',
  blocked:'The live streams are blocked in this preview.',blockedSub:'This page only connects to public data streams. Open it on its own address to watch it run.',
  ofN:n=>`of ${n} / min`,eps:n=>`${n} events/s`,sess:(n,m)=>`Since you opened this page: ${n} events, ${m} by machines.`,
  human:'human',machine:'machine',bot:'bot',fast:'fast',dup:'copy',cad:'cadence',post:'post',edit:'edit',
  hubW:n=>`${n} edits/min`,hubS:n=>`${n} posts/min`,hubG:n=>`${n} events/min`,
  methodHTML:`<h2 id="mt">How this is measured</h2>
-<p>Every point in the network is one real event that happened in the last few minutes. Nothing is simulated, replayed or estimated by a model. Points are white when a human made them and ember when a machine did. Older points drift outward and fade, so the shape you see is the last two minutes of the internet, in three dimensions plus time.</p>
-<h3>What we watch</h3>
+<p>Every point in the network is one real event that happened in the last few minutes. Nothing is simulated, replayed or estimated by a model. Points are white when a human made them and ember when a machine did. Hollow ember rings are new AI models and datasets being published. Older points drift outward and fade, so the shape you see is the last two minutes of the internet, in three dimensions plus time.</p>
+<h3>What we watch, live</h3>
 <ul><li><b>Wikimedia EventStreams</b>: every edit on Wikipedia, Wikidata, Commons and the other 900+ wikis, pushed to your browser as it happens.</li>
 <li><b>Bluesky Jetstream</b>: every new public post on the Bluesky network, in real time.</li>
-<li><b>GitHub public events</b>: the public activity feed of GitHub, polled every 20 seconds.</li></ul>
+<li><b>Nostr</b>: new public notes from open Nostr relays (Primal, Damus, nos.lol), in real time.</li>
+<li><b>Lemmy</b>: new posts and comments on lemmy.world, the largest Lemmy server, which also shows posts federated from other servers. Polled every 30 seconds.</li>
+<li><b>GitHub public events</b>: the public activity feed of GitHub, polled every 20 seconds.</li>
+<li><b>Hugging Face Hub</b>: every new public model and dataset, polled every 30 seconds.</li></ul>
 <h3>What counts as a machine</h3>
 <ul><li><b>Wikimedia</b>: the edit carries the official bot flag, or the account made 10 or more edits in the last 60 seconds without the flag.</li>
-<li><b>Bluesky</b>: the account posted 8 or more top-level posts in the last 10 minutes, or the same text (30+ characters, links and numbers removed) was posted by two or more different accounts in that window. Matching copies are joined by an ember line.</li>
-<li><b>GitHub</b>: the account is a registered bot (its name ends in <code>[bot]</code>).</li></ul>
+<li><b>Bluesky and Nostr</b>: the account posted 8 or more top-level posts in the last 10 minutes, or the same text (30+ characters, links and numbers removed) was posted by two or more different accounts in that window. Matching copies are joined by an ember line.</li>
+<li><b>Lemmy</b>: the account is marked as a bot by its own server. Lemmy asks bot operators to set this flag.</li>
+<li><b>GitHub</b>: the account is a registered bot (its name ends in <code>[bot]</code>).</li>
+<li><b>Hugging Face</b> is not part of the headline. It shows how fast new AI is being born, not who is posting.</li></ul>
+<h3>Reading, not writing</h3>
+<p>The block under the headline uses the official Wikimedia pageview statistics, which split every page view into <code>user</code>, <code>spider</code> (declared crawlers) and <code>automated</code> (traffic Wikimedia detected as bots that pretend to be people). It covers the last full day in UTC, because Wikimedia publishes it with a delay.</p>
 <h3>Limits, said plainly</h3>
-<ul><li>This is not the whole internet. It is three open windows into it, chosen because they publish live data anyone can check.</li>
-<li>The Bluesky rule is a floor. It catches cadence and copying, not a single well-written AI post. A human live-posting an event can trip the cadence rule.</li>
-<li>The headline number adds events from all three streams in the last 60 seconds. Wikimedia and Bluesky dominate it because they are the busiest.</li>
-<li>The Bluesky rules need 10 minutes of history. When the page opens it replays the last 10 minutes of the stream to learn cadence and repeated texts. Replayed posts are not drawn or counted.</li>
-<li>GitHub delays its public feed by up to several minutes and caps what it shows.</li>
+<ul><li>This is not the whole internet. It is six open windows into it, chosen because they publish live data anyone can check.</li>
+<li>The cadence rules are a floor. They catch rhythm and copying, not a single well-written AI post. A human live-posting an event can trip the cadence rule.</li>
+<li>The headline number adds events from five streams in the last 60 seconds. Wikimedia and Bluesky weigh most because they are the busiest.</li>
+<li>The Bluesky and Nostr rules need history. When the page opens it reads the last 10 minutes of each stream to learn cadence and repeated texts. Those posts are not drawn or counted.</li>
+<li>Lemmy only knows the bots that declare themselves. GitHub delays its public feed by up to several minutes and caps what it shows.</li>
 <li>No post text or human username is stored or shown. Numbers are computed in your browser and vanish when you close the page.</li></ul>
 <h3>What comes next</h3>
-<p>Machine traffic from Cloudflare Radar, updated every 15 minutes. Then our own lab: a public sample of posts classified by two independent AI-text detectors, with the error rate measured against known human and known AI text and published next to every number.</p>`},
+<p>Machine traffic from Cloudflare Radar, broken down by AI company crawler (OpenAI, Anthropic, Meta, Google and others), refreshed every hour. Then our own lab: a public sample of posts classified by two independent AI-text detectors, with the error rate published next to every number.</p>`},
 pt:{title:'Quão morta está<br><i>a internet,</i> agora?',connecting:'conectando',live:'ao vivo',retry:'reconectando',err:'bloqueado',
- allDef:'da atividade pública que vemos nos últimos 60 segundos foi feita por máquinas. <em>Três fluxos abertos, medidos no seu navegador.</em>',
+ allDef:'da atividade pública que vemos nos últimos 60 segundos foi feita por máquinas. <em>Cinco redes abertas, medidas no seu navegador.</em>',
  wikiDef:'Edições de contas marcadas como bot, mais contas sem marca fazendo 10+ edições por minuto. Todas as 900+ wikis.',
  skyDef:'Posts novos de contas em ritmo de máquina (8+ em 10 min, sem contar fios) ou o mesmo texto postado por contas diferentes.',
  ghDef:'Eventos públicos de contas bot (pushes, pull requests, comentários). Chega em lotes, com minutos de atraso.',
+ nostrDef:'Notas de relays abertos. Mesmas regras do Bluesky: ritmo de máquina ou o mesmo texto vindo de contas diferentes.',
+ lemmyDef:'Posts e comentários de contas que o próprio servidor marca como bot. lemmy.world, com conteúdo federado.',
+ hfDef:'Modelos e bases de dados públicos de IA novos no Hugging Face Hub. Não entra no número principal.',
+ hfRate:n=>`modelos e bases novos / hora`,
+ readK:'Leitura, não escrita',
+ readP:(tot,day)=>`das ${tot} visualizações de páginas da Wikimedia em ${day} vieram de robôs e tráfego automatizado. <em>Dado oficial da Wikimedia, último dia completo.</em>`,
+ readMx:'pessoas · robôs declarados · automatizado',
+ hubN:n=>`${n} notas/min`,hubL:n=>`${n} posts+coment./min`,hubH:n=>`${n} novos / hora`,
  method:'Como medimos',close:'Fechar',pulse:'Fatia das máquinas, segundo a segundo, desde que você abriu a página',
  blocked:'Os fluxos ao vivo estão bloqueados nesta prévia.',blockedSub:'A página só conecta em fluxos públicos de dados. Abra no endereço próprio para ver rodando.',
  ofN:n=>`de ${n} / min`,eps:n=>`${n} eventos/s`,sess:(n,m)=>`Desde que você abriu: ${n} eventos, ${m} de máquinas.`,
  human:'humano',machine:'máquina',bot:'bot',fast:'rápido',dup:'cópia',cad:'ritmo',post:'post',edit:'edição',
  hubW:n=>`${n} edições/min`,hubS:n=>`${n} posts/min`,hubG:n=>`${n} eventos/min`,
  methodHTML:`<h2 id="mt">Como medimos</h2>
-<p>Cada ponto da rede é um evento real dos últimos minutos. Nada é simulado, repetido ou estimado por modelo. O ponto é branco quando um humano fez e brasa quando uma máquina fez. Pontos mais velhos se afastam e somem, então a forma que você vê são os últimos dois minutos da internet, em três dimensões mais o tempo.</p>
-<h3>O que observamos</h3>
+<p>Cada ponto da rede é um evento real dos últimos minutos. Nada é simulado, repetido ou estimado por modelo. O ponto é branco quando um humano fez e brasa quando uma máquina fez. Anéis brasa vazados são modelos e bases de dados de IA novos sendo publicados. Pontos mais velhos se afastam e somem, então a forma que você vê são os últimos dois minutos da internet, em três dimensões mais o tempo.</p>
+<h3>O que observamos, ao vivo</h3>
 <ul><li><b>Wikimedia EventStreams</b>: toda edição na Wikipédia, Wikidata, Commons e nas outras 900+ wikis, enviada ao seu navegador na hora.</li>
 <li><b>Bluesky Jetstream</b>: todo post público novo da rede Bluesky, em tempo real.</li>
-<li><b>Eventos públicos do GitHub</b>: o feed público de atividade do GitHub, consultado a cada 20 segundos.</li></ul>
+<li><b>Nostr</b>: notas públicas novas de relays abertos do Nostr (Primal, Damus, nos.lol), em tempo real.</li>
+<li><b>Lemmy</b>: posts e comentários novos no lemmy.world, o maior servidor Lemmy, que também mostra o que chega de outros servidores. Consultado a cada 30 segundos.</li>
+<li><b>Eventos públicos do GitHub</b>: o feed público de atividade do GitHub, consultado a cada 20 segundos.</li>
+<li><b>Hugging Face Hub</b>: todo modelo e base de dados público novo, consultado a cada 30 segundos.</li></ul>
 <h3>O que conta como máquina</h3>
 <ul><li><b>Wikimedia</b>: a edição tem a marca oficial de bot, ou a conta fez 10 ou mais edições nos últimos 60 segundos sem a marca.</li>
-<li><b>Bluesky</b>: a conta fez 8 ou mais posts (fora de fios) nos últimos 10 minutos, ou o mesmo texto (30+ caracteres, sem links e números) foi postado por duas ou mais contas diferentes nessa janela. Cópias iguais ficam ligadas por uma linha brasa.</li>
-<li><b>GitHub</b>: a conta é um bot registrado (o nome termina em <code>[bot]</code>).</li></ul>
+<li><b>Bluesky e Nostr</b>: a conta fez 8 ou mais posts (fora de fios) nos últimos 10 minutos, ou o mesmo texto (30+ caracteres, sem links e números) foi postado por duas ou mais contas diferentes nessa janela. Cópias iguais ficam ligadas por uma linha brasa.</li>
+<li><b>Lemmy</b>: a conta é marcada como bot pelo próprio servidor. O Lemmy pede que quem opera bots ligue essa marca.</li>
+<li><b>GitHub</b>: a conta é um bot registrado (o nome termina em <code>[bot]</code>).</li>
+<li><b>Hugging Face</b> não entra no número principal. Ele mostra a velocidade com que IA nova nasce, não quem está postando.</li></ul>
+<h3>Leitura, não escrita</h3>
+<p>O bloco abaixo do número principal usa as estatísticas oficiais de visualização da Wikimedia, que separam cada visita em <code>user</code> (pessoas), <code>spider</code> (robôs declarados) e <code>automated</code> (tráfego que a Wikimedia detectou como robô se passando por gente). Vale para o último dia completo em UTC, porque a Wikimedia publica com atraso.</p>
 <h3>Limites, sem rodeio</h3>
-<ul><li>Isso não é a internet inteira. São três janelas abertas para ela, escolhidas porque publicam dado ao vivo que qualquer um pode conferir.</li>
-<li>A regra do Bluesky é um piso. Ela pega ritmo e cópia, não um post único bem escrito por IA. Um humano cobrindo um evento ao vivo pode cair na regra de ritmo.</li>
-<li>O número principal soma os eventos dos três fluxos nos últimos 60 segundos. Wikimedia e Bluesky pesam mais porque são os mais movimentados.</li>
-<li>As regras do Bluesky precisam de 10 minutos de histórico. Ao abrir, a página relê os últimos 10 minutos do fluxo para aprender ritmo e textos repetidos. Posts relidos não são desenhados nem contados.</li>
-<li>O GitHub atrasa o feed público em até alguns minutos e limita o que mostra.</li>
+<ul><li>Isso não é a internet inteira. São seis janelas abertas para ela, escolhidas porque publicam dado ao vivo que qualquer um pode conferir.</li>
+<li>As regras de ritmo são um piso. Pegam ritmo e cópia, não um post único bem escrito por IA. Um humano cobrindo um evento ao vivo pode cair na regra de ritmo.</li>
+<li>O número principal soma os eventos de cinco fluxos nos últimos 60 segundos. Wikimedia e Bluesky pesam mais porque são os mais movimentados.</li>
+<li>As regras do Bluesky e do Nostr precisam de histórico. Ao abrir, a página lê os últimos 10 minutos de cada fluxo para aprender ritmo e textos repetidos. Esses posts não são desenhados nem contados.</li>
+<li>O Lemmy só conhece os bots que se declaram. O GitHub atrasa o feed público em até alguns minutos e limita o que mostra.</li>
 <li>Nenhum texto de post ou nome de usuário humano é guardado ou exibido. Os números são calculados no seu navegador e somem quando você fecha a página.</li></ul>
 <h3>Próximos passos</h3>
-<p>Tráfego de máquinas do Cloudflare Radar, atualizado a cada 15 minutos. Depois, nosso próprio laboratório: uma amostra pública de posts classificada por dois detectores independentes de texto de IA, com a taxa de erro medida contra texto humano e de IA conhecidos e publicada ao lado de cada número.</p>`}
+<p>Tráfego de máquinas do Cloudflare Radar, separado por robô de cada empresa de IA (OpenAI, Anthropic, Meta, Google e outras), atualizado a cada hora. Depois, nosso próprio laboratório: uma amostra pública de posts classificada por dois detectores independentes de texto de IA, com a taxa de erro publicada ao lado de cada número.</p>`}
 };
 let lang=(location.hash.slice(1)||localStorage.getItem('dit-lang')||'en');if(!T[lang])lang='en';
 const t=k=>T[lang][k];
@@ -209,7 +260,7 @@ function applyLang(){
  document.getElementById('min').innerHTML=t('methodHTML');
  for(const k in S)setStatus(k,S[k].status);
 }
-document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;localStorage.setItem('dit-lang',lang);history.replaceState(null,'','#'+lang);applyLang();renderStats()});
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;localStorage.setItem('dit-lang',lang);history.replaceState(null,'','#'+lang);applyLang();renderStats();renderRead()});
 const M=document.getElementById('method');
 document.getElementById('methodBtn').onclick=()=>M.classList.add('open');
 document.getElementById('close').onclick=()=>M.classList.remove('open');
@@ -218,7 +269,8 @@ const fmt=n=>n.toLocaleString(lang==='pt'?'pt-BR':'en-US');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- live state ---------- */
-const S={wiki:{status:'wait',ev:[]},sky:{status:'wait',ev:[]},gh:{status:'wait',ev:[]}};
+const S={wiki:{status:'wait',ev:[]},sky:{status:'wait',ev:[]},gh:{status:'wait',ev:[]},nostr:{status:'wait',ev:[]},lemmy:{status:'wait',ev:[]},hf:{status:'wait',ev:[]}};
+const K5=['wiki','sky','gh','nostr','lemmy'];
 let total=0,totalM=0;
 const SEC=600,start=Date.now();
 const secs=[];// per-second {n,m}
@@ -226,7 +278,7 @@ function setStatus(k,s){S[k].status=s;const el=document.querySelector('#s-'+k+' 
  el.querySelector('.stt').textContent=t(s==='on'?'live':s==='err'?'err':s==='retry'?'retry':'connecting');
  const any=Object.values(S).some(x=>x.status==='on');const rec=document.getElementById('rec');rec.classList.toggle('off',!any);
  rec.lastElementChild.textContent=t(any?'live':'connecting');
- const allErr=Object.values(S).every(x=>x.status==='err');document.getElementById('blocked').style.display=allErr?'block':'none'}
+ const allErr=K5.every(k=>S[k].status==='err');document.getElementById('blocked').style.display=allErr?'block':'none'}
 function record(src,machine){const now=Date.now();S[src].ev.push(now,machine?1:0);total++;if(machine)totalM++;
  const s=Math.floor((now-start)/1000);while(secs.length<=s)secs.push([0,0]);secs[s][0]++;if(machine)secs[s][1]++}
 function windowStats(src,ms=60000){const a=S[src].ev,cut=Date.now()-ms;let i=0;while(i<a.length&&a[i]<cut)i+=2;if(i)a.splice(0,i);let n=a.length/2,m=0;for(let j=1;j<a.length;j+=2)m+=a[j];return[n,m]}
@@ -244,8 +296,8 @@ const cvs=document.getElementById('g');
 const R=new THREE.WebGLRenderer({canvas:cvs,antialias:true,alpha:false,preserveDrawingBuffer:!!window.__test});
 R.setPixelRatio(Math.min(2,devicePixelRatio));R.setClearColor(0x060709,1);
 const SC=new THREE.Scene(),C=new THREE.PerspectiveCamera(42,1,.1,100),G=new THREE.Group();SC.add(G);
-const HUB={wiki:new THREE.Vector3(-1.15,.32,.35),sky:new THREE.Vector3(1.1,.18,-.15),gh:new THREE.Vector3(-.05,-.95,-.75)};
-const HUBI={wiki:0,sky:1,gh:2};
+const HUB={wiki:new THREE.Vector3(-1.2,.3,.3),sky:new THREE.Vector3(1.15,.22,-.2),gh:new THREE.Vector3(-.2,-1.05,-.7),nostr:new THREE.Vector3(1.05,-.85,.65),lemmy:new THREE.Vector3(-.45,1.1,-.75),hf:new THREE.Vector3(.1,.05,1.05)};
+const HUBI={wiki:0,sky:1,gh:2,nostr:3,lemmy:4,hf:5};
 const MAXN=9000,MAXL=12000;
 const nPos=new Float32Array(MAXN*3).fill(999),nBirth=new Float32Array(MAXN).fill(-1e4),nKind=new Float32Array(MAXN),nHub=new Float32Array(MAXN),nSeed=new Float32Array(MAXN);
 for(let i=0;i<MAXN;i++)nSeed[i]=Math.random();
@@ -254,19 +306,20 @@ const A=(arr,n)=>{const a=new THREE.BufferAttribute(arr,n);a.setUsage(THREE.Dyna
 const aP=A(nPos,3),aB=A(nBirth,1),aK=A(nKind,1),aH=A(nHub,1);
 ng.setAttribute('position',aP);ng.setAttribute('birth',aB);ng.setAttribute('kind',aK);ng.setAttribute('hub',aH);ng.setAttribute('seed',new THREE.BufferAttribute(nSeed,1));
 ng.boundingSphere=new THREE.Sphere(new THREE.Vector3(),20);
-const U={t:{value:0},px:{value:1},hubs:{value:[HUB.wiki,HUB.sky,HUB.gh]},tau:{value:38},fl:{value:reduce?0:1}};
-const VS_COMMON=`uniform float t;uniform vec3 hubs[3];uniform float tau;
-vec3 drift(vec3 p,float h,float age){vec3 c=h<.5?hubs[0]:h<1.5?hubs[1]:hubs[2];vec3 d=p-c;float l=length(d)+1e-4;return p+d/l*age*.006+d*age*.0035;}`;
+const U={t:{value:0},px:{value:1},hubs:{value:[HUB.wiki,HUB.sky,HUB.gh,HUB.nostr,HUB.lemmy,HUB.hf]},tau:{value:38},fl:{value:reduce?0:1}};
+const VS_COMMON=`uniform float t;uniform vec3 hubs[6];uniform float tau;
+vec3 drift(vec3 p,float h,float age){vec3 c=h<.5?hubs[0]:h<1.5?hubs[1]:h<2.5?hubs[2]:h<3.5?hubs[3]:h<4.5?hubs[4]:hubs[5];vec3 d=p-c;float l=length(d)+1e-4;return p+d/l*age*.006+d*age*.0035;}`;
 const nm=new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
  vertexShader:VS_COMMON+`uniform float px;uniform float fl;attribute float birth;attribute float kind;attribute float hub;attribute float seed;varying float vA;varying float vK;varying float vF;
  void main(){float age=max(0.,t-birth);vec3 p=drift(position,hub,age);
   vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;
   float life=exp(-age/tau)*smoothstep(0.,.25,age);vF=exp(-age*2.2)*fl;
-  vA=life;vK=kind;float sz=(kind>.5?5.2:4.)*(1.+vF*2.2)*(.75+seed*.5);
+  vA=life;vK=kind;float sz=(kind>1.5?9.:kind>.5?5.2:4.)*(1.+vF*2.2)*(.75+seed*.5);
   gl_PointSize=sz*px*(6./-mv.z);}`,
  fragmentShader:`varying float vA;varying float vK;varying float vF;
  void main(){vec2 q=gl_PointCoord-.5;float r=length(q);if(r>.5)discard;float core=smoothstep(.5,.0,r);core*=core;
-  vec3 hum=vec3(.86,.84,.79),mac=vec3(1.,.36,.12);vec3 c=mix(hum*.62,mac,vK);c+=vF*vec3(1.,.85,.7)*.6;
+  if(vK>1.5)core=smoothstep(.06,0.,abs(r-.36))*.9+smoothstep(.12,0.,r)*.5;
+  vec3 hum=vec3(.86,.84,.79),mac=vec3(1.,.36,.12);vec3 c=mix(hum*.62,mac,min(vK,1.));c+=vF*vec3(1.,.85,.7)*.6;
   gl_FragColor=vec4(c*core*vA*(vK>.5?1.15:.8),1.);}`});
 G.add(new THREE.Points(ng,nm));
 /* links */
@@ -302,13 +355,13 @@ function alive(rec){return rec&&nBirth[rec[0]]===rec[1]&&tNow-rec[1]<90}
 function spawn(src,key,actor,machine,linkTo){
  const c=cluster(src,key),i=nHead,s=.11+(machine?.03:0);
  nPos[i*3]=c.x+gauss()*s;nPos[i*3+1]=c.y+gauss()*s;nPos[i*3+2]=c.z+gauss()*s;
- nBirth[i]=tNow;nKind[i]=machine?1:0;nHub[i]=HUBI[src];nHead=(nHead+1)%MAXN;dirtyN=true;
+ nBirth[i]=tNow;nKind[i]=machine===2?2:machine?1:0;nHub[i]=HUBI[src];nHead=(nHead+1)%MAXN;dirtyN=true;
  const hub=HUBI[src];
  // dendrite to the cluster's previous neuron
  if(c.last>=0&&nBirth[c.last]===c.lastB&&Math.random()<.9)addLink(c.last,i,0,hub);
  c.last=i;c.lastB=tNow;
  // chain to this actor's previous neuron
- if(actor){const a=actorNode.get(actor);if(alive(a))addLink(a[0],i,machine?1:0,hub);actorNode.set(actor,[i,tNow]);if(actorNode.size>20000)actorNode.clear()}
+ if(actor){const a=actorNode.get(actor);if(alive(a))addLink(a[0],i,machine===1||machine===true?1:0,hub);actorNode.set(actor,[i,tNow]);if(actorNode.size>20000)actorNode.clear()}
  if(linkTo&&alive(linkTo))addLink(linkTo[0],i,2,hub);
  return[i,tNow]}
 
@@ -376,15 +429,97 @@ setInterval(()=>{const n=Math.ceil(ghQueue.length/40);for(let k=0;k<n&&ghQueue.l
  const machine=/\[bot\]$/.test(login);record('gh',machine);spawn('gh',(e.type||'Event').replace('Event',''),login,machine);
  tick('GH',machine,machine?`${esc(login).slice(0,26)} · ${esc((e.type||'').replace('Event',''))}`:`${esc((e.type||'').replace('Event',''))}`)}},500);
 
-/* ---------- stats & pulse ---------- */
 const $=s=>document.querySelector(s);
+/* ---------- Nostr ---------- */
+const NR=['wss://relay.primal.net','wss://relay.damus.io','wss://nos.lol'];
+const noRate=new Map(),noTexts=new Map();let noSeen=new Set(),noOpen=0,noEver=false,noWarm=false;
+function connectNostr(url){
+ const liveFrom=Date.now()-3000;let ws,opened=false;
+ try{ws=new WebSocket(url)}catch(e){return}
+ ws.onopen=()=>{opened=true;noOpen++;noEver=true;setStatus('nostr','on');
+  ws.send(JSON.stringify(['REQ','dit',{kinds:[1],since:Math.floor((Date.now()-(noWarm?60000:600000))/1000),limit:noWarm?50:3000}]))};
+ ws.onmessage=m=>{let d;try{d=JSON.parse(m.data)}catch(_){return}
+  if(d[0]==='EOSE'){noWarm=true;return}
+  if(d[0]!=='EVENT'||!d[2])return;const e=d[2];if(noSeen.has(e.id))return;noSeen.add(e.id);if(noSeen.size>40000)noSeen=new Set([...noSeen].slice(-8000));
+  const ts=e.created_at*1000,replay=ts<liveFrom-30000,now=replay?ts:Date.now(),pk=e.pubkey;
+  const tags=e.tags||[],reply=tags.some(x=>x[0]==='e');
+  let r=noRate.get(pk);if(!r){r=[];noRate.set(pk,r)}if(!reply)r.push(now);while(r.length&&r[0]<now-600000)r.shift();
+  const cad=r.length>=8;let dup=false,linkTo=null;const n=norm(e.content||'');
+  if(n.length>=30){let x=noTexts.get(n);if(x&&x.pk!==pk&&now-x.t<600000){dup=true;linkTo=x.node}
+   if(!x||now-x.t>=600000){x={pk,t:now,node:null};noTexts.set(n,x)}}
+  if(replay)return;
+  const machine=cad||dup;record('nostr',machine);
+  const cl=(tags.find(x=>x[0]==='client')||[])[1]||'other';
+  const node=spawn('nostr',String(cl).slice(0,24),pk,machine,linkTo);
+  if(n.length>=30){const x=noTexts.get(n);if(x&&!x.node)x.node=node}
+  tick('NOSTR',machine,machine?`${dup?t('dup'):t('cad')}${dup?'':' · '+r.length+'/10min'}`:`${t('post')} · ${esc(String(cl).slice(0,18))}`)};
+ ws.onclose=()=>{if(opened)noOpen--;if(!noOpen)setStatus('nostr',noEver?'retry':'err');setTimeout(()=>connectNostr(url),opened?3000:20000)};
+}
+setInterval(()=>{const cut=Date.now()-600000;for(const[k,r]of noRate)if(!r.length||r[r.length-1]<cut)noRate.delete(k);for(const[k,x]of noTexts)if(x.t<cut)noTexts.delete(k)},15000);
+
+/* ---------- Lemmy ---------- */
+let lmSeen=new Set(),lmQueue=[],lmOk=false,lmFirst=true;
+async function pollLemmy(){
+ try{const base='https://lemmy.world/api/v3/';
+  const [pr,cr]=await Promise.all([fetch(base+'post/list?sort=New&limit=50&type_=All',{cache:'no-store'}),fetch(base+'comment/list?sort=New&limit=50&type_=All',{cache:'no-store'})]);
+  if(!pr.ok&&!cr.ok)throw 0;
+  const items=[];
+  if(pr.ok){const d=await pr.json();for(const x of d.posts||[])items.push({id:x.post.ap_id,at:Date.parse(x.post.published),bot:!!x.creator.bot_account,actor:x.creator.actor_id,com:x.community.name,kind:'post'})}
+  if(cr.ok){const d=await cr.json();for(const x of d.comments||[])items.push({id:x.comment.ap_id,at:Date.parse(x.comment.published),bot:!!x.creator.bot_account,actor:x.creator.actor_id,com:x.community.name,kind:'comment'})}
+  const cut=Date.now()-150000;
+  const fresh=items.filter(x=>!lmSeen.has(x.id)).sort((a,b)=>a.at-b.at);fresh.forEach(x=>lmSeen.add(x.id));if(lmSeen.size>6000)lmSeen=new Set([...lmSeen].slice(-1500));
+  lmQueue.push(...(lmFirst?fresh.filter(x=>x.at>cut):fresh));lmFirst=false;lmOk=true;setStatus('lemmy','on');
+ }catch(e){setStatus('lemmy',lmOk?'retry':'err')}
+ setTimeout(pollLemmy,30000)}
+setInterval(()=>{const n=Math.ceil(lmQueue.length/60);for(let k=0;k<n&&lmQueue.length;k++){const x=lmQueue.shift();
+ record('lemmy',x.bot);spawn('lemmy',x.com,x.actor,x.bot);
+ tick('LEMMY',x.bot,`${x.bot?t('bot')+' · ':''}${x.kind==='post'?t('post'):(lang==='pt'?'comentário':'comment')} · ${esc(x.com).slice(0,22)}`)}},500);
+
+/* ---------- Hugging Face ---------- */
+let hfSeen=new Set(),hfQueue=[],hfOk=false,hfFirst=true,hfRate=0;
+async function pollHf(){
+ try{const q='?sort=createdAt&direction=-1&limit=100';
+  const [mr,dr]=await Promise.all([fetch('https://huggingface.co/api/models'+q,{cache:'no-store'}),fetch('https://huggingface.co/api/datasets'+q,{cache:'no-store'})]);
+  if(!mr.ok&&!dr.ok)throw 0;
+  const items=[];let rate=0;
+  for(const [r,kind] of [[mr,'model'],[dr,'dataset']]){if(!r.ok)continue;const d=await r.json();const ts=d.map(x=>Date.parse(x.createdAt)).filter(Boolean);
+   if(ts.length>1){const span=(Math.max(...ts)-Math.min(...ts))/3600000;if(span>0)rate+=(ts.length-1)/span}
+   for(const x of d)items.push({id:kind+':'+x.id,at:Date.parse(x.createdAt),kind,tag:x.pipeline_tag||x.library_name||(kind==='dataset'?'dataset':'model'),author:String(x.id).split('/')[0]})}
+  hfRate=rate;const cut=Date.now()-300000;
+  const fresh=items.filter(x=>!hfSeen.has(x.id)).sort((a,b)=>a.at-b.at);fresh.forEach(x=>hfSeen.add(x.id));if(hfSeen.size>6000)hfSeen=new Set([...hfSeen].slice(-1500));
+  hfQueue.push(...(hfFirst?fresh.filter(x=>x.at>cut):fresh));hfFirst=false;hfOk=true;setStatus('hf','on');
+ }catch(e){setStatus('hf',hfOk?'retry':'err')}
+ setTimeout(pollHf,30000)}
+setInterval(()=>{if(!hfQueue.length)return;const x=hfQueue.shift();spawn('hf',x.tag,x.author,2);
+ tick('HF',false,`${x.kind==='model'?(lang==='pt'?'novo modelo':'new model'):(lang==='pt'?'nova base':'new dataset')} · ${esc(x.tag).slice(0,22)}`)},1500);
+
+/* ---------- Wikimedia pageviews: who reads ---------- */
+let readData=null;
+async function loadRead(){
+ const p2=n=>String(n).padStart(2,'0');
+ for(const back of [1,2,3]){const d=new Date(Date.now()-back*864e5);const day=`${d.getUTCFullYear()}${p2(d.getUTCMonth()+1)}${p2(d.getUTCDate())}00`;
+  try{const v=await Promise.all(['user','spider','automated'].map(async a=>{const r=await fetch(`https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/all-projects/all-access/${a}/daily/${day}/${day}`);if(!r.ok)throw 0;return (await r.json()).items[0].views}));
+   readData={u:v[0],s:v[1],a:v[2],date:d};renderRead();return}catch(e){}}
+}
+function renderRead(){if(!readData)return;const {u,s:sp,a,date}=readData,tot=u+sp+a,pc=100*(sp+a)/tot;
+ const el=$('#read');el.hidden=false;
+ $('#readV').innerHTML=`${pc.toFixed(1).replace('.',lang==='pt'?',':'.')}<small>%</small>`;
+ const big=n=>n>=1e9?(n/1e9).toFixed(2).replace('.',lang==='pt'?',':'.')+(lang==='pt'?' bilhões':' billion'):(n/1e6).toFixed(0)+(lang==='pt'?' milhões':' million');
+ const day=date.toLocaleDateString(lang==='pt'?'pt-BR':'en-US',{day:'numeric',month:'short',timeZone:'UTC'});
+ $('#readP').innerHTML=t('readP')(big(tot),day);
+ $('#readMx').innerHTML=`<b style="width:${100*u/tot}%;background:#c9c3b4"></b><b style="width:${100*sp/tot}%;background:#a8401a"></b><b style="width:${100*a/tot}%;background:var(--ember)"></b>`;
+ $('#readMx').title=t('readMx')}
+
+/* ---------- stats & pulse ---------- */
 let shown=null;
 function renderStats(){
  let N=0,Mm=0;
- for(const k of['wiki','sky','gh']){const[n,m]=windowStats(k);N+=n;Mm+=m;const el=$('#s-'+k);
+ for(const k of K5){const[n,m]=windowStats(k);N+=n;Mm+=m;const el=$('#s-'+k);
   if(n>0){el.querySelector('.pc').innerHTML=`${(100*m/n).toFixed(1).replace('.',lang==='pt'?',':'.')}<small>%  ${t('ofN')(fmt(n))}</small>`;el.querySelector('.bar b').style.width=(100*m/n)+'%'}
   if(k==='sky'&&S.sky.status==='on')el.querySelector('.stt').textContent=skyWarm?t('live'):(lang==='pt'?'lendo últimos 10 min':'reading last 10 min');
-  const hubEl=$('#h-'+k+' span');hubEl.textContent=n?t(k==='wiki'?'hubW':k==='sky'?'hubS':'hubG')(fmt(n)):''}
+  const hubEl=$('#h-'+k+' span');hubEl.textContent=n?t({wiki:'hubW',sky:'hubS',gh:'hubG',nostr:'hubN',lemmy:'hubL'}[k])(fmt(n)):''}
+ if(hfRate){const el=$('#s-hf');el.querySelector('.pc').innerHTML=`${fmt(Math.round(hfRate))}<small>${t('hfRate')()}</small>`;$('#h-hf span').textContent=t('hubH')(fmt(Math.round(hfRate)))}
+ if(S.nostr.status==='on')$('#s-nostr .stt').textContent=noWarm?t('live'):(lang==='pt'?'lendo últimos 10 min':'reading last 10 min');
  if(N>0){const v=100*Mm/N;$('#all').innerHTML=`${v.toFixed(1).replace('.',lang==='pt'?',':'.')}<small>%</small>`}
  const s=Math.floor((Date.now()-start)/1000);let r=0;for(let i=Math.max(0,s-5);i<s;i++)if(secs[i])r+=secs[i][0];
  $('#eps').textContent=t('eps')(fmt(Math.round(r/5)));
@@ -422,7 +557,7 @@ cvs.addEventListener('wheel',e=>{e.preventDefault();idle=0;tdist=Math.min(11.5,M
 function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);C.aspect=w/h;
  C.setViewOffset(w,h,w>900?-w*.06:0,w>900?-h*.02:-h*.07,w,h);C.updateProjectionMatrix();U.px.value=R.getPixelRatio()*(Math.min(w,h)/900+.4)}
 new ResizeObserver(size).observe(document.body);size();
-const hubEls={wiki:$('#h-wiki'),sky:$('#h-sky'),gh:$('#h-gh')},tmp=new THREE.Vector3();
+const hubEls={wiki:$('#h-wiki'),sky:$('#h-sky'),gh:$('#h-gh'),nostr:$('#h-nostr'),lemmy:$('#h-lemmy'),hf:$('#h-hf')},tmp=new THREE.Vector3();
 let last=performance.now(),t0=last;
 function frame(now){
  const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=Math.max(last,now);tNow=(now-t0)/1000;U.t.value=tNow;
@@ -443,7 +578,7 @@ function frame(now){
 window.__frame=frame;
 applyLang();renderStats();
 requestAnimationFrame(frame);
-connectWiki();connectSky();pollGh();
+connectWiki();connectSky();pollGh();NR.forEach(connectNostr);pollLemmy();pollHf();loadRead();
 </script>
 </body>
 </html>
