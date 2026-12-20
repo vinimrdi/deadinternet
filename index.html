@@ -91,6 +91,18 @@ button:active{transform:scale(.97)}
 #theory p{font:400 13.5px/1.4 var(--serif);color:#cfc9bc;margin-top:6px}#theory p small{display:block;font:10px/1.4 var(--mono,monospace);color:var(--mute);margin-top:3px}
 #theory .dots{display:flex;gap:6px;margin-top:8px}#theory .dots b{width:5px;height:5px;border-radius:50%;background:var(--line)}#theory .dots b.on{background:#ff5a1f}
 @media (prefers-reduced-motion:reduce){#theory .tw{transition:none}}
+.tools{display:flex;justify-content:flex-end;gap:4px;margin:-14px 0 18px}
+.tools button{display:flex;align-items:center;gap:6px;padding:5px 8px;color:var(--mute);font-size:11px;letter-spacing:.04em;border:1px solid #2a2b2f;transition:color .2s,border-color .2s}
+.tools button:hover,.tools button:focus-visible{color:var(--ink);border-color:#55565c}
+.tools svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.6}
+#shp{position:fixed;z-index:20;right:clamp(16px,3vw,40px);top:96px;width:260px;background:#0b0c0f;border:1px solid #2a2b2f;padding:14px;display:none}
+#shp.on{display:block}#shp p{font:400 14px/1.35 var(--serif);color:#cfc9bc;margin-bottom:10px}
+#shp button,#shp a{display:block;width:100%;text-align:left;padding:9px 10px;margin-top:4px;border:1px solid #2a2b2f;color:var(--ink);font-size:11.5px;text-decoration:none}
+#shp button:hover,#shp a:hover{border-color:#ff5a1f}#shp small{display:block;color:var(--mute);font-size:10px;margin-top:8px}
+@media (max-width:900px){#clock{padding-right:46px}.tools{position:fixed;top:calc(max(6px,env(safe-area-inset-top)) + 46px);right:6px;margin:0;flex-direction:column;z-index:3;gap:2px}
+ .tools button{min-width:44px;min-height:44px;justify-content:center;padding:0;border:0;background:rgba(6,7,9,.55)}.tools button span{display:none}.tools svg{width:17px;height:17px}
+ #shp{left:12px;right:12px;width:auto;top:auto;bottom:calc(env(safe-area-inset-bottom) + 64px)}}
+
 #read{margin-top:clamp(16px,2.2vw,26px);max-width:34ch;padding-top:12px;border-top:1px solid var(--line)}
 #read .k{font-size:10.5px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
 #read .v{font:300 clamp(30px,3.2vw,44px)/1 var(--serif);letter-spacing:-.03em;color:var(--ink);margin-top:6px;font-variant-numeric:tabular-nums}
@@ -202,6 +214,7 @@ button:active{transform:scale(.97)}
 
 <div class="hud" id="src">
  <div class="lang"><button data-l="en" aria-pressed="true">EN</button><button data-l="pt" aria-pressed="false">PT</button></div>
+ <div class="tools"><button id="shBtn" aria-label="Share"><svg viewBox="0 0 16 16"><path d="M8 10V2M5 5l3-3 3 3M3 9v5h10V9"/></svg><span>Share</span></button><button id="fsBtn" aria-label="Full screen" hidden><svg viewBox="0 0 16 16"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg><span>Full screen</span></button></div>
  <div class="s" id="s-wiki"><div class="r1"><span class="nm">Wiki<span class="lg">pedia &amp; Wikidata</span></span><span class="st"><i></i><span class="stt" data-i18n="connecting">connecting</span></span></div>
   <div class="pc">–<small></small></div><div class="bar"><b></b></div><div class="df" data-i18n="wikiDef">Edits by accounts flagged as bots, plus unflagged accounts making 10+ edits a minute. All 900+ wikis.</div></div>
  <div class="s" id="s-sky"><div class="r1"><span class="nm">Bluesky</span><span class="st"><i></i><span class="stt" data-i18n="connecting">connecting</span></span></div>
@@ -234,6 +247,7 @@ button:active{transform:scale(.97)}
 <div class="hub" id="h-ai"><b data-i18n="aiHub">AI CRAWLERS</b><span></span></div>
 <div class="hub" id="h-x"><b data-i18n="xHub">X · SEALED</b><span></span></div>
 <div id="crl"></div>
+<div id="shp" role="dialog" aria-label="Share"><p id="shT"></p><button id="shImg"></button><button id="shCopy"></button><a id="shX" target="_blank" rel="noopener">X / Twitter</a><a id="shWa" target="_blank" rel="noopener">WhatsApp</a><small id="shN"></small></div>
 
 <div id="blocked"><span data-i18n="blocked">The live streams are blocked in this preview.</span><small data-i18n="blockedSub">This page only connects to public data streams. Open it on its own address to watch it run.</small></div>
 
@@ -893,6 +907,43 @@ function fitLeft(){const ids=['web','readTr','read','hist','theory'].map(i=>docu
  if(innerWidth<=900)return;const f=$('#foot').getBoundingClientRect().top-18;
  for(const e of ids){if($('#head').getBoundingClientRect().bottom<=f)break;e&&e.classList.add('fx')}}
 setInterval(fitLeft,1500);addEventListener('resize',fitLeft);
+/* share + full screen */
+const SHT={en:{share:'Share',fs:'Full screen',fsx:'Exit full screen',img:'Download story image (9:16)',copy:'Copy link',copied:'Link copied',note:'The image shows this exact moment.',txt:v=>/\d/.test(v)?`At least ${v}% of public activity online right now is machines. Watch the dead internet theory, live:`:'How dead is the internet right now? Watch the dead internet theory, live:'},
+ pt:{share:'Compartilhar',fs:'Tela cheia',fsx:'Sair da tela cheia',img:'Baixar imagem para stories (9:16)',copy:'Copiar link',copied:'Link copiado',note:'A imagem mostra exatamente este momento.',txt:v=>/\d/.test(v)?`Pelo menos ${v}% da atividade pública na internet agora é de máquinas. Veja a teoria da internet morta ao vivo:`:'Quão morta está a internet agora? Veja a teoria da internet morta ao vivo:'}};
+const st=k=>(SHT[lang]||SHT.en)[k];
+function curPc(){return ($('#all').firstChild&&$('#all').firstChild.textContent||'').trim()}
+function shareUrl(){return 'https://deadinternettheory.live/'+(lang==='pt'?'#pt':'')}
+function storyCanvas(){const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ x.fillStyle='#060709';x.fillRect(0,0,W,H);
+ try{R.render(SC,C);const g=cvs,s=Math.max(W/g.width,1150/g.height),gw=g.width*s,gh=g.height*s;x.globalAlpha=.95;x.drawImage(g,(W-gw)/2,620+(1150-gh)/2,gw,gh);x.globalAlpha=1}catch(e){}
+ let gr=x.createLinearGradient(0,560,0,820);gr.addColorStop(0,'#060709');gr.addColorStop(1,'rgba(6,7,9,0)');x.fillStyle=gr;x.fillRect(0,560,W,260);
+ gr=x.createLinearGradient(0,1560,0,1800);gr.addColorStop(0,'rgba(6,7,9,0)');gr.addColorStop(1,'#060709');x.fillStyle=gr;x.fillRect(0,1560,W,360);
+ const pt=lang==='pt',M='"JetBrains Mono",monospace',S='"Newsreader",Georgia,serif';
+ x.fillStyle='#ff5a1f';x.font=`500 30px ${M}`;x.fillText(pt?'TEORIA DA INTERNET MORTA · AO VIVO':'DEAD INTERNET THEORY · LIVE',80,150);
+ x.fillStyle='#8a877f';x.font=`400 26px ${M}`;x.fillText(new Date().toLocaleString(pt?'pt-BR':'en-US',{dateStyle:'medium',timeStyle:'short'}),80,200);
+ x.fillStyle='#eae5d9';x.font=`300 92px ${S}`;x.fillText(pt?'Quão morta está':'How dead is',80,330);x.fillStyle='#8a877f';x.font=`italic 300 92px ${S}`;x.fillText(pt?'a internet, agora?':'the internet, right now?',80,430);
+ x.fillStyle='#8a877f';x.font=`400 30px ${M}`;x.fillText(pt?'PELO MENOS':'AT LEAST',80,540);
+ x.fillStyle='#ff5a1f';x.font=`300 250px ${S}`;const v=curPc()||'–';x.fillText(v,70,760);const vw=x.measureText(v).width;x.fillStyle='#8a877f';x.font=`300 110px ${S}`;x.fillText('%',90+vw,760);
+ x.fillStyle='#cfc9bc';x.font=`400 40px ${S}`;const L=pt?['da atividade pública nos últimos 60 s','veio de máquinas.']:['of public activity in the last 60 s','came from machines.'];L.forEach((l,i)=>x.fillText(l,80,840+i*52));
+ x.fillStyle='#eae5d9';x.font=`300 64px ${S}`;x.fillText('deadinternettheory.live',80,1820);
+ return c}
+async function storyBlob(){await document.fonts.ready;return await new Promise(r=>storyCanvas().toBlob(r,'image/png'))}
+function openShare(){const p=$('#shp'),v=curPc(),u=shareUrl(),t=st('txt')(v);
+ $('#shT').textContent=t;$('#shImg').textContent=st('img');$('#shCopy').textContent=st('copy');$('#shN').textContent=st('note');
+ $('#shX').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(t)+'&url='+encodeURIComponent(u);$('#shWa').href='https://wa.me/?text='+encodeURIComponent(t+' '+u);p.classList.add('on')}
+$('#shBtn').onclick=async e=>{e.stopPropagation();const v=curPc(),u=shareUrl(),t=st('txt')(v);
+ if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{const b=await storyBlob(),f=new File([b],'dead-internet-now.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],text:t+' '+u});else await navigator.share({text:t,url:u});return}catch(err){if(err&&err.name==='AbortError')return}}
+ $('#shp').classList.contains('on')?$('#shp').classList.remove('on'):openShare()};
+$('#shImg').onclick=async()=>{const b=await storyBlob(),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='dead-internet-now.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+$('#shCopy').onclick=async()=>{try{await navigator.clipboard.writeText(shareUrl());$('#shCopy').textContent=st('copied')}catch(e){}};
+document.addEventListener('click',e=>{if(!e.target.closest('#shp,#shBtn'))$('#shp').classList.remove('on')});
+addEventListener('keydown',e=>{if(e.key==='Escape')$('#shp').classList.remove('on');if((e.key==='f'||e.key==='F')&&!e.target.closest('input,textarea')&&document.fullscreenEnabled)toggleFs()});
+function toggleFs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>{})}
+if(document.fullscreenEnabled){$('#fsBtn').hidden=false;$('#fsBtn').onclick=toggleFs}
+function fsLabel(){const on=!!document.fullscreenElement;$('#fsBtn span').textContent=st(on?'fsx':'fs');$('#fsBtn').setAttribute('aria-label',st(on?'fsx':'fs'));$('#shBtn span').textContent=st('share');$('#shBtn').setAttribute('aria-label',st('share'))}
+document.addEventListener('fullscreenchange',fsLabel);document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',fsLabel));fsLabel();
+
 new MutationObserver(()=>requestAnimationFrame(fitLeft)).observe($('#head'),{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
 {const ro=new ResizeObserver(size);ro.observe(document.body);ro.observe($('#head'));ro.observe($('#src'));}size();
 const hubEls={wiki:$('#h-wiki'),sky:$('#h-sky'),gh:$('#h-gh'),nostr:$('#h-nostr'),lemmy:$('#h-lemmy'),hf:$('#h-hf'),ai:$('#h-ai'),x:$('#h-x')},tmp=new THREE.Vector3();
