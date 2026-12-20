@@ -26,6 +26,7 @@ jobs:
             gh workflow run pulse.yml -R "$REPO" || echo "pulse dispatch failed"
             gh workflow run radar.yml -R "$REPO" || echo "radar dispatch failed"
             if [ "$H" = "08" ]; then gh workflow run xnotes.yml -R "$REPO" || true; fi
+            if [ "$H" = "06" ]; then gh workflow run aiweb.yml -R "$REPO" || true; fi
             if [ "$H" = "03" ]; then gh workflow run ghagents.yml -R "$REPO" || true; fi
             if [ "$H" = "04" ]; then gh workflow run stackoverflow.yml -R "$REPO" || true; fi
             echo "woke robots at $(date -u +%H:%M)"

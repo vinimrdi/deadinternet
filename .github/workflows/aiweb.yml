@@ -1,0 +1,38 @@
+name: AI-written web (daily sample)
+on:
+  schedule:
+    - cron: '7 6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: aiweb
+  cancel-in-progress: false
+jobs:
+  aiweb:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-tabularis-ai-text-detection-v1
+      - name: Install (CPU only)
+        run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "transformers>=4.48" trafilatura
+      - name: Sample new articles and score them
+        run: python scripts/aiweb.py
+      - name: Commit
+        run: |
+          git add data/aiweb.json
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git config user.name "pulse-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "AI-written web $(date -u +%Y-%m-%d)"
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && exit 0; sleep $((i*5)); done
+          exit 1
