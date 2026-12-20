@@ -24,7 +24,7 @@
 <meta name="twitter:title" content="How dead is the internet, right now?">
 <meta name="twitter:description" content="The Dead Internet Theory, measured live with open data.">
 <meta name="twitter:image" content="https://deadinternettheory.live/og.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://deadinternettheory.live/#site", "url": "https://deadinternettheory.live/", "name": "Dead Internet Theory · Live", "alternateName": "How dead is the internet, right now?", "inLanguage": ["en", "pt-BR"], "description": "Dead Internet Theory, measured live: what share of public internet activity is made by machines right now. Every dot is a real event from Wikipedia, Bluesky, GitHub, Nostr, Lemmy and Hugging Face, with open method and sources.", "about": {"@type": "Thing", "name": "Dead Internet theory", "sameAs": ["https://www.wikidata.org/wiki/Q108370415", "https://en.wikipedia.org/wiki/Dead_Internet_theory"]}, "sameAs": ["https://github.com/vinimrdi/deadinternet"]}, {"@type": "Dataset", "@id": "https://deadinternettheory.live/#dataset", "name": "Live machine share of public internet activity", "description": "Hourly 5-minute samples of the share of public events made by machines (bots, automated accounts, copied or high-cadence posting) across Wikipedia/Wikidata, Bluesky, GitHub, Nostr and Lemmy, averaged with equal weight per network. Plus hourly Cloudflare Radar bot and AI-crawler shares.", "url": "https://deadinternettheory.live/", "isAccessibleForFree": true, "creator": {"@id": "https://deadinternettheory.live/#site"}, "about": {"@type": "Thing", "name": "Dead Internet theory", "sameAs": "https://www.wikidata.org/wiki/Q108370415"}, "keywords": ["dead internet theory", "bot traffic", "AI crawlers", "automated accounts", "Wikipedia bots", "Bluesky bots"], "temporalCoverage": "2026-12-20/..", "measurementTechnique": "Event-level classification in the browser and in an hourly GitHub Actions job: platform bot flags, posting cadence, cross-account text copies. Equal-weight mean across networks with a minimum sample per network.", "isBasedOn": ["https://stream.wikimedia.org/", "https://docs.bsky.app/", "https://docs.github.com/en/rest/activity/events", "https://radar.cloudflare.com/"], "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://deadinternettheory.live/data/history.json"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://deadinternettheory.live/data/radar.json"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://deadinternettheory.live/#site", "url": "https://deadinternettheory.live/", "name": "Dead Internet Theory · Live", "alternateName": "How dead is the internet, right now?", "inLanguage": ["en", "pt-BR"], "description": "Dead Internet Theory, measured live: what share of public internet activity is made by machines right now. Every dot is a real event from Wikipedia, Bluesky, GitHub, Nostr, Lemmy and Hugging Face, with open method and sources.", "about": {"@type": "Thing", "name": "Dead Internet theory", "sameAs": ["https://www.wikidata.org/wiki/Q108370415", "https://en.wikipedia.org/wiki/Dead_Internet_theory"]}, "sameAs": ["https://github.com/vinimrdi/deadinternet", "https://www.instagram.com/deadinternettheory.live"]}, {"@type": "Dataset", "@id": "https://deadinternettheory.live/#dataset", "name": "Live machine share of public internet activity", "description": "Hourly 5-minute samples of the share of public events made by machines (bots, automated accounts, copied or high-cadence posting) across Wikipedia/Wikidata, Bluesky, GitHub, Nostr and Lemmy, averaged with equal weight per network. Plus hourly Cloudflare Radar bot and AI-crawler shares.", "url": "https://deadinternettheory.live/", "isAccessibleForFree": true, "creator": {"@id": "https://deadinternettheory.live/#site"}, "about": {"@type": "Thing", "name": "Dead Internet theory", "sameAs": "https://www.wikidata.org/wiki/Q108370415"}, "keywords": ["dead internet theory", "bot traffic", "AI crawlers", "automated accounts", "Wikipedia bots", "Bluesky bots"], "temporalCoverage": "2026-12-20/..", "measurementTechnique": "Event-level classification in the browser and in an hourly GitHub Actions job: platform bot flags, posting cadence, cross-account text copies. Equal-weight mean across networks with a minimum sample per network.", "isBasedOn": ["https://stream.wikimedia.org/", "https://docs.bsky.app/", "https://docs.github.com/en/rest/activity/events", "https://radar.cloudflare.com/"], "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://deadinternettheory.live/data/history.json"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://deadinternettheory.live/data/radar.json"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://deadinternettheory.live/data/aifeed.json"}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -197,8 +197,8 @@ button:active{transform:scale(.97)}
 #scrimB{bottom:0;background:linear-gradient(to top,rgba(6,7,9,.95) 70%,rgba(6,7,9,0))}
 .crl{text-shadow:0 0 3px #060709,0 0 6px #060709,0 0 10px #060709;position:fixed;left:0;top:0;z-index:1;pointer-events:none;white-space:nowrap;will-change:transform;transition:opacity .4s;font:400 10.5px var(--mono);color:#ff8a5c;letter-spacing:0}
 .crl small{display:block;color:var(--mute);font-size:9.5px;margin-top:1px}
-#ghAg{display:block;font-style:normal;color:#ff5a1f;opacity:.85;margin-top:2px}#h-x b{color:#ff5a1f}#h-x span{display:block;white-space:normal;width:190px;line-height:1.4}#h-x{text-shadow:0 0 4px #060709,0 0 8px #060709}#h-ai b{color:#ff5a1f}#h-ai{text-shadow:0 0 4px #060709,0 0 8px #060709}
-@media (max-width:900px){.crl small{display:none}.crl:nth-child(n+3){display:none}.crl{font-size:9.5px}#s-ai{display:none}}
+#ghAg{display:block;font-style:normal;color:#ff5a1f;opacity:.85;margin-top:2px}#h-x b{color:#ff5a1f}#h-x span{display:block;white-space:normal;width:190px;line-height:1.4}#h-x{text-shadow:0 0 4px #060709,0 0 8px #060709}#h-ai b{color:#ff5a1f}#h-br b{color:var(--ink)}#h-br{text-shadow:0 0 4px #060709,0 0 8px #060709}#h-br span{display:block;letter-spacing:0;font-size:9.5px;margin-top:2px;white-space:normal;width:170px;line-height:1.4}.brl{color:var(--ink)}.brl em{font-style:normal;color:#ff8a5c;margin-left:6px}.brl.z{opacity:.45}.brt{width:100%;border-collapse:collapse;font:400 11.5px var(--mono);min-width:640px}.brt th,.brt td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}.brt th:first-child,.brt td:first-child{text-align:left}.brt th{color:var(--mute);font-weight:400;font-size:10px;vertical-align:bottom}.brt td b{color:#ff8a5c;font-weight:400}.brw{overflow-x:auto;margin:10px 0 6px}.fl{padding-left:18px}.fl li{margin:6px 0}#h-ai{text-shadow:0 0 4px #060709,0 0 8px #060709}
+@media (max-width:900px){#brl,#h-br{display:none!important}.crl small{display:none}.crl:nth-child(n+3){display:none}.crl{font-size:9.5px}#s-ai{display:none}}
 @media (prefers-reduced-motion:reduce){#clock .rec b{animation:none}#tick li{animation:none}.bar b{transition:none}}
 </style>
 </head>
@@ -249,6 +249,8 @@ button:active{transform:scale(.97)}
 <div class="hub" id="h-ai"><b data-i18n="aiHub">AI CRAWLERS</b><span></span></div>
 <div class="hub" id="h-x"><b data-i18n="xHub">X · SEALED</b><span></span></div>
 <div id="crl"></div>
+<div class="hub" id="h-br"><b data-i18n="brHub">AI BRANDS · LIVE</b><span></span></div>
+<div id="brl"></div>
 <div id="shp" role="dialog" aria-label="Share"><p id="shT"></p><button id="shImg"></button><button id="shCopy"></button><a id="shX" target="_blank" rel="noopener">X / Twitter</a><a id="shWa" target="_blank" rel="noopener">WhatsApp</a><small id="shN"></small></div>
 
 <div id="blocked"><span data-i18n="blocked">The live streams are blocked in this preview.</span><small data-i18n="blockedSub">This page only connects to public data streams. Open it on its own address to watch it run.</small></div>
@@ -261,6 +263,7 @@ button:active{transform:scale(.97)}
 <div class="kpis" id="ctxKpis"></div>
 <h3>Who is crawling the web</h3>
 <div id="ctxRadar"></div>
+<div id="ctxBr"></div><div id="ctxFeed"></div>
 <div id="ctxX"></div>
 <div id="ctxAw"></div><div id="ctxAg"></div>
 <div id="ctxSo"></div>
@@ -326,7 +329,7 @@ en:{title:'How dead is<br><i>the internet,</i> right now?',connecting:'connectin
  hist1:(d,n)=>`Hourly 5-min sample: <b>${d}%</b><br>history started Dec 20 · ${n} so far`,
  readP:(tot,day)=>`of ${tot} Wikimedia page views on ${day} came from crawlers and automated traffic. <em>Official Wikimedia data, last full day.</em>`,
  readMx:'people · declared crawlers · automated',
- ctx:'Is the theory true?',aiNm:'AI crawlers · Cloudflare',aiHub:'AI CRAWLERS',xHub:'X · SEALED',thK:'The theory, checked now',agSub:(p,d)=>`AI agents opened ${p}% of new PRs · ${d}`,xSub:(p,m)=>`${p}% of Community Notes flag AI fakes · ${m}× vs 2024`,aiDef:'Who is reading the web to feed AI. The orange cluster pulses in proportion to each crawler’s share of AI crawling (Cloudflare Radar, last 7 days, refreshed hourly). Lines show them reaching into the live network. Not counted in the headline.',aiPc:()=>`bots on the web (24 h)`,aiSub:r=>`crawls ${r} pages per visit sent back`,trend:'machine share, last 30 days',web:(v,br)=>`<b>${v}%</b> of web page requests were bots in the last 24 h${br?`, ${br}% in Brazil`:''}. <em>Cloudflare Radar.</em>`,
+ ctx:'Is the theory true?',aiNm:'AI crawlers · Cloudflare',aiHub:'AI CRAWLERS',brHub:'AI BRANDS · LIVE',xHub:'X · SEALED',thK:'The theory, checked now',agSub:(p,d)=>`AI agents opened ${p}% of new PRs · ${d}`,xSub:(p,m)=>`${p}% of Community Notes flag AI fakes · ${m}× vs 2024`,aiDef:'Who is reading the web to feed AI. The orange cluster pulses in proportion to each crawler’s share of AI crawling (Cloudflare Radar, last 7 days, refreshed hourly). Lines show them reaching into the live network. Not counted in the headline.',aiPc:()=>`bots on the web (24 h)`,aiSub:r=>`crawls ${r} pages per visit sent back`,trend:'machine share, last 30 days',web:(v,br)=>`<b>${v}%</b> of web page requests were bots in the last 24 h${br?`, ${br}% in Brazil`:''}. <em>Cloudflare Radar.</em>`,
  ctxHTML:`<h2 id="mt">Is the dead internet theory true?</h2>
 <p>The theory says the internet is now mostly bots and AI, with fewer real people every year. The live map shows the last two minutes. This page checks the theory against bigger, slower measurements: who sends the traffic, who writes the text, and which popular claims hold up.</p>
 <h3>What the theory says</h3>
@@ -335,6 +338,7 @@ en:{title:'How dead is<br><i>the internet,</i> right now?',connecting:'connectin
 <div class="kpis" id="ctxKpis"></div>
 <h3>Who is crawling the web</h3>
 <div id="ctxRadar"></div>
+<div id="ctxBr"></div><div id="ctxFeed"></div>
 <div id="ctxX"></div>
 <div id="ctxAw"></div><div id="ctxAg"></div>
 <div id="ctxSo"></div>
@@ -401,7 +405,7 @@ pt:{title:'Quão morta está<br><i>a internet,</i> agora?',connecting:'conectand
  hist1:(d,n)=>`Amostra de 5 min a cada hora: <b>${d}%</b><br>histórico começou em 20/12 · ${n} até agora`,
  readP:(tot,day)=>`das ${tot} visualizações de páginas da Wikimedia em ${day} vieram de robôs e tráfego automatizado. <em>Dado oficial da Wikimedia, último dia completo.</em>`,
  readMx:'pessoas · robôs declarados · automatizado',
- ctx:'A teoria é verdade?',aiNm:'Robôs de IA · Cloudflare',aiHub:'ROBÔS DE IA',xHub:'X · FECHADO',thK:'A teoria, checada agora',agSub:(p,d)=>`agentes de IA abriram ${p}% dos PRs novos · ${d}`,xSub:(p,m)=>`${p}% das Notas da Comunidade já apontam falso feito por IA · ${m}× desde 2024`,aiDef:'Quem está lendo a web para alimentar IA. O aglomerado laranja pulsa na proporção da fatia de cada robô no rastreamento de IA (Cloudflare Radar, últimos 7 dias, atualizado a cada hora). As linhas mostram eles alcançando a rede ao vivo. Não entra no número principal.',aiPc:()=>`de bots na web (24 h)`,aiSub:r=>`rastreia ${r} páginas por visita devolvida`,trend:'fatia das máquinas, últimos 30 dias',web:(v,br)=>`<b>${v}%</b> dos pedidos de páginas na web foram de bots nas últimas 24 h${br?`, ${br}% no Brasil`:''}. <em>Cloudflare Radar.</em>`,
+ ctx:'A teoria é verdade?',aiNm:'Robôs de IA · Cloudflare',aiHub:'ROBÔS DE IA',brHub:'MARCAS DE IA · AO VIVO',xHub:'X · FECHADO',thK:'A teoria, checada agora',agSub:(p,d)=>`agentes de IA abriram ${p}% dos PRs novos · ${d}`,xSub:(p,m)=>`${p}% das Notas da Comunidade já apontam falso feito por IA · ${m}× desde 2024`,aiDef:'Quem está lendo a web para alimentar IA. O aglomerado laranja pulsa na proporção da fatia de cada robô no rastreamento de IA (Cloudflare Radar, últimos 7 dias, atualizado a cada hora). As linhas mostram eles alcançando a rede ao vivo. Não entra no número principal.',aiPc:()=>`de bots na web (24 h)`,aiSub:r=>`rastreia ${r} páginas por visita devolvida`,trend:'fatia das máquinas, últimos 30 dias',web:(v,br)=>`<b>${v}%</b> dos pedidos de páginas na web foram de bots nas últimas 24 h${br?`, ${br}% no Brasil`:''}. <em>Cloudflare Radar.</em>`,
  ctxHTML:`<h2 id="mt">A teoria da internet morta é verdade?</h2>
 <p>A teoria diz que a internet já é quase toda bots e IA, com menos gente de verdade a cada ano. O mapa ao vivo mostra os últimos dois minutos. Esta página testa a teoria contra medições maiores e mais lentas: quem gera o tráfego, quem escreve os textos e quais afirmações populares se sustentam.</p>
 <h3>O que a teoria diz</h3>
@@ -410,6 +414,7 @@ pt:{title:'Quão morta está<br><i>a internet,</i> agora?',connecting:'conectand
 <div class="kpis" id="ctxKpis"></div>
 <h3>Quem está rastreando a web</h3>
 <div id="ctxRadar"></div>
+<div id="ctxBr"></div><div id="ctxFeed"></div>
 <div id="ctxX"></div>
 <div id="ctxAw"></div><div id="ctxAg"></div>
 <div id="ctxSo"></div>
@@ -513,7 +518,7 @@ const cvs=document.getElementById('g');
 const R=new THREE.WebGLRenderer({canvas:cvs,antialias:true,alpha:false,preserveDrawingBuffer:!!window.__test});
 R.setPixelRatio(Math.min(2,devicePixelRatio));R.setClearColor(0x060709,1);
 const SC=new THREE.Scene(),C=new THREE.PerspectiveCamera(42,1,.1,100),G=new THREE.Group();SC.add(G);
-const HUB={wiki:new THREE.Vector3(-1.2,.3,.3),sky:new THREE.Vector3(1.15,.22,-.2),gh:new THREE.Vector3(-.2,-1.05,-.7),nostr:new THREE.Vector3(1.05,-.85,.65),lemmy:new THREE.Vector3(-.45,1.1,-.75),hf:new THREE.Vector3(.1,.05,1.05),ai:new THREE.Vector3(-1.85,-.15,-.55),x:new THREE.Vector3(1.05,.62,.4)};
+const HUB={wiki:new THREE.Vector3(-1.2,.3,.3),sky:new THREE.Vector3(1.15,.22,-.2),gh:new THREE.Vector3(-.2,-1.05,-.7),nostr:new THREE.Vector3(1.05,-.85,.65),lemmy:new THREE.Vector3(-.45,1.1,-.75),hf:new THREE.Vector3(.1,.05,1.05),ai:new THREE.Vector3(-1.85,-.15,-.55),x:new THREE.Vector3(1.05,.62,.4),br:new THREE.Vector3(-1.0,-.8,.6)};
 const HUBI={wiki:0,sky:1,gh:2,nostr:3,lemmy:4,hf:5,ai:6};
 const MAXN=9000,MAXL=12000;
 const nPos=new Float32Array(MAXN*3).fill(999),nBirth=new Float32Array(MAXN).fill(-1e4),nKind=new Float32Array(MAXN),nHub=new Float32Array(MAXN),nSeed=new Float32Array(MAXN);
@@ -560,8 +565,9 @@ G.add(new THREE.LineSegments(lg,lm));
 /* sub-cluster layout: stable hash -> point on a shell around the hub */
 const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
 const clusterCache=new Map();
-const AIPOS={};
+const AIPOS={},BRPOS={};
 function cluster(src,key){const id=src+'|'+key;let c=clusterCache.get(id);if(c)return c;const h=hash(id);
+ if(src==='sky'&&key.startsWith('br:')&&BRPOS[key.slice(3)]){const P=BRPOS[key.slice(3)];c={x:P[0],y:P[1],z:P[2],last:-1,lastB:0};clusterCache.set(id,c);return c}
  if(src==='ai'&&AIPOS[key]){const P=AIPOS[key];c={x:P[0],y:P[1],z:P[2],last:-1,lastB:0};clusterCache.set(id,c);return c}
  const u=(h%1000)/1000,v=((h>>>10)%1000)/1000,rr=.32+((h>>>20)%1000)/1000*.55;
  const th=u*Math.PI*2,ph=Math.acos(2*v-1);const H=HUB[src];
@@ -606,6 +612,22 @@ function connectWiki(){
 }
 setInterval(()=>{const cut=Date.now()-60000;for(const[k,r]of wikiRate)if(!r.length||r[r.length-1]<cut)wikiRate.delete(k)},10000);
 
+/* ---------- AI brands, mentioned live on Bluesky ---------- */
+// strong pattern = the name alone is enough; weak pattern = a common word or name, counted only next to AI words
+const AICTX=/\b(ai|a\.i\.|llm|llms|chatbot|genai|prompt|prompts|model|agentic|inteligência artificial|inteligencia artificial|ki)\b/i;
+const BRANDS=[['ChatGPT',/\b(chat ?gpt|openai|gpt-?[45](\.\d)?|sora ?2)\b/i,/\bsora\b/i],['Gemini',/\b(google gemini|gemini (app|pro|flash|ultra|nano|live|3|2\.5)|nano banana|notebooklm)\b/i,/\bgemini\b/i],['Claude',/\b(claude (code|opus|sonnet|haiku|fable|ai)|anthropic)\b/i,/\bclaude\b/i],['Grok',/\b(grok|xai)\b/i],['Perplexity',/\b(perplexity (ai|comet|pro)|perplexity's comet)\b/i,/\bperplexity\b/i],['Meta AI · Muse',/\b(meta ai|meta muse|muse spark|llama ?[345])\b/i,/\bmuse\b/i],['Copilot',/\bcopilot\b/i],['DeepSeek',/\bdeepseek\b/i],['Midjourney',/\bmidjourney\b/i],['Suno · Udio',/\b(suno|udio)\b/i],['ElevenLabs',/\beleven ?labs\b/i],['Qwen',/\bqwen\b/i],['Mistral',/\b(mistral ai|le chat mistral|mistral (large|medium|small))\b/i,/\bmistral\b/i]];
+const BRLIVE=new Set(['ChatGPT','Gemini','Claude','Grok','Perplexity','Meta AI · Muse','Copilot','DeepSeek','Midjourney','Suno · Udio','ElevenLabs']);
+const BRC=new Map(BRANDS.map(b=>[b[0],[]])),AIT=new Map();let brSeen=false;
+function brandOf(s){for(const[n,st,wk]of BRANDS){if(st.test(s))return n;if(wk&&wk.test(s)&&AICTX.test(s))return n}return null}
+function brCount(n){const a=BRC.get(n),cut=Date.now()-600000;while(a.length&&a[0]<cut)a.shift();return a.length}
+function aiTalk(){const cut=Math.floor((Date.now()-600000)/10000);let n=0,a=0;for(const[k,v]of AIT){if(k<cut)AIT.delete(k);else{n+=v[0];a+=v[1]}}return n>=300?100*a/n:null}
+{const H=HUB.br;[...BRLIVE].forEach((n,i)=>{BRPOS[n]=[H.x+(i%2?.1:-.05),H.y+.72-i*.2,H.z+(i%3-1)*.08]})}
+let brLabels=[];
+function renderBrands(){const box=$('#brl');if(!box)return;if(!brLabels.length){brLabels=[...BRLIVE].map(n=>{const el=document.createElement('div');el.className='crl brl';box.appendChild(el);return{name:n,el}})}
+ for(const b of brLabels){const c=brCount(b.name);b.el.innerHTML=`${esc(b.name)}<em>${c}</em>`;b.el.classList.toggle('z',!c)}
+ const p=aiTalk(),sp=$('#h-br span');if(sp)sp.textContent=lang==='pt'?`menções no Bluesky, 10 min${p!=null?` · ${num(p)}% dos posts falam de IA`:''}`:`Bluesky mentions, 10 min${p!=null?` · ${num(p)}% of posts are about AI`:''}`}
+setInterval(renderBrands,2000);
+
 /* ---------- Bluesky ---------- */
 const skyRate=new Map(),texts=new Map();
 let skyWarm=false;// first connection replays the last 10 minutes to learn account cadence and repeated texts, without drawing or counting them
@@ -624,12 +646,15 @@ function connectSky(){
   let dup=false,linkTo=null;const n=norm(rec.text||'');
   if(n.length>=30){let x=texts.get(n);if(x&&x.did!==did&&now-x.t<600000){dup=true;linkTo=x.node;x.c++}
    if(!x||now-x.t>=600000){x={did,t:now,node:null,c:1};texts.set(n,x)}}
+  const txt=rec.text||'',br=txt.length>3?brandOf(txt):null;
+  {const k=Math.floor(now/10000);let v=AIT.get(k);if(!v){v=[0,0];AIT.set(k,v)}v[0]++;if(br||AICTX.test(txt))v[1]++}
+  if(br){BRC.get(br).push(now);brSeen=true}
   if(replay)return;
   const machine=cad||dup;record('sky',machine);
   const lg=(rec.langs&&rec.langs[0])||'und';
-  const node=spawn('sky',lg,did,machine,linkTo);
+  const node=spawn('sky',br&&BRLIVE.has(br)?'br:'+br:lg,did,machine,linkTo);
   if(n.length>=30){const x=texts.get(n);if(x&&!x.node)x.node=node}
-  tick('SKY',machine,machine?`${dup?t('dup'):t('cad')} · ${dup?'':r.length+'/10min · '}${nmz(lg,8)}`:`${t('post')} · ${nmz(lg,8)}`)};
+  tick('SKY',machine,(br?esc(br)+' · ':'')+(machine?`${dup?t('dup'):t('cad')} · ${dup?'':r.length+'/10min · '}${nmz(lg,8)}`:`${t('post')} · ${nmz(lg,8)}`))};
  ws.onclose=()=>{setStatus('sky',skyOpened?'retry':'err');jsI=(jsI+1)%JS.length;setTimeout(connectSky,skyOpened?1500:15000)};
 }
 setInterval(()=>{const cut=Date.now()-600000;for(const[k,r]of skyRate)if(!r.length||r[r.length-1]<cut)skyRate.delete(k);for(const[k,x]of texts)if(x.t<cut)texts.delete(k)},15000);
@@ -652,7 +677,7 @@ setInterval(()=>{const n=Math.ceil(ghQueue.length/40);for(let k=0;k<n&&ghQueue.l
  const p=e.payload||{},ref=String(p.ref||(p.pull_request&&p.pull_request.head&&p.pull_request.head.ref)||'').replace(/^refs\/heads\//,'');
  const agent=AGENT_RE.exec(ref),machine=/\[bot\]$/.test(login)||!!agent;record('gh',machine);spawn('gh',(e.type||'Event').replace('Event',''),login,machine);
  tick('GH',machine,agent?`${t('agent')} · ${esc(agent[1])} · ${esc((e.type||'').replace('Event',''))}`:machine?`${nmz(login,26)} · ${esc((e.type||'').replace('Event',''))}`:`${esc((e.type||'').replace('Event',''))}`)}},500);
-const AGENT_RE=/^(claude|codex|cursor|copilot|devin|jules)\//;
+const AGENT_RE=/^(claude|codex|cursor|copilot|devin|jules|gemini|factory)\//;
 
 const $=s=>document.querySelector(s);
 /* ---------- Nostr ---------- */
@@ -770,6 +795,8 @@ let ag=null;async function loadAg(){try{const r=await fetch('data/ghagents.json'
 const agDate=(d,pt)=>new Date(d+'T12:00:00Z').toLocaleDateString(pt?'pt-BR':'en-US',{day:'numeric',month:'short'});
 let so=null;async function loadSo(){try{const r=await fetch('data/stackoverflow.json',{cache:'no-store'});if(!r.ok)return;const d=await r.json();
  if(!d.generated||!d.months||Date.now()-Date.parse(d.generated)>10*864e5)return;so=d}catch(e){}}
+let af=null;async function loadAf(){try{const r=await fetch('data/aifeed.json',{cache:'no-store'});if(!r.ok)return;const d=await r.json();
+ if(!d.generated||!d.models||Date.now()-Date.parse(d.generated)>4*864e5)return;af=d}catch(e){}}
 let aw=null;async function loadAw(){try{const r=await fetch('data/aiweb.json',{cache:'no-store'});if(!r.ok)return;const d=await r.json();
  if(!d.latest||!d.days||Date.now()-Date.parse(d.updated)>4*864e5)return;aw=d}catch(e){}}
 /* the theory's own claims, each next to the live number that tests it */
@@ -781,6 +808,7 @@ let thI=0;function thClaims(){const pt=lang==='pt',f=v=>num(v),C=[];
  if(ag){const L=ag.latest,Y=ag.yearAgo;C.push([pt?'"A IA está escrevendo a internet."':'"AI is writing the internet."',pt?'crescendo rápido':'growing fast',true,pt?`${f(L.pc)}% do código novo no GitHub público veio de agentes de IA${Y?`, contra ${f(Y.pc)}% um ano antes`:''}.`:`${f(L.pc)}% of new code on public GitHub came from AI agents${Y?`, up from ${f(Y.pc)}% a year earlier`:''}.`,pt?'GitHub, piso':'GitHub, a floor'])}
  if(xn){const b24=xYear('2024');C.push([pt?'"As redes estão cheias de falsos feitos por IA."':'"Social feeds are full of AI fakes."',pt?'crescendo':'growing',true,pt?`${f(xn.last30.pc)}% das checagens da comunidade no X apontam falso feito por IA. Em 2024 eram ${f(b24)}%.`:`${f(xn.last30.pc)}% of X community fact-checks flag AI fakes. In 2024 it was ${f(b24)}%.`,pt?'Notas da Comunidade do X':'X Community Notes'])}
  if(so){const P=so.peak,L=so.latest;C.push([pt?'"As pessoas pararam de escrever em público."':'"People stopped writing in public."',pt?'verdade aqui':'true here',true,pt?`As perguntas novas no Stack Overflow caíram ${f(100*(1-L.n/P.n))}% desde o pico.`:`New questions on Stack Overflow fell ${f(100*(1-L.n/P.n))}% from the peak.`,'Stack Exchange'])}
+  if(af&&af.models.total){const bp=100*af.models.built/af.models.total;C.push([pt?'"A IA já está se alimentando de IA."':'"AI is now feeding on AI."',pt?'já acontece':'already happening',true,pt?`${num(bp)}% dos modelos de IA publicados no Hugging Face nos últimos 7 dias foram feitos a partir de outro modelo.`:`${num(bp)}% of AI models published on Hugging Face in the last 7 days were built from another model.`,'Hugging Face Hub'])}
  return C}
 function renderTheory(step){const C=thClaims(),el=$('#theory');if(!C.length)return;el.hidden=false;if(step)thI=(thI+1)%C.length;thI%=C.length;
  const [q,v,yes,ev,src]=C[thI],w=$('#thW');const paint=()=>{w.innerHTML=`<q>${q}</q><span class="vd${yes?'':' no'}">${v}</span><p>${ev}<small>${src}</small></p>`;w.classList.remove('out')};
@@ -812,7 +840,7 @@ function bars(obj,fmtV,max){const e=Object.entries(obj).filter(([k])=>k!=='other
  return '<div class="bars">'+e.map(([k,v])=>`<div class="row"><span>${esc(k)}</span><i><b style="width:${(100*v/top).toFixed(1)}%"></b></i><span>${fmtV(v)}</span></div>`).join('')+'</div>'}
 function renderXctx(pt){const c=$('#ctxX');if(!c||!xn)return;const ms=xn.months.filter(m=>m.m>='2023-01'&&m.n>=1000);const mx=Math.max(...ms.map(m=>m.pc));
  const W=640,H=120,bw=W/ms.length;const bars=ms.map((m,i)=>`<rect x="${(i*bw+1).toFixed(1)}" y="${(H-H*m.pc/mx).toFixed(1)}" width="${(bw-2).toFixed(1)}" height="${(H*m.pc/mx).toFixed(1)}" fill="#ff5a1f" opacity="${m===ms.at(-1)?1:.6}"><title>${m.m}: ${num(m.pc)}%</title></rect>`).join('');
- c.innerHTML=`<h3>${pt?'X: o que os checadores da própria rede pegam':'X: what its own fact-checkers catch'}</h3><p>${pt?'O X cobra para ler posts, então não aparece ao vivo no grafo. Mas publica todo dia, de graça, todas as Notas da Comunidade. Contamos quantas notas sobre posts enganosos dizem que o conteúdo foi feito por IA (deepfake, imagem gerada, "AI-generated"). Mede o que a multidão pegou, não toda a IA do X.':'X charges to read posts, so it is not live in the network. But it publishes every Community Note for free, daily. We count how many notes on misleading posts say the content was made by AI (deepfake, generated image, "AI-generated"). This measures what the crowd caught, not all AI on X.'}</p>
+ c.innerHTML=`<h3>${pt?'X: o que os checadores da própria rede pegam':'X: what its own fact-checkers catch'}</h3><p>${pt?'O X cobra para ler posts, então não aparece na rede ao vivo. Mas publica todo dia, de graça, todas as Notas da Comunidade. Contamos quantas notas sobre posts enganosos dizem que o conteúdo foi feito por IA (deepfake, imagem gerada, "AI-generated"). Mede o que a multidão pegou, não toda a IA do X.':'X charges to read posts, so it is not live in the network. But it publishes every Community Note for free, daily. We count how many notes on misleading posts say the content was made by AI (deepfake, generated image, "AI-generated"). This measures what the crowd caught, not all AI on X.'}</p>
  <svg viewBox="0 0 ${W} ${H+18}" style="width:100%;height:auto;display:block">${bars}<text x="0" y="${H+14}" fill="#8a877f" font-size="11" font-family="monospace">${ms[0].m}</text><text x="${W}" y="${H+14}" fill="#8a877f" font-size="11" font-family="monospace" text-anchor="end">${ms.at(-1).m} · ${num(ms.at(-1).pc)}%</text></svg>
  <p><em>${pt?'Fonte: download público diário das Notas da Comunidade do X. Regra de palavras aberta no repositório. Atualizado em':'Source: X Community Notes public daily download. Open keyword rule in the repository. Updated'} ${new Date(xn.generated).toLocaleDateString(pt?'pt-BR':'en-US',{dateStyle:'medium'})}.</em></p>`}
 function renderAwctx(pt){const c=$('#ctxAw');if(!c||!aw)return;const L=aw.latest,M=aw.method,ds=aw.days.slice(-120),f=n=>Number(n).toLocaleString(pt?'pt-BR':'en-US');
@@ -824,9 +852,54 @@ function renderAwctx(pt){const c=$('#ctxAw');if(!c||!aw)return;const L=aw.latest
 function renderAgctx(pt){const c=$('#ctxAg');if(!c||!ag)return;const ms=ag.days.filter(x=>x.d.endsWith('-15'));const L=ag.latest;if(!ms.length||ms.at(-1).d<L.d)ms.push(L);const mx=Math.max(...ms.map(m=>m.pc),1);
  const W=640,H=120,bw=W/ms.length;const bars=ms.map((m,i)=>`<rect x="${(i*bw+1).toFixed(1)}" y="${(H-H*m.pc/mx).toFixed(1)}" width="${(bw-2).toFixed(1)}" height="${Math.max(1,H*m.pc/mx).toFixed(1)}" fill="#ff5a1f" opacity="${m===ms.at(-1)?1:.6}"><title>${m.d}: ${num(m.pc)}%</title></rect>`).join('');
  const Y=ag.yearAgo,f=n=>Number(n).toLocaleString(pt?'pt-BR':'en-US');const grow=Y?num(L.total/Y.total):null;
- c.innerHTML=`<h3>${pt?'GitHub: código escrito por agentes de IA':'GitHub: code written by AI agents'}</h3><p>${pt?`Em ${agDate(L.d,1)}, ${f(L.total)} pull requests foram abertos no GitHub público. <b>${num(L.pc)}%</b> vieram de agentes de IA (Claude, Codex, Cursor, Copilot, Devin), reconhecidos pelo branch que cada um cria.${Y?` Um ano antes eram ${f(Y.total)} PRs por dia, ${num(Y.pc)}% de agentes. O volume cresceu ${grow}×.`:''} É um piso: agentes rodando no computador de alguém nem sempre usam esses nomes.`:`On ${agDate(L.d,0)}, ${f(L.total)} pull requests were opened on public GitHub. <b>${num(L.pc)}%</b> came from AI coding agents (Claude, Codex, Cursor, Copilot, Devin), recognized by the branch each one creates.${Y?` A year earlier it was ${f(Y.total)} PRs a day, ${num(Y.pc)}% from agents. Volume grew ${grow}×.`:''} This is a floor: agents run on someone's laptop often don't use these names.`}</p>
+ c.innerHTML=`<h3>${pt?'GitHub: código escrito por agentes de IA':'GitHub: code written by AI agents'}</h3><p>${pt?`Em ${agDate(L.d,1)}, ${f(L.total)} pull requests foram abertos no GitHub público. <b>${num(L.pc)}%</b> vieram de agentes de IA (Claude, Codex, Cursor, Copilot, Devin, Gemini, Jules, Factory), reconhecidos pelo branch que cada um cria.${Y?` Um ano antes eram ${f(Y.total)} PRs por dia, ${num(Y.pc)}% de agentes. O volume cresceu ${grow}×.`:''} É um piso: agentes rodando no computador de alguém nem sempre usam esses nomes.`:`On ${agDate(L.d,0)}, ${f(L.total)} pull requests were opened on public GitHub. <b>${num(L.pc)}%</b> came from AI coding agents (Claude, Codex, Cursor, Copilot, Devin, Gemini, Jules, Factory), recognized by the branch each one creates.${Y?` A year earlier it was ${f(Y.total)} PRs a day, ${num(Y.pc)}% from agents. Volume grew ${grow}×.`:''} This is a floor: agents run on someone's laptop often don't use these names.`}</p>
  <svg viewBox="0 0 ${W} ${H+18}" style="width:100%;height:auto;display:block">${bars}<text x="0" y="${H+14}" fill="#8a877f" font-size="11" font-family="monospace">${ms[0].d.slice(0,7)}</text><text x="${W}" y="${H+14}" fill="#8a877f" font-size="11" font-family="monospace" text-anchor="end">${L.d} · ${num(L.pc)}%</text></svg>
  <p><em>${pt?'Fonte: API de busca do GitHub, repositórios públicos, contagem diária automática. Robôs como Dependabot e Renovate ficam fora.':'Source: GitHub search API, public repositories, counted daily by a robot. Bots like Dependabot and Renovate are left out.'}</em></p>`}
+/* every AI brand, side by side: live mentions, popularity, crawling, agents, and AI built from it */
+const BRMAP=[
+ ['ChatGPT','OpenAI',/chatgpt|openai/i,/^(GPTBot|OAI-SearchBot|ChatGPT-User)/i,['codex'],'gpt-oss (OpenAI)','OpenAI (GPT, ChatGPT)'],
+ ['Gemini','Google',/gemini|bard/i,/Google-Extended|Gemini|GoogleOther|Google-CloudVertex/i,['gemini','jules'],'Gemma (Google)','Google (Gemini, Gemma)'],
+ ['Claude','Anthropic',/claude|anthropic/i,/Claude|anthropic/i,['claude'],null,'Anthropic (Claude)'],
+ ['Grok','xAI',/grok|xai/i,/grok|xai/i,[],'Grok (xAI)','xAI (Grok)'],
+ ['Perplexity','Perplexity',/perplexity/i,/Perplexity/i,[],null,null],
+ ['Meta AI · Muse','Meta',/meta/i,/Meta-External|FacebookBot/i,[],'Llama (Meta)','Meta (Llama, Muse)'],
+ ['Copilot','Microsoft',/copilot|microsoft/i,null,['copilot'],'Phi (Microsoft)',null],
+ ['DeepSeek','DeepSeek',/deepseek/i,/deepseek/i,[],'DeepSeek','DeepSeek'],
+ ['Qwen','Alibaba',/qwen|tongyi|alibaba/i,/alibaba|qwen/i,[],'Qwen (Alibaba)','Alibaba (Qwen)'],
+ ['Midjourney','Midjourney',/midjourney/i,null,[],null,null],
+ ['Suno · Udio','Suno, Udio',/suno|udio/i,null,[],null,null],
+ ['ElevenLabs','ElevenLabs',/elevenlabs/i,null,[],null,null],
+ ['Mistral','Mistral',/mistral|le chat/i,/Mistral/i,[],'Mistral','Mistral']];
+function renderBrctx(pt){const c=$('#ctxBr');if(!c)return;const b=(radar&&radar.blocks)||{},f=n=>Number(n).toLocaleString(pt?'pt-BR':'en-US'),D='<span style="color:var(--dim)">–</span>';
+ const ua=(b.ai_bots_all_7d||b.ai_bots_7d||{}).data||{},rk=(b.genai_rank||{}).data||{},cr=(b.crawl_refer_7d||{}).data||{},L=ag&&ag.latest,M=af&&af.models.family||{},S=af&&af.datasets.brand||{};
+ const rows=BRMAP.map(([n,op,rr,ur,gh,fm,dk])=>{
+  const rank=Object.entries(rk).filter(([s])=>rr.test(s)).map(([,v])=>v).sort((a,b)=>a-b)[0];
+  const sh=ur?Object.entries(ua).filter(([k])=>ur.test(k)).reduce((a,[,v])=>a+v,0):0;
+  const ratio=cr[op];const prs=L&&gh.length?gh.reduce((a,k)=>a+(L.agents[k]||0),0):null;
+  return `<tr><td>${esc(n)}${op!==n?` <span style="color:var(--mute)">· ${esc(op)}</span>`:''}</td><td><b data-br="${esc(n)}">${brCount(n)}</b></td><td>${rank?'#'+rank:D}</td><td>${sh?num(sh)+'%':D}</td><td>${ratio?f(Math.round(ratio))+':1':D}</td><td>${prs!=null?f(prs):D}</td><td>${fm&&M[fm]?f(M[fm]):D}</td><td>${dk&&S[dk]?f(S[dk]):D}</td></tr>`}).join('');
+ const H=pt?['IA','Bluesky, 10 min','Ranking','Rastreio de IA','Lê por visita','PRs/dia','Modelos filhos','Bases']:['AI','Bluesky, 10 min','Rank','AI crawling','Reads per visit','PRs/day','Child models','Datasets'];
+ const other=L?['cursor','devin','factory'].map(k=>`${k[0].toUpperCase()+k.slice(1)} ${f(L.agents[k]||0)}`).join(', '):'';
+ c.innerHTML=`<h3>${pt?'Todas as IAs, lado a lado':'Every AI, side by side'}</h3><p>${pt?'As IAs que o mundo mais usa, cada uma medida em cinco lugares: quanto se fala dela agora, quão popular ela é, quanto ela lê da web, quanto código ela escreve sozinha e quantas IAs novas nascem dela. Colunas: menções nos últimos 10 min (ao vivo); posição no ranking de popularidade das IAs generativas; fatia do tráfego de robôs de IA na web em 7 dias; páginas que o robô lê para cada visita que devolve; pull requests abertos por dia pelo agente de código; modelos novos feitos a partir dela e bases de dados novas com o nome dela, ambos em 7 dias.':'The AIs the world uses most, each measured in five places: how much people talk about it right now, how popular it is, how much of the web it reads, how much code it writes by itself, and how many new AIs are born from it. Columns: mentions in the last 10 min (live); rank in the popularity ranking of generative AI services; share of AI crawler traffic on the web over 7 days; pages the crawler reads for each visit it sends back; pull requests opened per day by the coding agent; new models built from it and new datasets naming it, both over 7 days.'}</p>
+ <div class="brw"><table class="brt"><thead><tr>${H.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>
+ <p><em>${pt?`Fontes: Bluesky Jetstream (posts públicos; nomes comuns como Claude, Gemini e Muse só contam ao lado de palavras de IA); Cloudflare Radar (ranking de serviços de IA generativa e robôs de IA, CC BY-NC 4.0); GitHub (branch padrão de cada agente${other?`; outros agentes ontem: ${other}`:''}); Hugging Face (modelos com "base_model" apontando para a família, e bases com o nome no título ou nas tags). Traço = sem dado público ou modelo fechado.`:`Sources: Bluesky Jetstream (public posts; common names like Claude, Gemini and Muse only count next to AI words); Cloudflare Radar (generative AI service ranking and AI crawlers, CC BY-NC 4.0); GitHub (each agent's default branch${other?`; other agents yesterday: ${other}`:''}); Hugging Face (models whose "base_model" points to the family, and datasets with the name in the title or tags). Dash = no public data or closed model.`}</em></p>`}
+setInterval(()=>{document.querySelectorAll('#ctxBr b[data-br]').forEach(e=>{e.textContent=brCount(e.dataset.br)})},3000);
+function renderFeedctx(pt){const c=$('#ctxFeed');if(!c)return;const f=n=>Number(n).toLocaleString(pt?'pt-BR':'en-US');let live='';
+ if(af&&af.models.total){const m=af.models,d=af.datasets,bp=100*m.built/m.total,sp=100*d.synthetic/d.total;const fam=Object.fromEntries(Object.entries(m.family).filter(([k])=>k!=='other'));
+  live=`<p>${pt?`Nos últimos 7 dias, ${f(m.total)} modelos de IA novos foram publicados no Hugging Face, o maior repositório aberto de IA. <b>${num(bp)}%</b> deles foram feitos a partir de outro modelo: ajuste fino, versão comprimida, fusão ou destilação. No mesmo período, ${f(d.total)} bases de dados novas apareceram e <b>${num(sp)}%</b> se declaram sintéticas ou geradas por modelo, ou seja, texto de IA feito para treinar a próxima IA.`:`In the last 7 days, ${f(m.total)} new AI models were published on Hugging Face, the largest open AI hub. <b>${num(bp)}%</b> of them were built from another model: fine-tune, compressed copy, merge or distillation. In the same week ${f(d.total)} new datasets appeared and <b>${num(sp)}%</b> say they are synthetic or model-generated: AI text made to train the next AI.`}</p><p>${pt?'De quem as IAs novas nascem (modelos abertos, 7 dias):':'Which AIs the new ones are born from (open models, 7 days):'}</p>`+bars(fam,v=>f(v))}
+ const so_=so?`<li>${pt?`<b>Stack Overflow:</b> perguntas novas caíram ${num(100*(1-so.latest.n/so.peak.n))}% desde o pico. As respostas que treinaram os modelos pararam de ser escritas por gente.`:`<b>Stack Overflow:</b> new questions fell ${num(100*(1-so.latest.n/so.peak.n))}% from the peak. The answers that trained the models stopped being written by people.`}</li>`:'';
+ const a=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+ c.innerHTML=`<h3>${pt?'IA se alimentando de IA':'AI feeding on AI'}</h3><p>${pt?'O centro da teoria da internet morta é um circuito fechado: máquinas escrevem, máquinas leem, e a próxima máquina aprende com o que a anterior escreveu. Isso já pode ser medido.':'At the core of the dead internet theory is a closed loop: machines write, machines read, and the next machine learns from what the last one wrote. That loop can now be measured.'}</p>${live}
+ <ul class="fl">
+ <li>${pt?`<b>Música:</b> mais de 50% das faixas enviadas por dia ao Deezer já são geradas por IA (jul/2026), embora rendam só uma fração pequena das audições. ${a('https://newsroom-deezer.com/2026/07/ai-music-exceeds-50-percent-daily-uploads-deezer/','Deezer')}`:`<b>Music:</b> over 50% of tracks uploaded to Deezer each day are AI-generated (Jul 2026), though they draw only a small share of plays. ${a('https://newsroom-deezer.com/2026/07/ai-music-exceeds-50-percent-daily-uploads-deezer/','Deezer')}`}</li>
+ <li>${pt?`<b>Spotify:</b> tirou do ar 75 milhões de faixas "spam" em um ano, boa parte feita em massa por IA (set/2025). ${a('https://www.musicradar.com/music-industry/streaming-sharing/spotify-gets-tough-on-ai-slop-and-removes-75-million-spam-tracks','MusicRadar')}`:`<b>Spotify:</b> removed 75 million "spammy" tracks in one year, much of it mass-made with AI (Sep 2025). ${a('https://www.musicradar.com/music-industry/streaming-sharing/spotify-gets-tough-on-ai-slop-and-removes-75-million-spam-tracks','MusicRadar')}`}</li>
+ <li>${pt?`<b>Vídeo:</b> cerca de 1 em cada 5 Shorts mostrados a uma conta nova do YouTube era "AI slop", vídeo feito em massa por IA (estudo Kapwing, fim de 2025). ${a('https://www.kapwing.com/blog/ai-slop-report-the-global-rise-of-low-quality-ai-videos/','Kapwing')}`:`<b>Video:</b> about 1 in 5 Shorts shown to a brand-new YouTube account was "AI slop", mass-made AI video (Kapwing study, late 2025). ${a('https://www.kapwing.com/blog/ai-slop-report-the-global-rise-of-low-quality-ai-videos/','Kapwing')}`}</li>
+ <li>${pt?`<b>Notícias:</b> a NewsGuard já identificou 3.006 sites de "notícia" tocados por IA, número que mais que dobrou em um ano (mar/2026). ${a('https://newsguardtech.com/press/newsguard-launches-real-time-ai-content-farm-detection-datastream-to-counter-onslaught-of-ai-slop-in-news','NewsGuard')}`:`<b>News:</b> NewsGuard has identified 3,006 AI-run "news" content farms, more than double a year earlier (Mar 2026). ${a('https://newsguardtech.com/press/newsguard-launches-real-time-ai-content-farm-detection-datastream-to-counter-onslaught-of-ai-slop-in-news','NewsGuard')}`}</li>
+ <li>${pt?`<b>O circuito das notícias:</b> 82% dos jornalistas já usam IA no trabalho, 47% o ChatGPT (Muck Rack, mar/2026). O texto vai para os sites, os chatbots buscam esses sites para responder, e o que respondem vira matéria de novo. Em ago/2025 os 10 maiores chatbots repetiram notícia falsa em 35% das vezes, contra 18% um ano antes, porque passaram a buscar na web e tratam fazendas de conteúdo feitas por IA como fonte. ${a('https://www.globenewswire.com/news-release/2026/3/19/3259178/0/en/Muck-Rack-s-2026-State-of-Journalism-Report-Finds-82-of-Journalists-Use-AI.html','Muck Rack')} · ${a('https://www.newsguardtech.com/ai-monitor/august-2025-ai-false-claim-monitor/','NewsGuard')}`:`<b>The news loop:</b> 82% of journalists now use AI at work, 47% use ChatGPT (Muck Rack, Mar 2026). The text goes onto news sites, chatbots search those sites to answer, and their answers feed the next story. In Aug 2025 the 10 leading chatbots repeated false news claims 35% of the time, up from 18% a year earlier, because they now search the web and treat AI content farms as sources. ${a('https://www.globenewswire.com/news-release/2026/3/19/3259178/0/en/Muck-Rack-s-2026-State-of-Journalism-Report-Finds-82-of-Journalists-Use-AI.html','Muck Rack')} · ${a('https://www.newsguardtech.com/ai-monitor/august-2025-ai-false-claim-monitor/','NewsGuard')}`}</li>
+ <li>${pt?`<b>Wikipédia:</b> mais de 5% dos artigos novos em inglês de ago/2024 foram marcados como escritos por IA, e voluntários mantêm um projeto só para caçar esse texto. ${a('https://arxiv.org/abs/2410.08044','estudo')} · ${a('https://en.wikipedia.org/wiki/Wikipedia:WikiProject_AI_Cleanup','WikiProject AI Cleanup')}`:`<b>Wikipedia:</b> over 5% of new English articles from Aug 2024 were flagged as AI-written, and volunteers run a project just to hunt that text. ${a('https://arxiv.org/abs/2410.08044','study')} · ${a('https://en.wikipedia.org/wiki/Wikipedia:WikiProject_AI_Cleanup','WikiProject AI Cleanup')}`}</li>
+ ${so_}
+ <li>${pt?`<b>O risco:</b> modelos treinados geração após geração com o próprio texto perdem o que é raro e degradam. Os pesquisadores chamam de "colapso de modelo". ${a('https://www.nature.com/articles/s41586-024-07566-y','Nature, 2024')}`:`<b>The risk:</b> models trained generation after generation on their own output lose what is rare and degrade. Researchers call it "model collapse". ${a('https://www.nature.com/articles/s41586-024-07566-y','Nature, 2024')}`}</li>
+ </ul>
+ <p>${pt?'<b>Por que a teoria pega:</b> ela nasceu num fórum em 2021 como suspeita sem prova. Ela pega porque todo mundo já viu sinais: respostas repetidas, perfis sem rosto, comentários genéricos. Quando não dá para saber quem é gente, as pessoas passam a duvidar de tudo, inclusive do que é real. Este site existe para trocar a suspeita por medida.':'<b>Why the theory sticks:</b> it started on a forum in 2021 as a suspicion without proof. It sticks because everyone has seen the signs: repeated replies, faceless profiles, generic comments. When you can\'t tell who is human, people start doubting everything, including what is real. This site exists to replace suspicion with measurement.'}</p>`}
 function renderSoctx(pt){const c=$('#ctxSo');if(!c||!so)return;const ms=so.months.filter(m=>m.m>='2015-01');const mx=Math.max(...ms.map(m=>m.n));const P=so.peak,L=so.latest,f=n=>Number(n).toLocaleString(pt?'pt-BR':'en-US');
  const W=640,H=120,bw=W/ms.length;const bars=ms.map((m,i)=>`<rect x="${(i*bw).toFixed(2)}" y="${(H-H*m.n/mx).toFixed(1)}" width="${Math.max(.6,bw-.6).toFixed(2)}" height="${Math.max(.5,H*m.n/mx).toFixed(1)}" fill="${m.m>='2022-12'?'#ff5a1f':'#8a877f'}" opacity="${m===L?1:.7}"><title>${m.m}: ${f(m.n)}</title></rect>`).join('');
  const cut=num(100*(1-L.n/P.n));const gpt=ms.findIndex(m=>m.m==='2022-12');
@@ -845,8 +918,9 @@ function fillCtx(){const k=$('#ctxKpis');if(!k)return;const pt=lang==='pt';const
  out.push(['53%',pt?'do tráfego web foi automatizado em 2025 (Imperva, Bad Bot Report 2026)':'of web traffic was automated in 2025 (Imperva, Bad Bot Report 2026)']);
  out.push(['~50%',pt?'dos artigos novos em inglês são escritos por IA desde 2025 (Graphite)':'of new English-language articles are AI-written since 2025 (Graphite)']);
  const[n,m]=K5.reduce((a,k)=>{const[x,y]=windowStats(k);return[a[0]+x,a[1]+y]},[0,0]);if(n)out.push([num(100*m/n)+'%',pt?'dos eventos nas 5 redes ao vivo no último minuto foram de máquinas (esta página)':'of events across the 5 live networks in the last minute were machines (this page)']);
+ if(af&&af.models.total)out.splice(2,0,[num(100*af.models.built/af.models.total)+'%',pt?'dos modelos de IA novos no Hugging Face na última semana nasceram de outro modelo (IA feita de IA)':'of new AI models on Hugging Face last week were built from another model (AI made from AI)']);
  k.innerHTML=out.map(([v,l])=>`<div><b>${v}</b><small>${l}</small></div>`).join('');
- renderXctx(pt);renderAwctx(pt);renderAgctx(pt);renderSoctx(pt);
+ renderBrctx(pt);renderFeedctx(pt);renderXctx(pt);renderAwctx(pt);renderAgctx(pt);renderSoctx(pt);
  const c=$('#ctxRadar');
  if(!b||!b.ai_bots_7d){c.innerHTML=`<p>${pt?'A conexão com o Cloudflare Radar está sendo ligada. Assim que estiver ativa, aqui aparece a fatia de cada robô de IA (OpenAI, Anthropic, Meta, Google e outros) no tráfego de rastreamento, atualizada a cada hora.':'The Cloudflare Radar connection is being switched on. Once it is live, this shows each AI crawler’s share (OpenAI, Anthropic, Meta, Google and others), refreshed every hour.'}</p>`;return}
  let h=`<p>${pt?'Fatia de cada robô de IA no tráfego de rastreamento de IA, últimos 7 dias:':'Share of each AI crawler in AI crawling traffic, last 7 days:'}</p>`+bars(b.ai_bots_7d.data,v=>num(v)+'%');
@@ -957,7 +1031,7 @@ document.addEventListener('fullscreenchange',()=>{fsLabel();setTimeout(()=>{size
 
 new MutationObserver(()=>requestAnimationFrame(fitLeft)).observe($('#head'),{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
 {const ro=new ResizeObserver(size);ro.observe(document.body);ro.observe($('#head'));ro.observe($('#src'));}size();
-const hubEls={wiki:$('#h-wiki'),sky:$('#h-sky'),gh:$('#h-gh'),nostr:$('#h-nostr'),lemmy:$('#h-lemmy'),hf:$('#h-hf'),ai:$('#h-ai'),x:$('#h-x')},tmp=new THREE.Vector3();
+const hubEls={wiki:$('#h-wiki'),sky:$('#h-sky'),gh:$('#h-gh'),nostr:$('#h-nostr'),lemmy:$('#h-lemmy'),hf:$('#h-hf'),ai:$('#h-ai'),x:$('#h-x'),br:$('#h-br')},tmp=new THREE.Vector3();
 let last=performance.now(),t0=last;
 function frame(now){
  const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=Math.max(last,now);tNow=(now-t0)/1000;U.t.value=tNow;
@@ -973,15 +1047,17 @@ function frame(now){
  G.updateMatrixWorld();
  const HR=[];for(const k in HUB){tmp.copy(HUB[k]);tmp.y+=.95;tmp.applyMatrix4(G.matrixWorld).project(C);const el=hubEls[k];
   const hx=Math.min(innerWidth-(el.offsetWidth||60)-8,Math.max(8,(tmp.x*.5+.5)*innerWidth-30)),hy=(-tmp.y*.5+.5)*innerHeight;
-  el.style.transform=`translate(${hx}px,${hy}px)`;el.style.opacity=tmp.z<1&&hy>BAND[0]&&hy<BAND[1]-12&&(k!=='ai'||crawlers.length)&&(k!=='x'||xn)&&!hitO(hx,hy,el.offsetWidth,el.offsetHeight)?1:0;if(el.style.opacity==='1')HR.push([hx,hy,hx+el.offsetWidth,hy+el.offsetHeight])}
+  el.style.transform=`translate(${hx}px,${hy}px)`;el.style.opacity=tmp.z<1&&hy>BAND[0]&&hy<BAND[1]-12&&(k!=='ai'||crawlers.length)&&(k!=='x'||xn)&&(k!=='br'||brSeen)&&!hitO(hx,hy,el.offsetWidth,el.offsetHeight)&&!HR.some(r=>hx<r[2]+8&&hx+el.offsetWidth>r[0]-8&&hy<r[3]+4&&hy+el.offsetHeight>r[1]-4)?1:0;if(el.style.opacity==='1')HR.push([hx,hy,hx+el.offsetWidth,hy+el.offsetHeight])}
  for(const c of crawlers){const q=cluster('ai',c.name);tmp.set(q.x,q.y+.08,q.z).applyMatrix4(G.matrixWorld).project(C);
   c.el.style.transform=`translate(${(tmp.x*.5+.5)*innerWidth+6}px,${(-tmp.y*.5+.5)*innerHeight-8}px)`;const cy=(-tmp.y*.5+.5)*innerHeight,cx=(tmp.x*.5+.5)*innerWidth+6;c.el.style.opacity=tmp.z<1&&cy>BAND[0]&&cy<BAND[1]-12&&!hitO(cx,cy-8,c.el.offsetWidth,c.el.offsetHeight)&&!HR.some(r=>cx<r[2]+6&&cx+c.el.offsetWidth>r[0]-6&&cy-8<r[3]+2&&cy-8+c.el.offsetHeight>r[1]-2)?.95:0;if(c.el.style.opacity==='0.95')HR.push([cx,cy-8,cx+c.el.offsetWidth,cy-8+c.el.offsetHeight])}
+ for(const c of (brSeen?brLabels:[])){const q=cluster('sky','br:'+c.name);tmp.set(q.x,q.y+.08,q.z).applyMatrix4(G.matrixWorld).project(C);
+  const cy=(-tmp.y*.5+.5)*innerHeight,cx=(tmp.x*.5+.5)*innerWidth+6;c.el.style.transform=`translate(${cx}px,${cy-8}px)`;const ok=tmp.z<1&&cy>BAND[0]&&cy<BAND[1]-12&&!hitO(cx,cy-8,c.el.offsetWidth,c.el.offsetHeight)&&!HR.some(r=>cx<r[2]+6&&cx+c.el.offsetWidth>r[0]-6&&cy-8<r[3]+2&&cy-8+c.el.offsetHeight>r[1]-2);c.el.style.visibility=ok?'visible':'hidden';if(ok)HR.push([cx,cy-8,cx+c.el.offsetWidth,cy-8+c.el.offsetHeight])}
  if(!window.__still)requestAnimationFrame(frame);
 }
 window.__frame=frame;
 applyLang();renderStats();
 requestAnimationFrame(frame);
-connectWiki();connectSky();pollGh();NR.forEach(connectNostr);pollLemmy();pollHf();loadRead();loadTrend();loadRadar();loadX();loadAg();loadSo();loadAw();setTimeout(renderTheory,1200);setTimeout(()=>{renderTheory();fitLeft();$('#head').classList.remove('settle')},2500);setTimeout(renderTheory,6000);setInterval(loadRadar,15*60e3);
+connectWiki();connectSky();pollGh();NR.forEach(connectNostr);pollLemmy();pollHf();loadRead();loadTrend();loadRadar();loadX();loadAg();loadSo();loadAw();loadAf();setTimeout(renderTheory,1200);setTimeout(()=>{renderTheory();fitLeft();$('#head').classList.remove('settle')},2500);setTimeout(renderTheory,6000);setInterval(loadRadar,15*60e3);
 </script>
 </body>
 </html>
