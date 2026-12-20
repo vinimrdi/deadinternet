@@ -17,7 +17,7 @@ const JOBS = {
   traffic_us_1d: 'http/summary/BOT_CLASS?dateRange=1d&location=US',
   ai_bots_7d: 'ai/bots/summary/USER_AGENT?dateRange=7d&limitPerGroup=10',
   ai_purpose_7d: 'ai/bots/summary/CRAWL_PURPOSE?dateRange=7d',
-  crawl_refer_7d: 'bots/crawlers/summary/CRAWL_REFER_RATIO?dateRange=7d&limitPerGroup=10',
+  crawl_refer_7d: 'bots/crawlers/summary/CRAWL_REFER_RATIO?dateRange=7d',
 };
 
 // Gate: every block must be a non-empty map of finite numbers; shares must add up to ~100.
