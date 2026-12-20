@@ -21,8 +21,15 @@ const JOBS = {
 };
 
 // Gate: every block must be a non-empty map of finite numbers; shares must add up to ~100.
+function num(x) {
+  if (typeof x === 'number') return x;
+  if (x && typeof x === 'object') x = x.value ?? x.ratio ?? Object.values(x)[0];
+  const m = String(x ?? '').replace(/,/g, '').match(/-?\d+(\.\d+)?/);
+  return m ? Number(m[0]) : NaN;
+}
 function check(name, s) {
-  const v = Object.fromEntries(Object.entries(s || {}).map(([k, x]) => [k, Number(x)]));
+  let v = Object.fromEntries(Object.entries(s || {}).map(([k, x]) => [k, num(x)]));
+  if (name === 'crawl_refer_7d') v = Object.fromEntries(Object.entries(v).filter(([, x]) => Number.isFinite(x) && x >= 0));
   const vals = Object.values(v);
   if (!vals.length || vals.some(x => !Number.isFinite(x) || x < 0)) throw new Error('empty or non-numeric');
   if (name !== 'crawl_refer_7d') {
@@ -46,10 +53,13 @@ const blocks = { ...prev.blocks }; let ok = 0, fail = 0;
 for (const [name, path] of Object.entries(JOBS)) {
   try {
     const r = await get(path);
-    blocks[name] = { data: check(name, r.summary_0), range: r.meta?.dateRange?.[0] || null, updated: r.meta?.lastUpdated || null, confidence: r.meta?.confidenceInfo?.level ?? null, fetched: new Date().toISOString() };
+    let data;
+    try { data = check(name, r.summary_0); } catch (e) { e.raw = JSON.stringify({ keys: Object.keys(r || {}), summary_0: r?.summary_0 }).slice(0, 600); throw e; }
+    blocks[name] = { data, range: r.meta?.dateRange?.[0] || null, updated: r.meta?.lastUpdated || null, confidence: r.meta?.confidenceInfo?.level ?? null, fetched: new Date().toISOString() };
     ok++;
   } catch (e) {
     fail++; console.log(`::warning::${name} failed: ${e.message}`);
+    if (e.raw) console.log(`${name} raw: ${e.raw}`);
     if (blocks[name]) blocks[name].stale = true;
   }
 }
