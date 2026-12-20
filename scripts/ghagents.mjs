@@ -7,7 +7,7 @@ import {execFileSync} from 'node:child_process';
 import {readFileSync, writeFileSync, existsSync} from 'node:fs';
 
 const OUT = 'data/ghagents.json';
-const AGENTS = {claude: 'claude/', codex: 'codex/', cursor: 'cursor/', copilot: 'copilot/', devin: 'devin/', jules: 'jules/'};
+const AGENTS = {claude: 'claude/', codex: 'codex/', cursor: 'cursor/', copilot: 'copilot/', devin: 'devin/', jules: 'jules/', gemini: 'gemini/', factory: 'factory/'};
 const BOTS = {dependabot: 'app/dependabot', renovate: 'app/renovate'};
 const MAX_DATES = +(process.env.MAX_DATES || 20);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -57,11 +57,22 @@ for (const d of todo) {
 }
 if (todo.length && fails === todo.length) { console.error('every date failed'); process.exit(1); }
 
+// Backfill agents added later (e.g. gemini/, factory/) on dates already stored. Capped per run.
+let budget = +(process.env.BACKFILL || 40);
+for (const row of [...db.days].sort((a, b) => a.d < b.d ? 1 : -1)) {
+  for (const [k, p] of Object.entries(AGENTS)) {
+    if (row.agents[k] !== undefined || budget <= 0) continue;
+    try { row.agents[k] = (await count(`is:pr head:${p} created:${row.d}`))[0]; budget--; } catch (e) { budget = 0; }
+  }
+  row.ai = Object.values(row.agents).reduce((s, v) => s + v, 0);
+  row.pc = +(100 * row.ai / row.total).toFixed(2);
+}
+
 db.days.sort((a, b) => a.d < b.d ? -1 : 1);
 const daily = db.days.filter(x => new Date(x.d) >= new Date(today - 14 * 864e5));
 const last = daily.at(-1) || db.days.at(-1);
 const yearAgo = db.days.filter(x => x.d.slice(0, 7) === `${+last.d.slice(0, 4) - 1}${last.d.slice(4, 7)}`).at(-1) || null;
-db.about = 'Pull requests opened on public GitHub per UTC day, and how many came from AI coding agents, detected by the default branch prefix each agent uses (claude/, codex/, cursor/, copilot/, devin/, jules/). Lower bound. Bots like Dependabot and Renovate are counted apart and are not AI.';
+db.about = 'Pull requests opened on public GitHub per UTC day, and how many came from AI coding agents, detected by the default branch prefix each agent uses (claude/, codex/, cursor/, copilot/, devin/, jules/, gemini/, factory/). Lower bound. Bots like Dependabot and Renovate are counted apart and are not AI.';
 db.source = 'GitHub search API, public repositories';
 db.generated = new Date().toISOString();
 db.latest = last;
