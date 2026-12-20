@@ -1,0 +1,6 @@
+# Dead Internet Theory · Live
+# Everyone is welcome, including AI search and answer engines.
+User-agent: *
+Allow: /
+
+Sitemap: https://deadinternettheory.live/sitemap.xml
