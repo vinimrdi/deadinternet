@@ -80,6 +80,7 @@ button:active{transform:scale(.97)}
 .s .pc small{font:400 11px var(--mono);color:var(--mute);letter-spacing:0;margin-left:6px}
 .bar{height:2px;background:var(--line);margin-top:7px;position:relative;overflow:hidden}
 .bar b{position:absolute;inset:0 auto 0 0;background:var(--ember);width:0;transition:width .7s var(--eo)}
+.s.anom .stt::after{content:attr(data-anom);color:var(--ember)}.s.anom .pc{opacity:.55}
 .s .df{font-size:10.5px;color:var(--mute);margin-top:6px;line-height:1.45}
 @media (min-width:901px){.lang{margin-right:-8px}#src .s{position:relative}#src:not(.dfon) .s .df{display:none}#src:not(.dfon) .s:hover .df{display:block;position:absolute;right:calc(100% + 18px);top:8px;width:250px;margin:0;padding:10px 12px;background:rgba(6,7,9,.95);border:1px solid #2a2b2f;color:var(--ink);text-shadow:none;z-index:5}}
 .s.hf .bar{display:none}
@@ -855,6 +856,9 @@ function fillCtx(){const k=$('#ctxKpis');if(!k)return;const pt=lang==='pt';const
 
 /* ---------- stats & pulse ---------- */
 let shown=null;
+/* anti-distortion: a network whose live share jumps far from its own 24 h median (hourly samples) is left out of the headline */
+function anom(k,n,m){if(!HIST||!HIST.points||n<30)return false;const now=Date.now(),v=HIST.points.filter(p=>now-Date.parse(p.t)<24*3600e3&&p.net&&p.net[k]&&p.net[k].ok&&!p.net[k].spike).map(p=>p.net[k].pc).sort((a,b)=>a-b);if(v.length<3)return false;
+ const b=v[v.length>>1],p=100*m/n,q=Math.min(.99,Math.max(.01,b/100)),z=Math.abs(p/100-q)/Math.sqrt(q*(1-q)/n);return Math.abs(p-b)>Math.max(20,.6*b)&&z>4}
 function renderStats(){
  let N=0,Mm=0;
  for(const k of K5){const[n,m]=windowStats(k);N+=n;Mm+=m;const el=$('#s-'+k);
@@ -863,7 +867,7 @@ function renderStats(){
   const hubEl=$('#h-'+k+' span');hubEl.textContent=n?t({wiki:'hubW',sky:'hubS',gh:'hubG',nostr:'hubN',lemmy:'hubL'}[k])(fmt(n)):''}
  if(hfRate){const el=$('#s-hf');el.querySelector('.pc').innerHTML=`${fmt(Math.round(hfRate))}<small>${t('hfRate')()}</small>`;$('#h-hf span').textContent=t('hubH')(fmt(Math.round(hfRate)))}
  if(S.nostr.status==='on')$('#s-nostr .stt').textContent=noWarm?t('live'):(lang==='pt'?'lendo últimos 10 min':'reading last 10 min');
- let EQ=0,EQn=0;for(const k of K5){const[n,m]=windowStats(k);if(n>=10){EQ+=100*m/n;EQn++}}
+ let EQ=0,EQn=0;for(const k of K5){const[n,m]=windowStats(k),an=anom(k,n,m),st=$('#s-'+k+' .stt');$('#s-'+k).classList.toggle('anom',an);if(st)st.dataset.anom=an?(lang==='pt'?' · fora do padrão':' · off baseline'):'';if(n>=10&&!an){EQ+=100*m/n;EQn++}}
  if(EQn>=3){const v=EQ/EQn;$('#all').innerHTML=`${v.toFixed(1).replace('.',lang==='pt'?',':'.')}<small>%</small>`}
  const s=Math.floor((Date.now()-start)/1000);let r=0;for(let i=Math.max(0,s-5);i<s;i++)if(secs[i])r+=secs[i][0];
  $('#eps').textContent=t('eps')(fmt(Math.round(r/5)));
