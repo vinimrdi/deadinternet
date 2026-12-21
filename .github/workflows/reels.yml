@@ -1,0 +1,53 @@
+name: Reels (2 videos a day)
+# Builds the Daily check + Dead Internet Files videos from data/*.json and publishes them
+# as a GitHub Release (MP4 + cover + English caption). Rules: reels/PADRAO.md.
+# Woken once a day by keeper.yml (10 UTC); can also be run by hand.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '20 10 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: reels
+  cancel-in-progress: false
+jobs:
+  reels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Skip if today's Release already exists
+        id: chk
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="reels-$(date -u +%Y-%m-%d)"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          if gh release view "$TAG" -R "${{ github.repository }}" >/dev/null 2>&1; then echo "exists=1" >> "$GITHUB_OUTPUT"; else echo "exists=0" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-node@v4
+        if: steps.chk.outputs.exists == '0'
+        with:
+          node-version: '22'
+      - name: Install browser, ffmpeg and fonts
+        if: steps.chk.outputs.exists == '0'
+        run: |
+          npm i --no-save --no-audit --no-fund playwright@1.63.0
+          npx playwright install --with-deps chromium
+          which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          mkdir -p reels/fonts
+          F=https://raw.githubusercontent.com/google/fonts/main/ofl
+          curl -sfL -o "reels/fonts/Newsreader[opsz,wght].ttf" "$F/newsreader/Newsreader%5Bopsz,wght%5D.ttf"
+          curl -sfL -o "reels/fonts/Newsreader-Italic[opsz,wght].ttf" "$F/newsreader/Newsreader-Italic%5Bopsz,wght%5D.ttf"
+          curl -sfL -o "reels/fonts/JetBrainsMono[wght].ttf" "$F/jetbrainsmono/JetBrainsMono%5Bwght%5D.ttf"
+      - name: Render today's two videos
+        if: steps.chk.outputs.exists == '0'
+        run: node scripts/reels.mjs reels-out
+      - name: Publish as a Release
+        if: steps.chk.outputs.exists == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          DAY=$(node -e "console.log(require('./reels-out/manifest.json').day)")
+          gh release create "${{ steps.chk.outputs.tag }}" reels-out/*.mp4 reels-out/*-cover.jpg reels-out/*.txt \
+            -R "${{ github.repository }}" --title "Reels · Day $DAY · $(date -u +%Y-%m-%d)" --notes-file reels-out/NOTES.md
