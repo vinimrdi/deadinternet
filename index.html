@@ -1115,8 +1115,8 @@ function fitLeft(){fitRight();const ids=['web','readTr','read','hist','theory'].
  for(const e of ids){if($('#head').getBoundingClientRect().bottom<=f)break;e&&e.classList.add('fx')}}
 setInterval(fitLeft,1500);addEventListener('resize',fitLeft);
 /* share + full screen */
-const SHT={en:{share:'Share',fs:'Full screen',fsx:'Exit full screen',img:'Download story image (9:16)',copy:'Copy link',copied:'Link copied',note:'The image shows this exact moment.',txt:v=>/\d/.test(v)?`At least ${v}% of public activity online right now is machines. Watch the dead internet theory, live:`:'How dead is the internet right now? Watch the dead internet theory, live:'},
- pt:{share:'Compartilhar',fs:'Tela cheia',fsx:'Sair da tela cheia',img:'Baixar imagem para stories (9:16)',copy:'Copiar link',copied:'Link copiado',note:'A imagem mostra exatamente este momento.',txt:v=>/\d/.test(v)?`Pelo menos ${v}% da atividade pública na internet agora é de máquinas. Veja a teoria da internet morta ao vivo:`:'Quão morta está a internet agora? Veja a teoria da internet morta ao vivo:'}};
+const SHT={en:{share:'Share',fs:'Full screen',fsx:'Exit full screen',img:'Download story image (9:16)',copy:'Copy link',copied:'Link copied',note:'The image shows this exact moment.',txt:v=>/\d/.test(v)?`At least ${v}% of public activity online ${eqLive?'right now is':'in the last hour measured was'} machines. Watch the dead internet theory, live:`:'How dead is the internet right now? Watch the dead internet theory, live:'},
+ pt:{share:'Compartilhar',fs:'Tela cheia',fsx:'Sair da tela cheia',img:'Baixar imagem para stories (9:16)',copy:'Copiar link',copied:'Link copiado',note:'A imagem mostra exatamente este momento.',txt:v=>/\d/.test(v)?`Pelo menos ${v}% da atividade pública na internet ${eqLive?'agora é':'na última hora medida foi'} de máquinas. Veja a teoria da internet morta ao vivo:`:'Quão morta está a internet agora? Veja a teoria da internet morta ao vivo:'}};
 const st=k=>(SHT[lang]||SHT.en)[k];
 function curPc(){return ($('#all').firstChild&&$('#all').firstChild.textContent||'').trim()}
 function shareUrl(){return 'https://deadinternettheory.live/'+(lang==='pt'?'pt/':'')}
