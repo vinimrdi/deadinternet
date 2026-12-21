@@ -1,0 +1,335 @@
+{
+ "days": [],
+ "pool": [
+  {
+   "d": "2026-12-21",
+   "h": "fd2250bd4c8f",
+   "g": "life",
+   "s": 0.0023,
+   "w": 754
+  },
+  {
+   "d": "2026-12-21",
+   "h": "00c9fc28d9b1",
+   "g": "life",
+   "s": 0.0012,
+   "w": 1466
+  },
+  {
+   "d": "2026-12-21",
+   "h": "2399490a635f",
+   "g": "life",
+   "s": 0.0027,
+   "w": 847
+  },
+  {
+   "d": "2026-12-21",
+   "h": "5368fa9c3bf7",
+   "g": "culture",
+   "s": 0.001,
+   "w": 409
+  },
+  {
+   "d": "2026-12-21",
+   "h": "b59965988764",
+   "g": "culture",
+   "s": 0.0369,
+   "w": 1979
+  },
+  {
+   "d": "2026-12-21",
+   "h": "11b842dc43aa",
+   "g": "life",
+   "s": 0.3306,
+   "w": 160
+  },
+  {
+   "d": "2026-12-21",
+   "h": "e6a2c3a64926",
+   "g": "culture",
+   "s": 0.0005,
+   "w": 763
+  },
+  {
+   "d": "2026-12-21",
+   "h": "50e06bc543b4",
+   "g": "life",
+   "s": 0.0461,
+   "w": 469
+  },
+  {
+   "d": "2026-12-21",
+   "h": "67e27cda370f",
+   "g": "culture",
+   "s": 0.2309,
+   "w": 300
+  },
+  {
+   "d": "2026-12-21",
+   "h": "8693c0d036d3",
+   "g": "culture",
+   "s": 0.0162,
+   "w": 1081
+  },
+  {
+   "d": "2026-12-21",
+   "h": "41f5118a67d5",
+   "g": "life",
+   "s": 0.9804,
+   "w": 1507
+  },
+  {
+   "d": "2026-12-21",
+   "h": "b70cdf33dbe9",
+   "g": "life",
+   "s": 0.0023,
+   "w": 292
+  },
+  {
+   "d": "2026-12-21",
+   "h": "245735a288bf",
+   "g": "culture",
+   "s": 0.6898,
+   "w": 1725
+  },
+  {
+   "d": "2026-12-21",
+   "h": "858b0cd48b38",
+   "g": "culture",
+   "s": 0.0167,
+   "w": 162
+  },
+  {
+   "d": "2026-12-21",
+   "h": "82db795baa7f",
+   "g": "culture",
+   "s": 0.0031,
+   "w": 2673
+  },
+  {
+   "d": "2026-12-21",
+   "h": "f4ff415c0f6d",
+   "g": "life",
+   "s": 0.0019,
+   "w": 530
+  },
+  {
+   "d": "2026-12-21",
+   "h": "a71dc698c749",
+   "g": "culture",
+   "s": 0.9696,
+   "w": 1303
+  },
+  {
+   "d": "2026-12-21",
+   "h": "6ea990421641",
+   "g": "culture",
+   "s": 0.0008,
+   "w": 2994
+  },
+  {
+   "d": "2026-12-21",
+   "h": "3fe87eceef97",
+   "g": "culture",
+   "s": 0.001,
+   "w": 6847
+  },
+  {
+   "d": "2026-12-21",
+   "h": "df273dacd300",
+   "g": "culture",
+   "s": 0.0054,
+   "w": 510
+  },
+  {
+   "d": "2026-12-21",
+   "h": "e9779d147a1b",
+   "g": "culture",
+   "s": 0.0013,
+   "w": 348
+  },
+  {
+   "d": "2026-12-21",
+   "h": "2e248c8001d7",
+   "g": "life",
+   "s": 0.0396,
+   "w": 1541
+  },
+  {
+   "d": "2026-12-21",
+   "h": "2bfa08a01f89",
+   "g": "life",
+   "s": 0.0064,
+   "w": 518
+  },
+  {
+   "d": "2026-12-21",
+   "h": "6bb5545e3570",
+   "g": "culture",
+   "s": 0.0358,
+   "w": 643
+  },
+  {
+   "d": "2026-12-21",
+   "h": "3db4bad9c38f",
+   "g": "culture",
+   "s": 0.001,
+   "w": 2306
+  },
+  {
+   "d": "2026-12-21",
+   "h": "3b182d3e752a",
+   "g": "culture",
+   "s": 0.1457,
+   "w": 797
+  },
+  {
+   "d": "2026-12-21",
+   "h": "6122c664899e",
+   "g": "life",
+   "s": 0.0791,
+   "w": 312
+  },
+  {
+   "d": "2026-12-21",
+   "h": "33698274cb9f",
+   "g": "life",
+   "s": 0.0011,
+   "w": 1116
+  },
+  {
+   "d": "2026-12-21",
+   "h": "3452f321c76e",
+   "g": "life",
+   "s": 0.9819,
+   "w": 901
+  },
+  {
+   "d": "2026-12-21",
+   "h": "6cb4d24c52ef",
+   "g": "life",
+   "s": 0.9707,
+   "w": 327
+  },
+  {
+   "d": "2026-12-21",
+   "h": "8409fc10725c",
+   "g": "life",
+   "s": 0.7211,
+   "w": 1920
+  },
+  {
+   "d": "2026-12-21",
+   "h": "45e1586f6e92",
+   "g": "life",
+   "s": 0.9213,
+   "w": 1310
+  },
+  {
+   "d": "2026-12-21",
+   "h": "ad4eb1523be7",
+   "g": "culture",
+   "s": 0.1598,
+   "w": 234
+  },
+  {
+   "d": "2026-12-21",
+   "h": "2249f48e183e",
+   "g": "culture",
+   "s": 0.0016,
+   "w": 6874
+  },
+  {
+   "d": "2026-12-21",
+   "h": "7347bb0ba104",
+   "g": "culture",
+   "s": 0.0224,
+   "w": 1105
+  },
+  {
+   "d": "2026-12-21",
+   "h": "3d141a2ee3f2",
+   "g": "life",
+   "s": 0.0382,
+   "w": 2239
+  },
+  {
+   "d": "2026-12-21",
+   "h": "f4636b968330",
+   "g": "culture",
+   "s": 0.0017,
+   "w": 1276
+  },
+  {
+   "d": "2026-12-21",
+   "h": "16bb6db1b217",
+   "g": "culture",
+   "s": 0.001,
+   "w": 2820
+  }
+ ],
+ "source": "Medium RSS (tag feeds for discovery, author/publication feeds for full text); detector tabularisai/ai-text-detection",
+ "method": {
+  "threshold": 0.95,
+  "fpr": 0.016,
+  "tpr": 0.71,
+  "min_words": 150,
+  "one_post_per_author_per_run": true,
+  "pool_days": 7,
+  "pool_min": 150,
+  "tags": {
+   "tech": [
+    "technology",
+    "artificial-intelligence",
+    "programming",
+    "software-development",
+    "data-science",
+    "machine-learning",
+    "web-development",
+    "javascript",
+    "python",
+    "cryptocurrency",
+    "chatgpt",
+    "startup"
+   ],
+   "money": [
+    "business",
+    "marketing",
+    "money",
+    "entrepreneurship",
+    "personal-finance",
+    "investing",
+    "side-hustle",
+    "leadership",
+    "productivity",
+    "careers"
+   ],
+   "life": [
+    "self-improvement",
+    "life",
+    "health",
+    "mental-health",
+    "relationships",
+    "psychology",
+    "love",
+    "parenting",
+    "life-lessons",
+    "spirituality"
+   ],
+   "culture": [
+    "writing",
+    "politics",
+    "history",
+    "culture",
+    "books",
+    "poetry",
+    "travel",
+    "music",
+    "film",
+    "science"
+   ]
+  },
+  "calibration": "FPR 1.4% measured on 500 human Medium posts 2015-2021 (fabiochiu/medium-articles), 1.6% used; TPR on 2024-LLM text (DACTYL). Rogan-Gladen corrected; floor, newer models evade more."
+ },
+ "updated": "2026-12-21T01:57Z"
+}
