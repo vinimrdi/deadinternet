@@ -274,7 +274,6 @@ function ptPage() {
   const title = 'Teoria da internet morta, ao vivo: quanto da internet é IA?';
   const desc = 'A teoria da internet morta é verdade? Dados ao vivo sobre quanto da internet é feito por IA e bots: posts de IA por plataforma, tráfego de robôs e fontes abertas.';
   swap("let lang=(location.hash.slice(1)||localStorage.getItem('dit-lang')||'en');if(!T[lang])lang='en';", "let lang=location.hash.slice(1);if(!T[lang])lang='pt';");
-  h = h.replace(/(["'`(])data\/([a-z]+\.json)/g, '$1/data/$2');
   const pt = T.pt;
   h = h.replace(/(<[^>]*data-i18n="(\w+)"[^>]*>)([^<]*)(?=<)/g, (m, tag, k) => typeof pt[k] === 'string' ? tag + pt[k] : m);
   h = h.replace(/(<(\w+)[^>]*data-i18n-html="(\w+)"[^>]*>)([\s\S]*?)(<\/\2>)/g, (m, tag, n, k, old, end) => typeof pt[k] === 'string' ? tag + pt[k] + end : m);
@@ -295,6 +294,8 @@ function ptPage() {
   for (const k of ['property="og:title"', 'name="twitter:title"']) re(new RegExp(`(<meta ${k} content=")[^"]*`), '$1Quão morta está a internet agora?');
   for (const k of ['property="og:description"', 'name="twitter:description"']) re(new RegExp(`(<meta ${k} content=")[^"]*`), `$1${desc}`);
   swap('<meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="pt_BR">', '<meta property="og:locale" content="pt_BR"><meta property="og:locale:alternate" content="en_US">');
+  // Last, so it also reaches the Portuguese text inserted above.
+  h = h.replace(/(["'`(])data\/([a-z]+\.json)/g, '$1/data/$2');
   return h;
 }
 
