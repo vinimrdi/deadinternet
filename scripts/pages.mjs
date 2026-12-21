@@ -73,7 +73,7 @@ function page({ url, title, desc, h1, updated, body, graph }) {
 <meta name="theme-color" content="#060709">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="article"><meta property="og:site_name" content="Dead Internet Theory · Live"><meta property="og:url" content="${full}">
-<meta property="og:title" content="${esc(h1)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${SITE}/og.jpg">
+<meta property="og:title" content="${esc(h1)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${SITE}/og.jpg?v=2">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 ${FONTS}
@@ -208,7 +208,7 @@ function live24() {
 function dataPage() {
   const N = read('aiweb'), M = read('aimedium'), G = read('ghagents'), X = read('xnotes'), S = read('stackoverflow'), F = read('aifeed'), R = read('radar'), L = live24();
   const files = [
-    ['Machine share, five open networks', `At least ${pc(L.v)}%`, `${L.n} samples in the 24 hours to ${day(L.t)}`, 'history'],
+    ['Bot share, five open networks', `At least ${pc(L.v)}%`, `${L.n} samples in the 24 hours to ${day(L.t)}`, 'history'],
     ['AI-written news articles', `${pc(N.latest.est)}%`, `Daily sample, ${day(N.latest.date)}`, 'aiweb'],
     ['AI-written Medium posts', `${pc(M.latest.est)}%`, `7-day pool, ${day(M.latest.date)}`, 'aimedium'],
     ['GitHub pull requests by AI agents', `${pc(G.latest.pc)}%`, `Lower bound, ${day(G.latest.d)}`, 'ghagents'],
@@ -229,7 +229,7 @@ function dataPage() {
     title: 'Dead internet tracker: open data on AI content and bots, updated daily',
     desc: 'Track the dead internet theory with open data: AI-written news and Medium posts, AI agents on GitHub, bot traffic and more. Free JSON files and live badges.',
     updated: upd,
-    graph: [{ '@type': 'Dataset', '@id': SITE + '/data/#dataset', name: 'Dead internet tracker: AI content and bot activity', description: 'Daily and hourly measurements of AI-written news and Medium posts, AI coding agents on GitHub, X Community Notes that flag AI, Stack Overflow questions, AI models built from AI models, and the machine share of five open networks.', url: SITE + '/data/', isAccessibleForFree: true, dateModified: upd, temporalCoverage: '2015-01/..', creator: { '@type': 'Organization', name: 'Dead Internet Theory · Live', url: SITE + '/' }, distribution: own }],
+    graph: [{ '@type': 'Dataset', '@id': SITE + '/data/#dataset', name: 'Dead internet tracker: AI content and bot activity', description: 'Daily and hourly measurements of AI-written news and Medium posts, AI coding agents on GitHub, X Community Notes that flag AI, Stack Overflow questions, AI models built from AI models, and the bot share of five open networks.', url: SITE + '/data/', isAccessibleForFree: true, dateModified: upd, temporalCoverage: '2015-01/..', creator: { '@type': 'Organization', name: 'Dead Internet Theory · Live', url: SITE + '/' }, distribution: own }],
     body: `<div class="ans"><p>This page tracks how much of the internet is made by AI and bots. Robots refresh the numbers, and every file is open to download.</p></div>
 <h2>Latest numbers</h2>
 ${table('Newest value in each file', ['What it tracks', 'Now', 'Period', 'File'], files.map(f => [f[0], f[1], f[2], a(`/data/${f[3]}.json`, f[3] + '.json')]))}
@@ -243,9 +243,9 @@ ${table('Newest value in each file', ['What it tracks', 'Now', 'Period', 'File']
 <p>Each badge updates by itself. Copy the code and paste it into a page, a README or an article.</p>
 ${badge('ai-news', 'Share of new English news articles written by AI')}
 ${badge('ai-code', 'Share of new GitHub pull requests opened by AI agents')}
-${badge('machine-share', 'Machine share of activity on five open networks')}
+${badge('bot-share', 'Bot share of activity on five open networks')}
 <h2>How each number is made</h2>
-<ul><li><b>Machine share.</b> Every hour a robot listens to Wikipedia, Bluesky, GitHub, Nostr and Lemmy for five minutes. It counts declared bots, very fast accounts and copied text. Each network has the same weight. This measures automation, not AI writing.</li>
+<ul><li><b>Bot share.</b> Every hour a robot listens to Wikipedia, Bluesky, GitHub, Nostr and Lemmy for five minutes. It counts declared bots, very fast accounts and copied text. Each network has the same weight. This measures automation, not AI writing.</li>
 <li><b>News.</b> About 300 new English articles a day from the GDELT stream, at most two per site, checked with an open AI-text detector. The published share is corrected for its error rate.</li>
 <li><b>Medium.</b> New posts from public tag feeds over seven days, with the same detector and correction.</li>
 <li><b>GitHub.</b> Pull requests whose branch name carries the default prefix of an AI agent. Agents that change the prefix are missed.</li>
@@ -309,7 +309,8 @@ build('data/index.html', dataPage);
 build('pt/index.html', ptPage);
 build('badge/ai-news.svg', () => badge('news written by AI', pc(read('aiweb').latest.est) + '%'));
 build('badge/ai-code.svg', () => badge('GitHub PRs by AI agents', '≥' + pc(read('ghagents').latest.pc) + '%'));
-build('badge/machine-share.svg', () => badge('machine share, 24 h', '≥' + pc(live24().v) + '%'));
+build('badge/bot-share.svg', () => badge('bot share, 24 h', '≥' + pc(live24().v) + '%'));
+build('badge/machine-share.svg', () => badge('bot share, 24 h', '≥' + pc(live24().v) + '%')); // first published name, kept so embedded badges do not break
 
 // lastmod moves only when the file's content does.
 const META = 'data/pages.json', old = fs.existsSync(META) ? read('pages') : {}, now = new Date().toISOString().slice(0, 10), meta = {};

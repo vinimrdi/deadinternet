@@ -2,7 +2,7 @@
 
 > A live, open-data observatory of the dead internet theory: how much of what is published online is made by AI, how much activity comes from bots, and which claims hold up.
 
-The live headline is a lower bound: the equal-weight mean of the machine share across Wikipedia/Wikidata, Bluesky, GitHub, Nostr and Lemmy in the last 60 seconds. AI-content figures come from daily samples by this site and from cited third-party studies.
+The live headline is a lower bound: the equal-weight mean of the bot share across Wikipedia/Wikidata, Bluesky, GitHub, Nostr and Lemmy in the last 60 seconds. AI-content figures come from daily samples by this site and from cited third-party studies.
 
 ## Pages
 - [Live observatory](https://deadinternettheory.live/): the live 3D network, the theory explained and its claims checked.
@@ -18,7 +18,7 @@ The live headline is a lower bound: the equal-weight mean of the machine share a
 - [AI coding agents on GitHub](https://deadinternettheory.live/data/ghagents.json)
 - [New models and datasets built on AI output](https://deadinternettheory.live/data/aifeed.json)
 - [New Stack Overflow questions per month](https://deadinternettheory.live/data/stackoverflow.json)
-- [Hourly machine share, five open networks](https://deadinternettheory.live/data/history.json)
+- [Hourly bot share, five open networks](https://deadinternettheory.live/data/history.json)
 - [Cloudflare Radar snapshot, CC BY-NC 4.0](https://deadinternettheory.live/data/radar.json)
 
 ## Source
