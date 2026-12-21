@@ -16,7 +16,7 @@ Pipeline (runs in GitHub Actions, no keys):
      the estimate is a floor ("at least").
 Only aggregates are written. No post or author is ever named as AI-written.
 """
-import html, json, os, random, re, sys, time, unicodedata, datetime as dt
+import hashlib, html, json, os, random, re, sys, time, unicodedata, datetime as dt
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 from math import sqrt
@@ -29,7 +29,7 @@ MODEL = 'tabularisai/ai-text-detection'
 THRESH = 0.95
 FPR, TPR = 0.016, 0.71
 MIN_WORDS = 150
-TARGET = int(os.environ.get('TARGET', '300'))
+POOL_MIN = int(os.environ.get('POOL_MIN', '150'))
 UA = 'Mozilla/5.0 (compatible; deadinternettheory.live research bot; +https://deadinternettheory.live)'
 GROUPS = {
     'tech': ['technology', 'artificial-intelligence', 'programming', 'software-development', 'data-science',
@@ -48,7 +48,7 @@ PAUSE = float(os.environ.get('PAUSE', '1.5'))   # Medium answers 429 to bursts: 
 
 
 def get(url, timeout=20):
-    for k in range(5):
+    for k in range(3):
         req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': 'application/rss+xml, application/xml'})
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
@@ -56,7 +56,7 @@ def get(url, timeout=20):
             time.sleep(PAUSE)
             return body
         except urllib.error.HTTPError as e:
-            if e.code != 429 or k == 4:
+            if e.code != 429 or k == 2:
                 raise
             wait = int(e.headers.get('Retry-After') or 0) or 15 * (k + 1)
             print('429, waiting', wait, 's')
@@ -147,9 +147,22 @@ def agg(s):
 
 
 def main():
+    """Medium throttles GitHub's servers hard (HTTP 429), so one run gets a few dozen
+    posts. Each run adds its scores to a 7-day pool (hashed post ids, no URLs or text);
+    the published share is computed on the pool once it holds >= POOL_MIN posts."""
     t0 = time.time()
     now = dt.datetime.now(dt.timezone.utc)
-    tags = [(g, t) for g, ts in GROUPS.items() for t in ts]
+    budget = float(os.environ.get('BUDGET_MIN', '25')) * 60
+    try:
+        data = json.load(open(OUT))
+    except Exception:
+        data = {'days': [], 'pool': []}
+    cut = (now - dt.timedelta(days=7)).strftime('%Y-%m-%d')
+    pool = [p for p in data.get('pool', []) if p['d'] >= cut]
+    known = {p['h'] for p in pool}
+    alltags = [(g, t) for g, ts in GROUPS.items() for t in ts]
+    k0 = (now.timetuple().tm_yday * 4 + now.hour // 6) * 7 % len(alltags)
+    tags = (alltags[k0:] + alltags[:k0])[:10]          # rotate 10 tags per run
 
     def tagfeed(gt):
         try:
@@ -159,33 +172,32 @@ def main():
             return []
 
     found = [x for gt in tags for x in tagfeed(gt)]
-    print('tag items', len(found), round(time.time() - t0), 's')
-    # one post per author, newest posts only
-    cand, seen_auth, seen_id = [], set(), set()
-    random.seed(int(now.strftime('%Y%m%d')))
+    print('tags', [t for _, t in tags], 'items', len(found), round(time.time() - t0), 's')
+    cand, seen_auth = [], set()
+    random.seed(int(now.strftime('%Y%m%d%H')))
     random.shuffle(found)
     for g, it in found:
-        if not it['id'] or it['id'] in seen_id or it['author'].lower() in seen_auth:
+        if not it['id']:
+            continue
+        h = hashlib.sha1(it['id'].encode()).hexdigest()[:12]
+        if h in known or it['author'].lower() in seen_auth:
             continue
         try:
             if (now - parsedate_to_datetime(it['date'])).days > 7:
                 continue
         except Exception:
             pass
-        seen_id.add(it['id'])
+        known.add(h)
         seen_auth.add(it['author'].lower())
-        cand.append((g, it))
+        cand.append((g, h, it))
     print('candidates', len(cand))
-    if len(cand) < 100:
-        sys.exit('too few Medium posts listed (feeds blocked or empty)')
-
-    feeds_cache = {}
-
-    def full(gi):
-        g, it = gi
+    feeds_cache, posts = {}, []
+    for g, h, it in cand:
+        if time.time() - t0 > budget:
+            break
         f = feed_for(it['link'])
         if not f:
-            return None
+            continue
         try:
             if f not in feeds_cache:
                 feeds_cache[f] = list(items(get(f)))
@@ -193,48 +205,34 @@ def main():
                 if x['id'] == it['id'] and x['body']:
                     t = text_of(x['body'])
                     if len(t.split()) >= MIN_WORDS and english(t):
-                        return (g, t)
+                        posts.append((g, h, t))
+                    break
         except Exception:
-            return None
-        return None
-
-    got = []
-    for gi in cand[:TARGET * 2]:
-        r = full(gi)
-        if r:
-            got.append(r)
-        if len(got) >= TARGET or time.time() - t0 > 28 * 60:
-            break
-    seen, posts = set(), []
-    for g, t in got:
-        k = norm(t)[:300]
-        if k not in seen:
-            seen.add(k)
-            posts.append((g, t))
-    posts = posts[:TARGET]
-    print('posts', len(posts), 'of', min(len(cand), TARGET * 2), 'tried', round(time.time() - t0), 's')
-    if len(posts) < 100:
-        sys.exit('too few full-text posts')
-    s = score([t for _, t in posts])
-    entry = {'date': now.strftime('%Y-%m-%d'), 'run': now.strftime('%Y-%m-%dT%H:%MZ'), **agg(s),
-             'median_words': sorted(len(t.split()) for _, t in posts)[len(posts) // 2],
-             'groups': {g: agg([x for (gg, _), x in zip(posts, s) if gg == g]) for g in GROUPS}}
-    print(entry)
-    try:
-        data = json.load(open(OUT))
-    except Exception:
-        data = {'days': []}
-    days = [x for x in data.get('days', []) if x['date'] != entry['date']] + [entry]
-    days = sorted(days, key=lambda x: x['date'])[-400:]
-    data = {
+            continue
+    print('new posts', len(posts), round(time.time() - t0), 's')
+    if posts:
+        s = score([t for _, _, t in posts])
+        pool += [{'d': now.strftime('%Y-%m-%d'), 'h': h, 'g': g, 's': round(x, 4), 'w': len(t.split())}
+                 for (g, h, t), x in zip(posts, s)]
+    if len(pool) >= POOL_MIN:
+        sc = [p['s'] for p in pool]
+        entry = {'date': now.strftime('%Y-%m-%d'), 'run': now.strftime('%Y-%m-%dT%H:%MZ'), 'window_days': 7, **agg(sc),
+                 'median_words': sorted(p['w'] for p in pool)[len(pool) // 2],
+                 'groups': {g: agg([p['s'] for p in pool if p['g'] == g]) for g in GROUPS}}
+        days = [x for x in data.get('days', []) if x['date'] != entry['date']] + [entry]
+        data['days'] = sorted(days, key=lambda x: x['date'])[-400:]
+        data['latest'] = entry
+        print(entry)
+    else:
+        print('pool', len(pool), 'of', POOL_MIN, 'needed before publishing')
+    data.update({
         'source': 'Medium RSS (tag feeds for discovery, author/publication feeds for full text); detector tabularisai/ai-text-detection',
-        'method': {'threshold': THRESH, 'fpr': FPR, 'tpr': TPR, 'min_words': MIN_WORDS, 'one_post_per_author': True,
-                   'tags': {g: ts for g, ts in GROUPS.items()},
+        'method': {'threshold': THRESH, 'fpr': FPR, 'tpr': TPR, 'min_words': MIN_WORDS, 'one_post_per_author_per_run': True,
+                   'pool_days': 7, 'pool_min': POOL_MIN, 'tags': {g: ts for g, ts in GROUPS.items()},
                    'calibration': 'FPR 1.4% measured on 500 human Medium posts 2015-2021 (fabiochiu/medium-articles), 1.6% used; TPR on 2024-LLM text (DACTYL). Rogan-Gladen corrected; floor, newer models evade more.'},
-        'updated': now.strftime('%Y-%m-%dT%H:%MZ'), 'latest': entry, 'days': days,
-    }
+        'updated': now.strftime('%Y-%m-%dT%H:%MZ'), 'pool': pool})
     json.dump(data, open(OUT, 'w'), indent=1)
-    print('done', round(time.time() - t0), 's')
+    print('done', round(time.time() - t0), 's, pool', len(pool))
 
 
 if __name__ == '__main__':
