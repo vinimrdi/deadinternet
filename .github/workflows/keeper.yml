@@ -32,6 +32,7 @@ jobs:
             case "$H" in 00|06|12|18) gh workflow run aimedium.yml -R "$REPO" || true;; esac
             if [ "$H" = "03" ]; then gh workflow run ghagents.yml -R "$REPO" || true; fi
             if [ "$H" = "04" ]; then gh workflow run stackoverflow.yml -R "$REPO" || true; fi
+            case "$H" in 01|07|13|19) gh workflow run pages.yml -R "$REPO" || true;; esac
             if [ "$H" = "10" ]; then gh workflow run reels.yml -R "$REPO" || true; fi
             echo "woke robots at $(date -u +%H:%M)"
             sleep 3540
