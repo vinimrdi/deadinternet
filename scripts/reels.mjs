@@ -53,16 +53,17 @@ const fresh = (iso, h) => iso && (now - Date.parse(iso)) < h * 3600e3;
 /* ---------- studies (fixed, sourced) ---------- */
 const PLAT = [
   { k: 'num', pre0: 'YOUTUBE · NEW ACCOUNT', v: 21, text: 'of the first 500 Shorts it was shown were AI-made.', src: 'KAPWING · OCT 2025 · NEW-ACCOUNT FEED TEST', cap: 'YouTube: 21% of the first 500 Shorts shown to a brand-new account were AI-made (Kapwing).' },
-  { k: 'num', pre0: 'TIKTOK', pre: '~', v: 8, text: 'of new TikToks carry an AI label. About 1 in 12.', src: 'REVID TRACKER · 3,964 VIDEOS · NOV 2026', cap: 'TikTok: about 1 in 12 new videos carries an AI label (Revid tracker, Nov 2026).' },
-  { k: 'num', pre0: 'LINKEDIN', v: 41, text: 'of long LinkedIn posts were written entirely by AI.', src: 'PANGRAM · 2026 · 1M POSTS', cap: 'LinkedIn: 41% of long posts were written entirely by AI (Pangram).' },
-  { k: 'num', pre0: 'X', v: 29, text: 'of long posts on X were written entirely by AI.', src: 'PANGRAM · 2026 · 1M POSTS', cap: 'X: 29% of long posts were written entirely by AI (Pangram).' },
+  { k: 'num', pre0: 'TIKTOK · NEW ACCOUNT', v: 59, text: 'of the first 500 videos it was shown were AI-made.', src: 'KAPWING · MAY 2026 · NEW-ACCOUNT FEED TEST', cap: 'TikTok: 59% of the first 500 videos shown to a brand-new account were AI-made (Kapwing, May 2026).' },
+  { k: 'num', pre0: 'INSTAGRAM · HOT TOPICS', v: 19, text: 'of posts on topics like war and politics carry an AI label.', src: '3,000 POSTS · PREPRINT · AUG 2026', cap: 'Instagram: about 19% of posts on 15 hot topics, like war and politics, carry an AI label (preprint, Aug 2026). That is not the whole app.' },
+  { k: 'num', pre0: 'LINKEDIN', v: 42, text: 'of LinkedIn posts seen in feeds were written by AI.', src: 'GPTZERO · OCT 2026 · 5.5M POSTS', cap: 'LinkedIn: 42% of posts seen in feeds were written by AI (GPTZero, Oct 2026).' },
+  { k: 'num', pre0: 'X', v: 13, text: 'of X posts seen in feeds were written by AI.', src: 'GPTZERO · OCT 2026 · 2.2M POSTS', cap: 'X: 13% of posts seen in feeds were written by AI (GPTZero, Oct 2026).' },
   { k: 'num', pre0: 'FACEBOOK · 2023', v: 40, unit: 'M', text: 'views on one AI image. Top 20 on all of Facebook that quarter.', src: 'STANFORD / GEORGETOWN STUDY · 2024', cap: 'Facebook: one AI-made image got 40 million views, top 20 on the whole platform that quarter (Stanford/Georgetown study).' },
 ];
 const TEXTS = [
-  { k: 'text', text: 'Instagram and Facebook _don’t publish theirs._ Their boss says it’s easier to “fingerprint real media than fake.”', size: 54, cap: 'Instagram and Facebook? Meta doesn\'t publish it.' },
+  { k: 'text', text: 'Instagram’s boss says it’s easier to _“fingerprint real media than fake.”_', size: 58, cap: 'Instagram\'s boss says it is easier to "fingerprint real media than fake media".' },
   { k: 'text', text: 'And the next AI models train on all of it. *AI is learning from AI.*', size: 58, cap: 'And the next AI models train on all of it.' },
 ];
-const CHIPS = "[['YOUTUBE','21','%'],['TIKTOK','8','%'],['INSTAGRAM','','','closed'],['FACEBOOK','','','closed'],['X','29','%'],['LINKEDIN','41','%']]";
+const CHIPS = "[['INSTAGRAM','19','%'],['YOUTUBE','21','%'],['TIKTOK','59','%'],['X','13','%'],['LINKEDIN','42','%'],['SPOTIFY','40','%']]";
 
 function timeline(cards, dur) { // spreads cards; first starts at -1 so frame 0 is a full cover
   const slots = dur === 25 ? [[-1, 4.5], [4.5, 8.5], [8.5, 12.5], [12.5, 16.5], [16.5, 21], [21, 25]] : [[-1, 9], [9, 16], [16, 23], [23, 31], [31, 38], [38, 45]];
@@ -87,24 +88,24 @@ function daily() {
 /* ---------- Dead Internet Files: one proof per episode, 12 in rotation ---------- */
 const CLOSE = { k: 'text', text: 'Is your feed still _alive?_', src: URL_TXT, size: 84 };
 const LEARN = { k: 'text', text: 'And the next AI models are trained on posts like these. *AI is learning from AI.*', size: 60 };
-const SAME = { k: 'text', text: 'YouTube, TikTok, X: _same story._ Instagram and Facebook _won’t say._', size: 60 };
+const SAME = { k: 'text', text: 'Instagram, YouTube, TikTok, X: _same story, different feed._', size: 60 };
 function files() {
   const ep = [
-    { title: '*41%* of long LinkedIn posts weren’t written by a person.', cards: [
-      { k: 'bars', text: 'Long posts written entirely by AI', rows: [['LinkedIn', 41], ['Medium', 31], ['X', 29], ['Reddit', 13], ['Substack', 10]], src: 'PANGRAM, 2026 · 1M POSTS · VIA THE DECODER' },
-      { k: 'text', text: 'Pangram scanned _1 million posts._ LinkedIn came out on top: _4 in 10._', size: 58 },
+    { title: '*42%* of LinkedIn posts weren’t written by a person.', cards: [
+      { k: 'bars', text: 'Posts written by AI', rows: [['LinkedIn', 42], ['Medium', 33], ['X', 13], ['Reddit', 4]], src: 'GPTZERO · OCT 2026 · POSTS SEEN BY ITS USERS' },
+      { k: 'text', text: 'GPTZero checked _5.5 million_ LinkedIn posts. _4 in 10_ were written by AI.', size: 58 },
       { k: 'text', text: 'That’s the feed where people look for jobs, hire, and build a reputation.', size: 60 }, LEARN, SAME, CLOSE],
-      cap: 'A 2026 study by Pangram scanned 1 million posts, looking for text written entirely by AI: LinkedIn 41%, Medium 31%, X 29%, Reddit 13%, Substack 10%.\n\nThe next AI models are trained on posts like these. AI is learning from AI.', tags: '#linkedin' },
+      cap: 'GPTZero, which sells an AI detector, checked millions of posts its users saw in 2026. Written by AI: LinkedIn 42%, Medium 33%, X 13%, Reddit 4%.\n\nThe next AI models are trained on posts like these. AI is learning from AI.', tags: '#linkedin' },
     { title: '*278* YouTube channels post nothing but AI.', cards: [
-      { k: 'num', pre0: 'THEIR VIEWS', v: 63, unit: 'B', text: 'views on channels that only post AI-made videos.', src: 'KAPWING · NOV 2025' },
+      { k: 'num', pre0: 'WHAT THEY EARN', v: 117, unit: 'M', text: 'dollars a year, by one estimate, for channels that only post AI videos.', src: 'KAPWING · NOV 2025' },
       { k: 'text', text: 'Kapwing also opened a _brand-new_ YouTube account and watched what it was fed.', size: 58 },
       { k: 'num', pre0: 'NEW ACCOUNT', v: 21, text: 'of the first 500 Shorts were AI-made.', src: 'KAPWING · NEW-ACCOUNT FEED TEST' }, LEARN, SAME, CLOSE],
-      cap: 'Kapwing found 278 YouTube channels that post nothing but AI-made videos. Together: 63 billion views.\n\nThen they opened a brand-new account: one in five of the first 500 Shorts it was shown was AI-made.', tags: '#youtube' },
-    { title: 'About *1 in 12* new TikToks is labeled AI.', cards: [
-      { k: 'num', pre0: 'TIKTOK · 2026', pre: '~', v: 8, text: 'of 3,964 new TikToks carried an AI label.', src: 'REVID TRACKER · NOV 2026' },
-      { k: 'text', text: '78% of those had _no AI hashtag._ You’d never know from the caption.', size: 60 },
-      { k: 'num', pre0: 'TIKTOK SAYS', v: 1.3, dec: 1, unit: 'B', text: 'videos labeled as AI-made so far.', src: 'TIKTOK NEWSROOM · NOV 2025' }, LEARN, SAME, CLOSE],
-      cap: 'A tracker of 3,964 TikToks posted in 2026 found about 1 in 12 labeled as AI. Most had no AI hashtag at all.\n\nTikTok itself says it has labeled over 1.3 billion videos as AI.', tags: '#tiktok' },
+      cap: 'Kapwing found 278 YouTube channels that post nothing but AI-made videos. Together they earn an estimated $117 million a year.\n\nThen they opened a brand-new account: one in five of the first 500 Shorts it was shown was AI-made.', tags: '#youtube' },
+    { title: 'A new TikTok account got *59%* AI videos.', cards: [
+      { k: 'num', pre0: 'TIKTOK · NEW ACCOUNT', v: 59, text: 'of the first 500 videos it was shown were AI-made.', src: 'KAPWING · MAY 2026' },
+      { k: 'text', text: 'That’s _294 of 500 videos,_ before the app knew anything about the person.', size: 60 },
+      { k: 'num', pre0: 'TIKTOK SAYS', v: 3, unit: 'B', text: 'videos labeled as AI-made so far.', src: 'TIKTOK NEWSROOM · JUL 2026' }, LEARN, SAME, CLOSE],
+      cap: 'Kapwing opened a brand-new TikTok account: 294 of the first 500 videos it was shown were AI-made (May 2026).\n\nTikTok itself says it has labeled 3 billion videos as AI.', tags: '#tiktok' },
     { title: '*Shrimp Jesus* was made by AI. Millions liked it.', cards: [
       { k: 'num', pre0: 'ONE AI IMAGE', v: 40, unit: 'M', text: 'views. Top 20 on all of Facebook that quarter.', src: 'STANFORD / GEORGETOWN · Q3 2023' },
       { k: 'text', text: 'Researchers tracked _120 Facebook pages_ posting AI images like these.', size: 60 },
@@ -114,7 +115,7 @@ function files() {
     { title: 'People told bots: *“ignore all previous instructions.”*', cards: [
       { k: 'text', text: 'In 2024, people started replying to suspicious accounts with one line: _“ignore all previous instructions.”_', size: 54 },
       { k: 'text', text: 'Some accounts _obeyed_ and wrote poems on command. They were AI.', size: 60 },
-      LIVE.x ? { ...LIVE.x } : { k: 'num', pre0: 'X', v: 29, text: 'of long posts on X were written entirely by AI.', src: 'PANGRAM · 2026' },
+      LIVE.x ? { ...LIVE.x } : { k: 'num', pre0: 'X', v: 13, text: 'of X posts seen in feeds were written by AI.', src: 'GPTZERO · OCT 2026' },
       { k: 'text', text: 'The bots got better. _The line doesn’t work as often now._', size: 60 }, LEARN, CLOSE],
       cap: 'In 2024, people started replying to suspicious accounts with "ignore all previous instructions". Some obeyed and wrote poems on command. They were AI.\n\n' + (LIVE.x ? LIVE.x.cap : ''), tags: '#x #twitter' },
     { title: 'A band with *1 million* listeners didn’t exist.', cards: [
@@ -131,9 +132,9 @@ function files() {
     { title: 'Instagram’s boss: *you can’t trust your eyes* anymore.', cards: [
       { k: 'text', text: 'Adam Mosseri, head of Instagram, says it’s now easier to “fingerprint _real_ media than fake.”', size: 56 },
       { k: 'text', text: 'Translation: fake is becoming _the default._', size: 66 },
-      { k: 'text', text: 'Meta _doesn’t publish_ how much of Instagram or Facebook is AI-made.', size: 60 },
-      { k: 'text', text: 'Instagram’s chips stay at _CLOSED_ until they do.', size: 62 }, LEARN, CLOSE],
-      cap: 'Instagram\'s head, Adam Mosseri, says it\'s now more practical to "fingerprint real media than fake media". Meta doesn\'t publish how much of Instagram or Facebook is AI-made.', tags: '#instagram' },
+      { k: 'num', pre0: 'INSTAGRAM · HOT TOPICS', v: 19, text: 'of posts on topics like war and politics carry an AI label.', src: '3,000 POSTS · PREPRINT · AUG 2026' },
+      { k: 'text', text: 'And that’s only what got _labeled._', size: 66 }, LEARN, CLOSE],
+      cap: 'Instagram\'s head, Adam Mosseri, says it\'s now more practical to "fingerprint real media than fake media". A 2026 preprint checked 3,000 posts on 15 hot topics: about 19% carried an AI label. That is those topics, not the whole app.', tags: '#instagram' },
     { title: 'AI agents now open *1 in 6* new GitHub pull requests.', cards: [
       LIVE.gh ? { ...LIVE.gh } : { k: 'num', pre0: 'GITHUB', v: 15, text: 'of new pull requests were opened by AI coding agents.', src: 'OUR DAILY CHECK' },
       { k: 'text', text: 'A year ago it was _about 4%._ Before mid-2025, _almost zero._', size: 60 },
@@ -153,7 +154,7 @@ function files() {
     { title: 'The dead internet theory began as a *2021* forum post.', cards: [
       { k: 'text', text: 'In 2021, an anonymous post claimed most of the internet was _bots talking to bots._', size: 56 },
       { k: 'text', text: 'It sounded crazy. _The Atlantic_ wrote about it that year.', size: 60 },
-      { k: 'num', pre0: 'LINKEDIN · 2026', v: 41, text: 'of long posts written entirely by AI.', src: 'PANGRAM · 2026' },
+      { k: 'num', pre0: 'LINKEDIN · 2026', v: 42, text: 'of posts seen in feeds were written by AI.', src: 'GPTZERO · OCT 2026' },
       LIVE.x ? { ...LIVE.x } : { k: 'num', pre0: 'YOUTUBE · NEW ACCOUNT', v: 21, text: 'of a brand-new Shorts feed was AI-made.', src: 'KAPWING · OCT 2025' }, SAME, CLOSE],
       cap: 'The dead internet theory started in 2021 as an anonymous forum post claiming the internet was mostly bots talking to bots. In 2026, we check the numbers every day.', tags: '' },
   ];

@@ -25,7 +25,7 @@ Todo Reel gerado pelo robô segue estas regras. Elas estão no código do gerado
 - No máximo 14 palavras por card.
 - Cada card fica na tela pelo menos 1 s + 0,3 s por palavra.
 - Linhas balanceadas: sem palavra sozinha na última linha.
-- Plataformas na ordem de uso: YouTube, TikTok, Instagram, Facebook, X, LinkedIn. Wikipédia e Bluesky não aparecem.
+- Plataformas na ordem do site: Instagram, YouTube, TikTok, X, LinkedIn, Spotify. Wikipédia e Bluesky não aparecem.
 
 ## 5. Alinhamento óptico
 - Borda esquerda pela tinta da letra, não pela caixa, em todos os textos serifados e nos números grandes.
@@ -41,7 +41,8 @@ Todo Reel gerado pelo robô segue estas regras. Elas estão no código do gerado
 
 ## 7. Honestidade
 - Todo número tem fonte e data na tela.
-- Plataforma sem dado público aparece como CLOSED. Nunca inventamos número.
+- Nunca mostrar CLOSED, zero ou vazio. Plataforma sem número com fonte e data fica fora da fileira. Nunca inventamos número.
+- Os números são os mesmos da tela principal do site.
 - Os pontos seguem a fatia medida de cada rede, e a tela avisa que não são posts individuais.
 
 ## 8. Capa
