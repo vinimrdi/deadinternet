@@ -197,7 +197,7 @@ function finish(budget) {
   const point = { t: new Date(t0).toISOString(), win: WINDOW / 60000, eq, used: use, net, ...(budget ? { budget: true } : {}) };
   health._none = eq == null ? (health._none || 0) + 1 : 0;
   const out = {
-    about: 'Hourly 5-minute sample of five open networks. eq = equal-weight mean of the machine share per network that passed the gate. Every rule is a lower bound.',
+    about: 'Hourly 5-minute sample of five open networks. eq = equal-weight mean of the bot share per network that passed the gate. Every rule is a lower bound.',
     rules: { wiki: 'bot flag or 10+ edits/min by one account', sky: '8+ posts/10 min by one account or text copied across accounts', gh: 'login ends in [bot]', nostr: 'same as Bluesky', lemmy: 'bot_account flag' },
     min_sample: MIN_N, generated: new Date().toISOString(), health,
     points: [...pts, point].slice(-KEEP),
