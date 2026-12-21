@@ -208,7 +208,7 @@ a{color:#ff8a5c;text-decoration-color:rgba(255,138,92,.35);text-underline-offset
 <div id="scrimT"></div><div id="scrimB"></div>
 
 <div class="hud settle" id="head">
- <h1 data-i18n-html="title">How dead is<br><i>the internet,</i> right now?</h1>
+ <h1 data-i18n-html="title">Is the internet<br><i>dead</i> right now?</h1>
  <div id="clock"><span class="rec off" id="rec"><b></b><span data-i18n="connecting">connecting</span></span><span id="now">–</span><span id="eps">–</span></div>
  <div id="big"><div class="al" data-i18n="atLeast">at least</div><div class="n" id="all">–<small>%</small></div><p data-i18n-html="allDef">of the public activity in the last 60 seconds came from machines.</p><div id="hist" hidden></div></div>
  <div id="theory" hidden><div class="k" data-i18n="thK">The theory, checked now</div><div class="tw" id="thW"></div><div class="dots" id="thD"></div></div>
@@ -319,7 +319,7 @@ a{color:#ff8a5c;text-decoration-color:rgba(255,138,92,.35);text-underline-offset
 "use strict";
 /* ---------- text ---------- */
 const T={
-en:{title:'How dead is<br><i>the internet,</i> right now?',connecting:'connecting',live:'live',retry:'reconnecting',err:'blocked',
+en:{title:'Is the internet<br><i>dead</i> right now?',connecting:'connecting',live:'live',retry:'reconnecting',err:'blocked',
  allDef:'of the public activity in the last 60 seconds came from machines. <em>Five open networks, read live in your browser, each with the same weight.</em>',
  wikiDef:'Edits by accounts flagged as bots, plus unflagged accounts making 10+ edits a minute. All 900+ wikis.',
  skyDef:'New posts from accounts posting at machine cadence (8+ in 10 min, not threads), or the same text posted by different accounts.',
@@ -1051,7 +1051,7 @@ function storyCanvas(){const W=1080,H=1920,c=document.createElement('canvas');c.
  const pt=lang==='pt',M='"JetBrains Mono",monospace',S='"Newsreader",Georgia,serif';
  x.fillStyle='#ff5a1f';x.font=`500 30px ${M}`;x.fillText(pt?'TEORIA DA INTERNET MORTA · AO VIVO':'DEAD INTERNET THEORY · LIVE',80,150);
  x.fillStyle='#8a877f';x.font=`400 26px ${M}`;x.fillText(new Date().toLocaleString(pt?'pt-BR':'en-US',{dateStyle:'medium',timeStyle:'short'}),80,200);
- x.fillStyle='#eae5d9';x.font=`300 92px ${S}`;x.fillText(pt?'Quão morta está':'How dead is',80,330);x.fillStyle='#8a877f';x.font=`italic 300 92px ${S}`;x.fillText(pt?'a internet, agora?':'the internet, right now?',80,430);
+ x.fillStyle='#eae5d9';x.font=`300 92px ${S}`;x.fillText(pt?'Quão morta está':'Is the internet',80,330);x.fillStyle='#8a877f';x.font=`italic 300 92px ${S}`;if(pt)x.fillText('a internet, agora?',80,430);else{x.fillText('dead',80,430);const dw=x.measureText('dead ').width;x.fillStyle='#eae5d9';x.font=`300 92px ${S}`;x.fillText('right now?',80+dw,430)}
  x.fillStyle='#8a877f';x.font=`400 30px ${M}`;x.fillText(pt?'PELO MENOS':'AT LEAST',80,540);
  x.fillStyle='#ff5a1f';x.font=`300 250px ${S}`;const v=curPc()||'–';x.fillText(v,70,760);const vw=x.measureText(v).width;x.fillStyle='#8a877f';x.font=`300 110px ${S}`;x.fillText('%',90+vw,760);
  x.fillStyle='#cfc9bc';x.font=`400 40px ${S}`;const L=pt?['da atividade pública nos últimos 60 s','veio de máquinas.']:['of public activity in the last 60 s','came from machines.'];L.forEach((l,i)=>x.fillText(l,80,840+i*52));
