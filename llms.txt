@@ -1,19 +1,26 @@
 # Dead Internet Theory · Live
 
-> A live, open-data observatory of the "dead internet theory". It measures what share of public internet activity is made by machines right now, from real event streams, and explains what the theory claims and which parts hold up.
+> A live, open-data observatory of the dead internet theory: how much of what is published online is made by AI, how much activity comes from bots, and which claims hold up.
 
-The headline number is "at least X%": the equal-weight mean of the machine share across open networks (Wikipedia/Wikidata edits, Bluesky posts, GitHub events, Nostr notes, Lemmy posts) in the last 60 seconds, measured in the visitor's browser. It is a lower bound: only machines that identify themselves or behave mechanically (bot flags, very high posting cadence, the same text from several accounts) are counted. It does not measure all web traffic or all AI-written content.
+The live headline is a lower bound: the equal-weight mean of the machine share across Wikipedia/Wikidata, Bluesky, GitHub, Nostr and Lemmy in the last 60 seconds. AI-content figures come from daily samples by this site and from cited third-party studies.
 
 ## Pages
-- [Live observatory](https://deadinternettheory.live/): the 3D network, the live headline and per-network panels. English by default, Portuguese available.
+- [Live observatory](https://deadinternettheory.live/): the live 3D network, the theory explained and its claims checked.
+- [How much of the internet is AI-generated?](https://deadinternettheory.live/how-much-of-the-internet-is-ai/): studies side by side, plus our own daily samples.
+- [What percentage of internet traffic is bots?](https://deadinternettheory.live/bot-traffic/): why Imperva, Cloudflare and Fastly differ.
+- [Open data and badges](https://deadinternettheory.live/data/): latest values, downloads, method, how to cite.
+- [Português](https://deadinternettheory.live/pt/): the observatory in Brazilian Portuguese.
 
-## Data
-- [Hourly history](https://deadinternettheory.live/data/history.json): 5-minute samples every hour, per network, with sample sizes and quality gates.
-- [Cloudflare Radar snapshot](https://deadinternettheory.live/data/radar.json): bot share of web requests and top AI crawlers, refreshed hourly (Cloudflare Radar data, CC BY-NC 4.0).
+## Open data
+- [AI-written news, daily sample](https://deadinternettheory.live/data/aiweb.json)
+- [AI-written Medium posts, 7-day pool](https://deadinternettheory.live/data/aimedium.json)
+- [X Community Notes that flag AI-made posts](https://deadinternettheory.live/data/xnotes.json)
+- [AI coding agents on GitHub](https://deadinternettheory.live/data/ghagents.json)
+- [New models and datasets built on AI output](https://deadinternettheory.live/data/aifeed.json)
+- [New Stack Overflow questions per month](https://deadinternettheory.live/data/stackoverflow.json)
+- [Hourly machine share, five open networks](https://deadinternettheory.live/data/history.json)
+- [Cloudflare Radar snapshot, CC BY-NC 4.0](https://deadinternettheory.live/data/radar.json)
 
-## Method and sources
-- Wikimedia EventStreams, Bluesky Jetstream, GitHub public events API, Nostr relays, Lemmy API, Hugging Face API, Wikimedia pageviews API, Cloudflare Radar.
-- Source code: https://github.com/vinimrdi/deadinternet
-
-## Context
-- The dead internet theory: https://en.wikipedia.org/wiki/Dead_Internet_theory (Wikidata Q108370415). It began on the Agora Road forum in January 2021 and reached the mainstream through The Atlantic in August 2021.
+## Source
+- Code: https://github.com/vinimrdi/deadinternet
+- The theory: https://en.wikipedia.org/wiki/Dead_Internet_theory (Wikidata Q108370415). It began on the Agora Road forum in January 2021 and reached the mainstream through The Atlantic in August 2021.

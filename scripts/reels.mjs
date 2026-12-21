@@ -52,7 +52,7 @@ const fresh = (iso, h) => iso && (now - Date.parse(iso)) < h * 3600e3;
 
 /* ---------- studies (fixed, sourced) ---------- */
 const PLAT = [
-  { k: 'num', pre0: 'YOUTUBE · UP TO', v: 33, text: 'of what YouTube shows a brand-new account is AI-made.', src: 'KAPWING · NOV 2025 · NEW-ACCOUNT FEED TEST', cap: 'YouTube: up to 33% of what a brand-new account sees is AI-made (Kapwing).' },
+  { k: 'num', pre0: 'YOUTUBE · NEW ACCOUNT', v: 21, text: 'of the first 500 Shorts it was shown were AI-made.', src: 'KAPWING · OCT 2025 · NEW-ACCOUNT FEED TEST', cap: 'YouTube: 21% of the first 500 Shorts shown to a brand-new account were AI-made (Kapwing).' },
   { k: 'num', pre0: 'TIKTOK', pre: '~', v: 8, text: 'of new TikToks carry an AI label. About 1 in 12.', src: 'REVID TRACKER · 3,964 VIDEOS · NOV 2026', cap: 'TikTok: about 1 in 12 new videos carries an AI label (Revid tracker, Nov 2026).' },
   { k: 'num', pre0: 'LINKEDIN', v: 41, text: 'of long LinkedIn posts were written entirely by AI.', src: 'PANGRAM · 2026 · 1M POSTS', cap: 'LinkedIn: 41% of long posts were written entirely by AI (Pangram).' },
   { k: 'num', pre0: 'X', v: 29, text: 'of long posts on X were written entirely by AI.', src: 'PANGRAM · 2026 · 1M POSTS', cap: 'X: 29% of long posts were written entirely by AI (Pangram).' },
@@ -62,7 +62,7 @@ const TEXTS = [
   { k: 'text', text: 'Instagram and Facebook _don’t publish theirs._ Their boss says it’s easier to “fingerprint real media than fake.”', size: 54, cap: 'Instagram and Facebook? Meta doesn\'t publish it.' },
   { k: 'text', text: 'And the next AI models train on all of it. *AI is learning from AI.*', size: 58, cap: 'And the next AI models train on all of it.' },
 ];
-const CHIPS = "[['YOUTUBE','21–33','%'],['TIKTOK','8','%'],['INSTAGRAM','','','closed'],['FACEBOOK','','','closed'],['X','29','%'],['LINKEDIN','41','%']]";
+const CHIPS = "[['YOUTUBE','21','%'],['TIKTOK','8','%'],['INSTAGRAM','','','closed'],['FACEBOOK','','','closed'],['X','29','%'],['LINKEDIN','41','%']]";
 
 function timeline(cards, dur) { // spreads cards; first starts at -1 so frame 0 is a full cover
   const slots = dur === 25 ? [[-1, 4.5], [4.5, 8.5], [8.5, 12.5], [12.5, 16.5], [16.5, 21], [21, 25]] : [[-1, 9], [9, 16], [16, 23], [23, 31], [31, 38], [38, 45]];
@@ -98,8 +98,8 @@ function files() {
     { title: '*278* YouTube channels post nothing but AI.', cards: [
       { k: 'num', pre0: 'THEIR VIEWS', v: 63, unit: 'B', text: 'views on channels that only post AI-made videos.', src: 'KAPWING · NOV 2025' },
       { k: 'text', text: 'Kapwing also opened a _brand-new_ YouTube account and watched what it was fed.', size: 58 },
-      { k: 'num', pre0: 'UP TO', v: 33, text: 'of that new feed was AI-made.', src: 'KAPWING · NEW-ACCOUNT FEED TEST' }, LEARN, SAME, CLOSE],
-      cap: 'Kapwing found 278 YouTube channels that post nothing but AI-made videos. Together: 63 billion views.\n\nThen they opened a brand-new account: up to a third of what it was shown was AI-made.', tags: '#youtube' },
+      { k: 'num', pre0: 'NEW ACCOUNT', v: 21, text: 'of the first 500 Shorts were AI-made.', src: 'KAPWING · NEW-ACCOUNT FEED TEST' }, LEARN, SAME, CLOSE],
+      cap: 'Kapwing found 278 YouTube channels that post nothing but AI-made videos. Together: 63 billion views.\n\nThen they opened a brand-new account: one in five of the first 500 Shorts it was shown was AI-made.', tags: '#youtube' },
     { title: 'About *1 in 12* new TikToks is labeled AI.', cards: [
       { k: 'num', pre0: 'TIKTOK · 2026', pre: '~', v: 8, text: 'of 3,964 new TikToks carried an AI label.', src: 'REVID TRACKER · NOV 2026' },
       { k: 'text', text: '78% of those had _no AI hashtag._ You’d never know from the caption.', size: 60 },
@@ -154,7 +154,7 @@ function files() {
       { k: 'text', text: 'In 2021, an anonymous post claimed most of the internet was _bots talking to bots._', size: 56 },
       { k: 'text', text: 'It sounded crazy. _The Atlantic_ wrote about it that year.', size: 60 },
       { k: 'num', pre0: 'LINKEDIN · 2026', v: 41, text: 'of long posts written entirely by AI.', src: 'PANGRAM · 2026' },
-      LIVE.x ? { ...LIVE.x } : { k: 'num', pre0: 'YOUTUBE · UP TO', v: 33, text: 'of a brand-new feed is AI-made.', src: 'KAPWING · NOV 2025' }, SAME, CLOSE],
+      LIVE.x ? { ...LIVE.x } : { k: 'num', pre0: 'YOUTUBE · NEW ACCOUNT', v: 21, text: 'of a brand-new Shorts feed was AI-made.', src: 'KAPWING · OCT 2025' }, SAME, CLOSE],
       cap: 'The dead internet theory started in 2021 as an anonymous forum post claiming the internet was mostly bots talking to bots. In 2026, we check the numbers every day.', tags: '' },
   ];
   const i = (N - 1) % ep.length, e = ep[i], num = String(N).padStart(2, '0');
