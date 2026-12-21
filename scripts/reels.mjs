@@ -203,6 +203,13 @@ for (const job of [daily(), files()]) {
   await page.goto(`http://127.0.0.1:${port}/render.html`);
   await page.evaluate(async () => { await document.fonts.load('300 40px Newsreader'); await document.fonts.load('italic 300 40px Newsreader'); await document.fonts.load('500 20px "JetBrains Mono"'); });
   await page.evaluate(([s, e]) => window.setup(s, e), [job.cfg, { start: now.toISOString(), dur: job.dur, events: [] }]);
+  if (process.env.STILLS) { // preview mode: STILLS="0,3.4,12" saves stills only
+    for (const t of process.env.STILLS.split(',').map(Number)) {
+      const d = await page.evaluate(t => { render(t); return document.getElementById('c').toDataURL('image/jpeg', .9); }, t);
+      fs.writeFileSync(path.join(OUT, `${base}-t${t}.jpg`), Buffer.from(d.split(',')[1], 'base64'));
+    }
+    await page.close(); fs.rmSync(tmp, { recursive: true, force: true }); continue;
+  }
   const total = Math.round(job.dur * FPS);
   for (let k = 0; k < total; k++) {
     const d = await page.evaluate(t => { render(t); return document.getElementById('c').toDataURL('image/jpeg', .9); }, k / FPS);
