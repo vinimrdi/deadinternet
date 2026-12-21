@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<!-- Reel renderer. Rules: reels/PADRAO.md. Driven by scripts/reels.mjs -->
+<style>
+@font-face{font-family:"Newsreader";src:url("fonts/Newsreader[opsz,wght].ttf") format("truetype");font-weight:200 800;font-style:normal}
+@font-face{font-family:"Newsreader";src:url("fonts/Newsreader-Italic[opsz,wght].ttf") format("truetype");font-weight:200 800;font-style:italic}
+@font-face{font-family:"JetBrains Mono";src:url("fonts/JetBrainsMono[wght].ttf") format("truetype"),local("JetBrains Mono");font-weight:100 800}
+html,body{margin:0;background:#060709}canvas{display:block;width:540px;height:960px}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+"use strict";
+const W=1080,H=1920,cv=document.getElementById('c'),g=cv.getContext('2d');
+const INK='#ece7dc',MUTE='#8d8a84',DIM='#7a7771',EMBER='#ff5a1f',EMB2='#ff8a5c',BG='#060709';
+const SERIF='"Newsreader",Georgia,serif',MONO='"JetBrains Mono",monospace';
+let S=null,EV=[],ST=null,OFF=8;
+function rng(seed){let s=seed>>>0;return()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+const eo=x=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3);
+function vis(t,a,b,fi=.4,fo=.3){if(t<a||t>b)return 0;return Math.min(a<=0?1:eo((t-a)/fi),eo((b-t)/fo))}
+/* ---------- text ---------- */
+function toks(txt){const out=[];let st='n';for(const raw of txt.split(' ')){let w=raw,cur=st;if(w.startsWith('*')){cur='e';w=w.slice(1)}else if(w.startsWith('_')){cur='i';w=w.slice(1)}let close=false;if(cur!=='n'&&/[*_][.?,!]?$/.test(w)){w=w.replace(/[*_]([.?,!]?)$/,'$1');close=true}out.push({w,s:cur});st=close?'n':cur}return out}
+function fnt(st,size,weight){return `${st==='i'?'italic ':''}${weight} ${size}px ${SERIF}`}
+function layout(txt,size,weight,maxW){const T=toks(txt),lines=[[]];let lw=0;g.font=fnt('n',size,weight);const sp=g.measureText(' ').width;for(const t of T){if(t.w==='/n'){lines.push([]);lw=0;continue}g.font=fnt(t.s,size,weight);t.wd=g.measureText(t.w).width;if(lw+t.wd>maxW&&lines[lines.length-1].length){lines.push([]);lw=0}lines[lines.length-1].push(t);lw+=t.wd+sp}return{lines,sp}}
+function balanced(txt,size,weight,maxW){let L=layout(txt,size,weight,maxW);const n=L.lines.length;if(n<2)return L;let lo=maxW*.5,hi=maxW;for(let k=0;k<12;k++){const m=(lo+hi)/2;if(layout(txt,size,weight,m).lines.length===n)hi=m;else lo=m}return layout(txt,size,weight,hi)}
+function inkL(w,font){g.font=font;return g.measureText(w).actualBoundingBoxLeft}
+function block(txt,x,y,size,weight,maxW,lh,alpha,dy=0,col=INK){g.save();g.globalAlpha=alpha;const{lines,sp}=balanced(txt,size,weight,maxW);lines.forEach((L,i)=>{let cx=x+(L[0]?inkL(L[0].w,fnt(L[0].s,size,weight)):0);for(const t of L){g.font=fnt(t.s,size,weight);g.fillStyle=t.s==='e'?EMBER:t.s==='i'?MUTE:col;g.fillText(t.w,cx,y+dy+i*size*lh);cx+=t.wd+sp}});g.restore();return lines.length*size*lh}
+function nLines(txt,size,weight,maxW){return balanced(txt,size,weight,maxW).lines.length}
+function mono(txt,x,y,size,col,alpha=1,align='left',ls=1.5,weight=500){g.save();g.globalAlpha=alpha;g.font=`${weight} ${size}px ${MONO}`;g.fillStyle=col;g.textAlign=align;if('letterSpacing' in g)g.letterSpacing=ls+'px';g.fillText(txt,align==='center'?x+ls/2:align==='right'?x+ls:x,y);const w=g.measureText(txt).width;g.restore();return w}
+/* ---------- network: the platforms people actually use ---------- */
+// [key, label, users weight, AI share (null = closed), sub]
+const PL=[['fb','FACEBOOK',3.0,null,'CLOSED · META WON’T SAY'],['yt','YOUTUBE',2.5,.27,'21–33% OF A NEW FEED'],['ig','INSTAGRAM',3.0,null,'CLOSED · META WON’T SAY'],['tt','TIKTOK',1.6,.082,'~1 IN 12 NEW VIDEOS'],['x','X',.6,.29,'29% OF LONG POSTS'],['li','LINKEDIN',1.2,.41,'41% OF LONG POSTS']];
+const PI={};PL.forEach((p,i)=>PI[p[0]]=i);
+function ang(i,t){return i/PL.length*6.283+(t)*.11+.35}
+function hubP(i,t){const a=ang(i,t);return[Math.cos(a)*.98,0,Math.sin(a)*.98]}
+const base=[];{const r=rng(5);PL.forEach((p,pi)=>{const n=Math.round(40*Math.sqrt(p[2]));for(let i=0;i<n;i++){const rr=Math.pow(r(),.6)*.13*Math.sqrt(p[2]),th=r()*6.283,ph=Math.acos(2*r()-1);base.push([pi,rr*Math.sin(ph)*Math.cos(th),rr*Math.cos(ph),rr*Math.sin(ph)*Math.sin(th)])}})}
+const CORE=[];{const r=rng(8);for(let i=0;i<60;i++){const rr=Math.pow(r(),.5)*.16,th=r()*6.283,ph=Math.acos(2*r()-1);CORE.push([rr*Math.sin(ph)*Math.cos(th),rr*Math.cos(ph),rr*Math.sin(ph)*Math.sin(th)])}}
+const NET={cx:510,cy:1250,s:390};
+function proj(p){const tl=.58,ct=Math.cos(tl),st=Math.sin(tl);let x=p[0],z=p[2],y=p[1]*ct+z*st;z=p[1]*st+z*ct;const k=1/(1.9-z*.6);return[NET.cx+x*NET.s*k*1.9/1.9*1.25,NET.cy+y*NET.s*k*1.0,k*1.9/1.9]}
+const sprite={};function glow(r,gc,b,rad){const k=[r,gc,b,rad].join();if(sprite[k])return sprite[k];const c=document.createElement('canvas');c.width=c.height=rad*2;const x=c.getContext('2d');const gr=x.createRadialGradient(rad,rad,0,rad,rad,rad);gr.addColorStop(0,`rgba(${r},${gc},${b},1)`);gr.addColorStop(.18,`rgba(${r},${gc},${b},.55)`);gr.addColorStop(1,`rgba(${r},${gc},${b},0)`);x.fillStyle=gr;x.fillRect(0,0,rad*2,rad*2);return sprite[k]=c}
+function evOff(e,i){if(e._o)return e._o;const r=rng(i*7+13),w=PL[e.p][2],rr=.03+Math.pow(r(),.7)*.12*Math.sqrt(w),th=r()*6.283,ph=Math.acos(2*r()-1);return e._o=[rr*Math.sin(ph)*Math.cos(th),rr*Math.cos(ph),rr*Math.sin(ph)*Math.sin(th)]}
+function drawNet(t){const ms=t*1000;g.save();
+ const H6=PL.map((p,i)=>hubP(i,t));
+ // ring links between platforms and to the core
+ g.lineWidth=1;for(let i=0;i<PL.length;i++){const a=proj(H6[i]),b=proj(H6[(i+1)%6]),c=proj([0,0,0]);g.strokeStyle=`rgba(236,231,220,${.07*a[2]*1.4})`;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();g.strokeStyle=`rgba(236,231,220,${.05*a[2]*1.4})`;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(c[0],c[1]);g.stroke()}
+ // cluster skeletons
+ for(let i=0;i<base.length;i++){const q=base[i],h=H6[q[0]],P=proj([h[0]+q[1],h[1]+q[2],h[2]+q[3]]);const q2=base[(i*5+2)%base.length];if(q2[0]===q[0]){const h2=H6[q2[0]],P2=proj([h2[0]+q2[1],h2[1]+q2[2],h2[2]+q2[3]]);g.strokeStyle=`rgba(236,231,220,${.06*P[2]*1.4})`;g.beginPath();g.moveTo(P[0],P[1]);g.lineTo(P2[0],P2[1]);g.stroke()}const closed=PL[q[0]][3]===null;g.fillStyle=closed?`rgba(141,138,132,${.3*P[2]*1.4})`:`rgba(236,231,220,${.26*P[2]*1.4})`;g.beginPath();g.arc(P[0],P[1],1.7*P[2]*1.4,0,7);g.fill()}
+ // core: what the next models train on
+ const C0=proj([0,0,0]);for(const q of CORE){const P=proj(q);g.fillStyle=`rgba(255,138,92,${.35*P[2]*1.4})`;g.beginPath();g.arc(P[0],P[1],1.6,0,7);g.fill()}
+ g.globalCompositeOperation='lighter';{const img=glow(255,90,31,90),s=.9+.08*Math.sin(t*2.2);g.globalAlpha=.35;g.drawImage(img,C0[0]-90*s,C0[1]-90*s,180*s,180*s)}
+ // closed platforms: dashed ring
+ g.globalCompositeOperation='source-over';g.globalAlpha=1;PL.forEach((p,i)=>{if(p[3]!==null)return;const P=proj(H6[i]);g.save();g.setLineDash([6,8]);g.lineDashOffset=-t*20;g.strokeStyle=`rgba(141,138,132,${.55*P[2]*1.4})`;g.lineWidth=1.4;g.beginPath();g.arc(P[0],P[1],78*P[2]*1.4,0,7);g.stroke();g.restore()});
+ g.globalCompositeOperation='lighter';
+ for(let i=0;i<EV.length;i++){const e=EV[i];const age=(ms-e.t)/1000;if(age<0)break;if(age>6)continue;
+  const h=H6[e.p],o=evOff(e,i),dr=1+age*.18,pp=proj([h[0]+o[0]*dr,h[1]+o[1]*dr,h[2]+o[2]*dr]),f=Math.max(0,1-age/6),fresh=Math.max(0,1-age/1.1),hp=proj(h);
+  if(e.m===1&&age<1.6){const k=age/1.6,x=pp[0]+(C0[0]-pp[0])*eo(k),y=pp[1]+(C0[1]-pp[1])*eo(k);g.strokeStyle=`rgba(255,90,31,${.28*(1-k)})`;g.lineWidth=1.2;g.beginPath();g.moveTo(pp[0],pp[1]);g.lineTo(x,y);g.stroke()}
+  else if(fresh>0){g.strokeStyle=e.m===2?`rgba(141,138,132,${.25*fresh})`:`rgba(236,231,220,${.16*fresh})`;g.lineWidth=1;g.beginPath();g.moveTo(hp[0],hp[1]);g.lineTo(pp[0],pp[1]);g.stroke()}
+  const img=e.m===1?glow(255,90,31,40):e.m===2?glow(141,138,132,26):glow(236,231,220,22),s=(.35+fresh*.9)*pp[2]*1.4*(e.m===1?1:.85);g.globalAlpha=f*(e.m===1?1:.6);g.drawImage(img,pp[0]-img.width*s/2,pp[1]-img.height*s/2,img.width*s,img.height*s)}
+ g.restore();
+ // labels (back ones dimmer)
+ g.save();g.textBaseline='middle';const L=PL.map((p,i)=>[i,proj(H6[i])]).sort((a,b)=>a[1][2]-b[1][2]);
+ const placed=[],hit=b=>placed.some(q=>b[0]<q[2]&&b[2]>q[0]&&b[1]<q[3]&&b[3]>q[1]);
+ for(const[i,P]of L.slice().reverse()){const p=PL[i],front=Math.min(1,Math.max(.6,(P[2]*1.4-.55)*2.2)),r=60*P[2]*1.4;g.font=`400 22px ${MONO}`;const w=Math.max(p[1].length*20,g.measureText(p[4]).width+p[4].length)/2+8;
+  let y=P[1]-(r+30),box=[P[0]-w,y-26,P[0]+w,y+42];if(hit(box)){const y2=P[1]+r+40,b3=[P[0]-w,y2-26,P[0]+w,y2+42];if(y2+42<Y_NOTE-34){y=y2;box=b3}}
+  if(hit(box)){const b2=[P[0]-p[1].length*10-8,P[1]-(r+30)-26,P[0]+p[1].length*10+8,P[1]-(r+30)+8];if(!hit(b2)){placed.push(b2);mono(p[1],P[0],P[1]-(r+30),28,p[3]===null?MUTE:INK,front*.8,'center',3,600)}continue}
+  placed.push(box);mono(p[1],P[0],y,28,p[3]===null?MUTE:INK,front,'center',3,600);mono(p[4],P[0],y+30,22,p[3]===null?MUTE:EMB2,front,'center',1,400)}
+ 
+ g.restore()}
+/* pulses: each platform's rate follows its user base; orange share follows its measured AI share.
+   Not individual posts. Closed platforms pulse grey. */
+function addPulses(dur){const r=rng(99),tot=PL.reduce((a,p)=>a+p[2],0);for(let t=0;t<dur*1000;t+=70){let x=r()*tot,pi=0;for(let i=0;i<PL.length;i++){if((x-=PL[i][2])<=0){pi=i;break}}const sh=PL[pi][3];EV.push({t,p:pi,m:sh===null?(r()<.35?2:0):(r()<sh?1:0)})}}
+function stat(net,t){const ms=t*1000;let n=0,m=0;for(const e of LIVE){if(e.t>ms)break;if(e.net===net){n++;if(e.m)m++}}return[n,m]}
+let LIVE=[];
+/* ---------- screen · REELS STANDARD (see REELS-PADRAO.md) ----------
+   Safe zone: readable content only inside x 84..936, y 270..1540. Instagram's profile grid crops the cover to 3:4 (y 240..1680); TikTok/IG UI covers the bottom and right.
+   Type scale: title 80 · display 200 · body 44 · network 28/22 · labels 24 · fine print 22 (minimum).
+   One accent (EMBER). Optical: ink-aligned left edges, balanced line breaks, tracked mono centred
+   without trailing tracking, unit glyphs sized/centred to the numeral, live dot on cap-height centre. */
+const X0=84,XR=936,MW=XR-X0,Y_LIVE=300,Y_TAG=344,Y_TITLE=424,Y_CARD=548,Y_CHIP=966,Y_NOTE=1432,Y_PROOF=1452;
+function fmtClock(t){const d=new Date(Date.parse(ST.start)+t*1000);const mo=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][d.getUTCMonth()];return `${mo} ${d.getUTCDate()}, ${d.getUTCFullYear()} · ${String(d.getUTCHours()).padStart(2,'0')}:${String(d.getUTCMinutes()).padStart(2,'0')}:${String(d.getUTCSeconds()).padStart(2,'0')} UTC`}
+const PROOF=[['YOUTUBE','278 AI-only channels. 63 billion views.','KAPWING · NOV 2025'],['TIKTOK','1.3 billion videos labeled as AI so far.','TIKTOK · NOV 2025'],['FACEBOOK','“Shrimp Jesus” pages: hundreds of millions of interactions.','STANFORD · 2024'],['X','Bots unmasked by “ignore all previous instructions.”','2024'],['INSTAGRAM','Its boss: easier to “fingerprint real media than fake.”','MOSSERI · 2025'],['SPOTIFY','An AI band hit ~1M monthly listeners.','VELVET SUNDOWN · 2025'],['LINKEDIN','41% of long posts written entirely by AI.','PANGRAM · 2026'],['TIKTOK','About 1 in 12 new TikToks carries an AI label.','REVID · NOV 2026'],['X','AI fakes in Community Notes: 4.2× the 2024 rate.','OUR DAILY CHECK']];
+// display number + unit, optically set: ink starts at X0, unit gap 5% of size, × centred on cap height
+function bigNum(str,unit,x,base,a){const F=`200 200px ${SERIF}`;g.save();g.globalAlpha=a;g.font=F;const m=g.measureText(str),capH=g.measureText('4').actualBoundingBoxAscent;const x0=x+m.actualBoundingBoxLeft;g.fillStyle=EMBER;g.fillText(str,x0,base);const right=x0+m.actualBoundingBoxRight;
+ if(unit){const us=unit==='%'?88:96;g.font=`200 ${us}px ${SERIF}`;const u=g.measureText(unit);const ux=right+200*.05+u.actualBoundingBoxLeft;let uy=base;if(unit!=='%')uy=base-capH/2+(u.actualBoundingBoxAscent-u.actualBoundingBoxDescent)/2;g.fillStyle=MUTE;g.fillText(unit,ux,uy)}g.restore()}
+function drawCard(c,t,a){const dy=(1-eo((t-c.a)/.5))*16,y=Y_CARD;
+ if(c.k==='num'){if(c.pre0)mono(c.pre0,X0,y+24+dy,24,MUTE,a,'left',3);const p=c.a<=0?1:eo((t-c.a)/1);bigNum((c.pre||'')+(c.v*p).toFixed(c.dec||0),c.unit===undefined?'%':c.unit,X0,y+190+dy,a);
+  const n=nLines(c.text,44,400,MW);block(c.text,X0,y+250,44,400,MW,1.2,a,dy);if(c.src)mono(c.src,X0,y+250+44*1.2*(n-1)+48+dy,22,MUTE,a,'left',1.5)}
+ else if(c.k==='bars'){const n=nLines(c.text,46,400,MW);block(c.text,X0,y+40,46,400,MW,1.15,a,dy);const yy=y+40+46*1.15*(n-1)+58;c.rows.forEach((r,i)=>{const p=c.a<=0?1:eo((t-c.a-.2-i*.15)/.7),ry=yy+i*50+dy;g.save();g.globalAlpha=a;g.font=`400 38px ${SERIF}`;g.fillStyle=INK;g.fillText(r[0],X0+inkL(r[0],g.font),ry);g.font=`300 40px ${SERIF}`;g.fillStyle=i===0?EMBER:INK;g.textAlign='right';g.fillText(Math.round(r[1]*p)+'%',XR,ry);g.fillStyle='rgba(236,231,220,.12)';g.fillRect(X0+240,ry-14,MW-240-110,6);g.fillStyle=i===0?EMBER:'rgba(255,138,92,.75)';g.fillRect(X0+240,ry-14,(MW-240-110)*r[1]/100*p,6);g.restore()});if(c.src)mono(c.src,X0,yy+(c.rows.length-1)*50+44,22,MUTE,a,'left',1.5)}
+ else if(c.k==='text'){const sz=c.size||60,n=nLines(c.text,sz,300,MW);block(c.text,X0,y+sz+10,sz,300,MW,1.14,a,dy);if(c.src)mono(c.src,X0,y+sz+10+sz*1.14*(n-1)+52+dy,22,MUTE,a,'left',1.5)}}
+function render(t0){const t=t0+OFF;
+ g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.fillStyle=BG;g.fillRect(0,0,W,H);
+ const vg=g.createRadialGradient(NET.cx,NET.cy,60,NET.cx,NET.cy,760);vg.addColorStop(0,'rgba(255,90,31,0.06)');vg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=vg;g.fillRect(0,0,W,H);
+ drawNet(t);
+ const sc=g.createLinearGradient(0,0,0,Y_CHIP+40);sc.addColorStop(0,'rgba(6,7,9,.97)');sc.addColorStop(.85,'rgba(6,7,9,.9)');sc.addColorStop(1,'rgba(6,7,9,0)');g.fillStyle=sc;g.fillRect(0,0,W,Y_CHIP+40);
+ g.font=`500 26px ${MONO}`;const capM=g.measureText('L').actualBoundingBoxAscent;const blink=.55+.45*Math.sin(t0*6);g.save();g.globalAlpha=blink;g.fillStyle=EMBER;g.beginPath();g.arc(X0+9,Y_LIVE-capM/2,9,0,7);g.fill();g.restore();
+ let x=X0+32;x+=mono('LIVE',x,Y_LIVE,26,INK,1,'left',3)+20;mono(fmtClock(t),x,Y_LIVE,24,MUTE,1,'left',1);
+ mono(S.tag,X0,Y_TAG,24,EMB2,1,'left',3);
+ block(S.title,X0,Y_TITLE,S.titleSize||80,300,MW,1.04,1);
+ for(const c of S.cards){const a=vis(t0,c.a,c.b);if(a>0)drawCard(c,t0,a)}
+ const cy=Y_CHIP;g.fillStyle='rgba(236,231,220,.12)';g.fillRect(X0,cy-40,MW,1);
+ const chips=S.chips(t),gap=16,cw=(MW+gap)/chips.length;chips.forEach((c,i)=>{const cx=X0+i*cw,w=cw-gap;mono(c[0],cx,cy,20,MUTE,1,'left',1,500);
+  if(c[3]==='closed'){mono('CLOSED',cx,cy+44,22,MUTE,1,'left',2,500);g.fillStyle=MUTE;for(let q=0;q<w;q+=12)g.fillRect(cx+q,cy+62,6,3)}
+  else{let fz=42;const fit=()=>{g.font=`300 ${fz}px ${SERIF}`;const a=g.measureText(c[1]).width;g.font=`300 ${fz*.6}px ${SERIF}`;return a+2+g.measureText(c[2]).width};while(fit()>w&&fz>30)fz--;g.font=`300 ${fz}px ${SERIF}`;g.fillStyle=INK;const nx=cx+inkL(c[1],g.font);g.fillText(c[1],nx,cy+48);const nw=g.measureText(c[1]).width;g.font=`300 ${fz*.6}px ${SERIF}`;g.fillStyle=MUTE;g.fillText(c[2],nx+nw+2,cy+48);g.fillStyle='rgba(236,231,220,.14)';g.fillRect(cx,cy+62,w,3);g.fillStyle=EMBER;g.fillRect(cx,cy+62,w*Math.min(1,parseFloat(c[1])/100),3)}});
+ const bs=g.createLinearGradient(0,Y_NOTE-70,0,H);bs.addColorStop(0,'rgba(6,7,9,0)');bs.addColorStop(.2,'rgba(6,7,9,.92)');bs.addColorStop(1,'rgba(6,7,9,1)');g.fillStyle=bs;g.fillRect(0,Y_NOTE-70,W,H);
+ mono('ORANGE = AI SHARE MEASURED ON EACH PLATFORM · NOT SINGLE POSTS',X0,Y_NOTE,22,MUTE,1,'left',.8,400);
+ const per=3.4,tt=t0+S.pOff*per+per*.8,k=Math.floor(tt/per),ph=tt/per-k,it=PROOF[((k%PROOF.length)+PROOF.length)%PROOF.length],al=Math.min(eo(Math.min(1,ph*4)),eo(Math.min(1,(1-ph)*6)));
+ const tw=mono(it[0],X0,Y_PROOF+36,22,EMBER,al,'left',2,600);mono(it[2],X0+tw+14,Y_PROOF+36,22,MUTE,al,'left',1.2,400);
+ g.save();g.globalAlpha=al;let fs=38;g.font=`400 ${fs}px ${SERIF}`;while(g.measureText(it[1]).width>MW&&fs>30){fs--;g.font=`400 ${fs}px ${SERIF}`}const n=Math.ceil(it[1].length*Math.min(1,ph*2.6));g.fillStyle=INK;g.fillText(it[1].slice(0,n),X0+inkL(it[1][0],g.font),Y_PROOF+84);g.restore();
+}
+window.render=render;window.setup=(s,ev)=>{S=s;ST=ev;LIVE=ev.events;EV=[];addPulses(ev.dur+40);S.pOff=S.pOff||0;
+ if(typeof S.chips==='string')S.chips=new Function('t','stat','return '+S.chips).bind(null);const cf=S.chips;S.chips=t=>cf(t,stat)};
+</script></body></html>
