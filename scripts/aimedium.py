@@ -18,11 +18,11 @@ Only aggregates are written. No post or author is ever named as AI-written.
 """
 import html, json, os, random, re, sys, time, unicodedata, datetime as dt
 import xml.etree.ElementTree as ET
-from concurrent.futures import ThreadPoolExecutor
 from email.utils import parsedate_to_datetime
 from math import sqrt
 from urllib.parse import urlparse
 import urllib.request
+import urllib.error
 
 OUT = 'data/aimedium.json'
 MODEL = 'tabularisai/ai-text-detection'
@@ -44,10 +44,23 @@ NS = {'dc': 'http://purl.org/dc/elements/1.1/', 'content': 'http://purl.org/rss/
 EN = set('the and to of a in is that it for you with on this was are as be but not have they your at or by'.split())
 
 
+PAUSE = float(os.environ.get('PAUSE', '1.5'))   # Medium answers 429 to bursts: go one request at a time
+
+
 def get(url, timeout=20):
-    req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': 'application/rss+xml, application/xml'})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read()
+    for k in range(5):
+        req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': 'application/rss+xml, application/xml'})
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                body = r.read()
+            time.sleep(PAUSE)
+            return body
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or k == 4:
+                raise
+            wait = int(e.headers.get('Retry-After') or 0) or 15 * (k + 1)
+            print('429, waiting', wait, 's')
+            time.sleep(min(wait, 120))
 
 
 def items(xml_bytes):
@@ -145,8 +158,7 @@ def main():
             print('tag', gt[1], type(e).__name__, e)
             return []
 
-    with ThreadPoolExecutor(6) as ex:
-        found = [x for lst in ex.map(tagfeed, tags) for x in lst]
+    found = [x for gt in tags for x in tagfeed(gt)]
     print('tag items', len(found), round(time.time() - t0), 's')
     # one post per author, newest posts only
     cand, seen_auth, seen_id = [], set(), set()
@@ -177,7 +189,6 @@ def main():
         try:
             if f not in feeds_cache:
                 feeds_cache[f] = list(items(get(f)))
-                time.sleep(0.3)
             for x in feeds_cache[f]:
                 if x['id'] == it['id'] and x['body']:
                     t = text_of(x['body'])
@@ -187,8 +198,13 @@ def main():
             return None
         return None
 
-    with ThreadPoolExecutor(4) as ex:
-        got = [r for r in ex.map(full, cand[:TARGET * 2]) if r]
+    got = []
+    for gi in cand[:TARGET * 2]:
+        r = full(gi)
+        if r:
+            got.append(r)
+        if len(got) >= TARGET or time.time() - t0 > 28 * 60:
+            break
     seen, posts = set(), []
     for g, t in got:
         k = norm(t)[:300]
