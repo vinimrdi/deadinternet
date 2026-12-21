@@ -3,7 +3,10 @@
 Todo Reel gerado pelo robô segue estas regras. Elas estão no código do gerador (gerador/v4/reel4.html), então nenhum vídeo sai diferente.
 
 ## 1. Zona segura (Instagram e TikTok)
-- Texto e números que precisam ser lidos ficam só entre x 84 e 936 e entre y 270 e 1540 (tela 1080x1920).
+- Texto e números que precisam ser lidos ficam só entre x 84 e 936 e entre y 270 e 1600 (tela 1080x1920).
+- Coluna de ícones (curtir, comentar, repostar, enviar, salvar): abaixo de y 1250, nenhum texto passa de x 860. Medido num print real do Reels no iPhone: o Instagram amplia o vídeo e corta as laterais, então os ícones começam em x ~926 do vídeo, não em 980 como dizem os guias.
+- Rodapé: legenda e nome da conta ocupam os últimos ~310-320 px (guias 2026 para Reels e TikTok). Nada legível abaixo de y 1600.
+- Texto longo perto dos ícones quebra em 2 linhas equilibradas, em vez de diminuir a fonte.
 - A grade do perfil do Instagram corta a capa em 3:4, de y 240 a 1680. Todo o conteúdo da capa precisa caber nesse recorte.
 - Embaixo (legenda, nome da conta) e na direita (botões de curtir/comentar) o app cobre a tela. Ali só fundo.
 - Motivo (Lei de Jakob): o público já conhece onde o app põe os botões; conteúdo ali some.
