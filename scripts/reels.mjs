@@ -63,7 +63,7 @@ const TEXTS = [
   { k: 'text', text: 'Instagram’s boss says it’s easier to _“fingerprint real media than fake.”_', size: 58, cap: 'Instagram\'s boss says it is easier to "fingerprint real media than fake media".' },
   { k: 'text', text: 'And the next AI models train on all of it. *AI is learning from AI.*', size: 58, cap: 'And the next AI models train on all of it.' },
 ];
-const CHIPS = "[['INSTAGRAM','19','%'],['YOUTUBE','21','%'],['TIKTOK','59','%'],['X','13','%'],['LINKEDIN','42','%'],['SPOTIFY','40','%']]";
+const CHIPS = "[['INSTAGRAM','19','%','LABELED','AUG 26'],['YOUTUBE','21','%','SHORTS','OCT 25'],['TIKTOK','59','%','VIDEOS','MAY 26'],['X','13','%','POSTS','OCT 26'],['LINKEDIN','42','%','POSTS','OCT 26'],['SPOTIFY','40','%','SONGS','NOV 25']]";
 
 function timeline(cards, dur) { // spreads cards; first starts at -1 so frame 0 is a full cover
   const slots = dur === 25 ? [[-1, 4.5], [4.5, 8.5], [8.5, 12.5], [12.5, 16.5], [16.5, 21], [21, 25]] : [[-1, 9], [9, 16], [16, 23], [23, 31], [31, 38], [38, 45]];
