@@ -8,19 +8,19 @@
   "max_per_domain": 2,
   "calibration": "FPR on pre-ChatGPT human news (CC-News 2017, DACTYL); TPR on 2024-LLM news (DACTYL). Rogan-Gladen corrected; floor, newer models evade more."
  },
- "updated": "2026-12-22T06:58Z",
+ "updated": "2026-12-22T13:57Z",
  "latest": {
   "date": "2026-12-22",
-  "window_end": "2026-12-22T07:00Z",
+  "window_end": "2026-12-22T14:00Z",
   "hours": 6.0,
   "n": 300,
-  "domains": 254,
-  "flagged": 15,
-  "raw": 5.0,
-  "est": 4.9,
-  "lo": 2.1,
-  "hi": 9.3,
-  "median_words": 518
+  "domains": 241,
+  "flagged": 27,
+  "raw": 9.0,
+  "est": 10.7,
+  "lo": 6.7,
+  "hi": 16.1,
+  "median_words": 541
  },
  "days": [
   {
@@ -51,16 +51,16 @@
   },
   {
    "date": "2026-12-22",
-   "window_end": "2026-12-22T07:00Z",
+   "window_end": "2026-12-22T14:00Z",
    "hours": 6.0,
    "n": 300,
-   "domains": 254,
-   "flagged": 15,
-   "raw": 5.0,
-   "est": 4.9,
-   "lo": 2.1,
-   "hi": 9.3,
-   "median_words": 518
+   "domains": 241,
+   "flagged": 27,
+   "raw": 9.0,
+   "est": 10.7,
+   "lo": 6.7,
+   "hi": 16.1,
+   "median_words": 541
   }
  ]
 }
