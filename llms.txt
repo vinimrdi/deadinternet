@@ -20,6 +20,7 @@ The live headline is a lower bound: the equal-weight mean of the bot share acros
 - [AI coding agents on GitHub](https://deadinternettheory.live/data/ghagents.json)
 - [New models and datasets built on AI output](https://deadinternettheory.live/data/aifeed.json)
 - [What AI companies publish about AI content, watermarks, misuse and crawlers](https://deadinternettheory.live/data/ailabs.json): official posts only, word for word
+- [New podcasts, Steam games that declare AI, and Hacker News removals](https://deadinternettheory.live/data/signals.json): refreshed four times a day
 - [New Stack Overflow questions per month](https://deadinternettheory.live/data/stackoverflow.json)
 - [Hourly bot share, five open networks](https://deadinternettheory.live/data/history.json)
 - [Cloudflare Radar snapshot, CC BY-NC 4.0](https://deadinternettheory.live/data/radar.json): bot share of web page requests (HTML) and, separately, of all HTTP requests
