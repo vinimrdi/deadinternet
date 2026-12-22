@@ -18,9 +18,8 @@ const JOBS = {
   // Requests for web pages only (HTML): the slice behind Cloudflare's "bots passed humans" headline of June 2026.
   // Kept apart from traffic_*, which counts every HTTP request (images, scripts, APIs).
   pages_world_1d: 'http/summary/BOT_CLASS?dateRange=1d&contentType=HTML',
-  pages_world_7d: 'http/summary/BOT_CLASS?dateRange=7d&contentType=HTML',
-  pages_br_7d: 'http/summary/BOT_CLASS?dateRange=7d&contentType=HTML&location=BR',
-  pages_us_7d: 'http/summary/BOT_CLASS?dateRange=7d&contentType=HTML&location=US',
+  pages_br_1d: 'http/summary/BOT_CLASS?dateRange=1d&contentType=HTML&location=BR',
+  pages_us_1d: 'http/summary/BOT_CLASS?dateRange=1d&contentType=HTML&location=US',
   pages_weekly: 'http/timeseries_groups/BOT_CLASS?dateRange=52w&aggInterval=1w&contentType=HTML',
   ai_bots_7d: 'ai/bots/summary/USER_AGENT?dateRange=7d&limitPerGroup=10',
   ai_purpose_7d: 'ai/bots/summary/CRAWL_PURPOSE?dateRange=7d',
@@ -72,10 +71,10 @@ for (const [name, path] of Object.entries(JOBS)) {
       ok++; continue;
     }
     if (name === 'pages_weekly') {
-      // [[week start, bot share], ...], oldest first
+      // [[week start, bot share], ...], oldest first. Weeks before Cloudflare opened this slice come as 0, and the open week is not final: both stay out.
       const g = r.serie_0 || {}, bot = g.bot || [], ts = g.timestamps || [];
-      data = ts.map((d, i) => [String(d).slice(0, 10), +num(bot[i]).toFixed(2)]).filter(([, v]) => Number.isFinite(v) && v > 0 && v < 100);
-      if (data.length < 20) { const e = new Error('series too short'); e.raw = JSON.stringify(r).slice(0, 900); throw e; }
+      data = ts.map((d, i) => [String(d).slice(0, 10), +num(bot[i]).toFixed(2)]).filter(([, v]) => Number.isFinite(v) && v > 0 && v < 100).filter(([d]) => Date.parse(d) + 7 * 864e5 <= Date.now());
+      if (data.length < 10) { const e = new Error('series too short'); e.raw = JSON.stringify(r).slice(0, 900); throw e; }
       blocks[name] = { data, updated: r.meta?.lastUpdated || null, fetched: new Date().toISOString() };
       ok++; continue;
     }

@@ -165,6 +165,7 @@ ${table('Our own samples, latest run', ['What we sample', 'AI share', 'Size and 
 
 function botPage() {
   const R = read('radar'), b = R.blocks, w = b.traffic_world_1d.data, us = b.traffic_us_1d.data, br = b.traffic_br_1d.data;
+  const P = b.pages_world_1d, PW = b.pages_weekly;
   if (Date.now() - Date.parse(R.generated) > 5 * 864e5) throw new Error('radar data is stale');
   const cr = Object.entries(b.ai_bots_7d.data).filter(([k]) => k !== 'other').sort((x, y) => y[1] - x[1]).slice(0, 8);
   return page({
@@ -172,18 +173,24 @@ function botPage() {
     title: 'What percentage of internet traffic is bots? 2026 data, updated daily',
     desc: 'About half of web traffic is automated. Imperva says 53%, Fastly 49%, Cloudflare 60% of page requests. Why they differ, plus Cloudflare\'s last 24 hours.',
     updated: newest(R.generated),
-    body: `<div class="ans"><p>About half. Imperva counted 53% of web traffic as automated in 2025, up from 51% in 2024. For web pages alone, Cloudflare saw bots send about 60% of requests in 2026.</p></div>
+    body: `<div class="ans"><p>About half. Imperva counted 53% of web traffic as automated in 2025, up from 51% in 2024. For web pages alone, Cloudflare saw bots send about 60% of requests in 2026${P ? `, and ${pc(P.data.bot)}% in the last 24 hours` : ''}.</p></div>
 <h2>The main reports, side by side</h2>
 ${table('Share of traffic that comes from bots', ['Who measured', 'Bots', 'What was counted', 'Period'], [
   [a(IMP, 'Imperva'), '53%', 'All web traffic it analyzed', '2025'],
   [a(IMP, 'Imperva'), '51%', 'All web traffic it analyzed', '2024'],
   [a(CFH, 'Cloudflare'), '60%', 'Requests for web pages (HTML) on its network', '2026'],
   [a(FAS, 'Fastly'), '49%', 'All requests on its network', 'January 2026'],
+  ...(P ? [[a('https://radar.cloudflare.com/traffic#bot-vs-human', 'Cloudflare Radar'), pc(P.data.bot) + '%', 'Requests for web pages (HTML) on its network, worldwide', 'Last 24 hours']] : []),
   [a('https://radar.cloudflare.com/bots', 'Cloudflare Radar'), pc(w.bot) + '%', 'All HTTP requests on its network, worldwide', 'Last 24 hours'],
 ])}
-<h2>The last 24 hours, by country</h2>
+${P && PW && PW.data.length > 9 ? `<h2>Bots passed humans on web pages</h2>
+<p>In June 2026 Cloudflare's CEO, Matthew Prince, said bots had overtaken people in requests for web pages, at about 57%. We read the same slice from Cloudflare's API every hour. It counts requests for pages. It does not count people, accounts or comments.</p>
+<figure>${columns(PW.data.map(([d, v]) => [day(d), v]), 'Bot share of web page requests on Cloudflare, by week', v => pc(v) + '%')}
+<figcaption>Bot share of HTML requests, by week, since Cloudflare opened this slice. Source: ${a('https://radar.cloudflare.com/traffic#bot-vs-human', 'Cloudflare Radar')}, CC BY-NC 4.0. ${a('/data/radar.json', 'All values')}.</figcaption></figure>
+${b.pages_us_1d && b.pages_br_1d ? bars([['United States', b.pages_us_1d.data.bot], ['World', P.data.bot], ['Brazil', b.pages_br_1d.data.bot]]) + '<p class="src">Requests for web pages, last 24 hours.</p>' : ''}` : ''}
+<h2>All requests, last 24 hours, by country</h2>
 ${bars([['United States', us.bot], ['World', w.bot], ['Brazil', br.bot]])}
-<p class="src">Share of HTTP requests from bots. Source: ${a('https://radar.cloudflare.com/', 'Cloudflare Radar')}, CC BY-NC 4.0.</p>
+<p class="src">Share of all HTTP requests from bots, images, scripts and APIs included. Source: ${a('https://radar.cloudflare.com/', 'Cloudflare Radar')}, CC BY-NC 4.0.</p>
 <h2>Why the numbers disagree</h2>
 <h3>Pages or every request</h3><p>One visit to a page can trigger many requests for images, scripts and fonts. Many crawlers ask only for the page itself. That is a likely reason why bots weigh more in page requests than in all requests.</p>
 <h3>Different networks</h3><p>Imperva, Cloudflare and Fastly each see the sites they protect or deliver. None of them sees the whole internet.</p>
@@ -215,7 +222,8 @@ function dataPage() {
     ['X Community Notes that flag AI', `${pc(X.last30.pc)}%`, 'Last 30 days', 'xnotes'],
     ['AI models built from another model', `${pc(100 * F.models.built / F.models.total)}%`, 'New on Hugging Face, last 7 days', 'aifeed'],
     ['New Stack Overflow questions', int(S.latest.n), `${month(S.latest.m)}, from a peak of ${int(S.peak.n)} in ${month(S.peak.m)}`, 'stackoverflow'],
-    ['Web requests from bots', `${pc(R.blocks.traffic_world_1d.data.bot)}%`, 'Last 24 hours. Cloudflare Radar, CC BY-NC 4.0', 'radar'],
+    ...(R.blocks.pages_world_1d ? [['Web page requests from bots', `${pc(R.blocks.pages_world_1d.data.bot)}%`, 'HTML only, last 24 hours. Cloudflare Radar, CC BY-NC 4.0', 'radar']] : []),
+    ['All web requests from bots', `${pc(R.blocks.traffic_world_1d.data.bot)}%`, 'Last 24 hours. Cloudflare Radar, CC BY-NC 4.0', 'radar'],
   ];
   // GitHub history is one day a month plus the last two weeks: keep one day per month, and the latest.
   const byM = {}; for (const d of G.days) { const k = d.d.slice(0, 7); if (!byM[k] || d.d.endsWith('-15')) byM[k] = d; } byM[G.latest.d.slice(0, 7)] = G.latest;
