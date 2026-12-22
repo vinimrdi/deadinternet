@@ -15,6 +15,12 @@ const JOBS = {
   traffic_world_prev_1d: 'http/summary/BOT_CLASS?dateRange=1dcontrol',
   traffic_br_1d: 'http/summary/BOT_CLASS?dateRange=1d&location=BR',
   traffic_us_1d: 'http/summary/BOT_CLASS?dateRange=1d&location=US',
+  // Requests for web pages only (HTML): the slice behind Cloudflare's "bots passed humans" headline of June 2026.
+  // Kept apart from traffic_*, which counts every HTTP request (images, scripts, APIs).
+  pages_world_1d: 'http/summary/BOT_CLASS?dateRange=1d&contentType=HTML',
+  pages_br_1d: 'http/summary/BOT_CLASS?dateRange=1d&contentType=HTML&location=BR',
+  pages_us_1d: 'http/summary/BOT_CLASS?dateRange=1d&contentType=HTML&location=US',
+  pages_weekly: 'http/timeseries_groups/BOT_CLASS?dateRange=52w&aggInterval=1w&contentType=HTML',
   ai_bots_7d: 'ai/bots/summary/USER_AGENT?dateRange=7d&limitPerGroup=10',
   ai_purpose_7d: 'ai/bots/summary/CRAWL_PURPOSE?dateRange=7d',
   crawl_refer_7d: 'bots/crawlers/summary/CRAWL_REFER_RATIO?dateRange=7d',
@@ -62,6 +68,14 @@ for (const [name, path] of Object.entries(JOBS)) {
       data = Object.fromEntries(top.filter(x => x && x.service && Number.isFinite(+x.rank)).map(x => [String(x.service).slice(0, 40), +x.rank]));
       if (Object.keys(data).length < 5) { const e = new Error('ranking too short'); e.raw = JSON.stringify(r).slice(0, 600); throw e; }
       blocks[name] = { data, range: r.meta?.top_0?.date || null, updated: r.meta?.lastUpdated || null, fetched: new Date().toISOString() };
+      ok++; continue;
+    }
+    if (name === 'pages_weekly') {
+      // [[week start, bot share], ...], oldest first. Weeks before Cloudflare opened this slice come as 0, and the open week is not final: both stay out.
+      const g = r.serie_0 || {}, bot = g.bot || [], ts = g.timestamps || [];
+      data = ts.map((d, i) => [String(d).slice(0, 10), +num(bot[i]).toFixed(2)]).filter(([, v]) => Number.isFinite(v) && v > 0 && v < 100).filter(([d]) => Date.parse(d) + 7 * 864e5 <= Date.now());
+      if (data.length < 10) { const e = new Error('series too short'); e.raw = JSON.stringify(r).slice(0, 900); throw e; }
+      blocks[name] = { data, updated: r.meta?.lastUpdated || null, fetched: new Date().toISOString() };
       ok++; continue;
     }
     try { data = check(name, r.summary_0); } catch (e) { e.raw = JSON.stringify({ keys: Object.keys(r || {}), summary_0: r?.summary_0 }).slice(0, 600); throw e; }
