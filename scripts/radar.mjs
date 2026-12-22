@@ -15,6 +15,12 @@ const JOBS = {
   traffic_world_prev_1d: 'http/summary/BOT_CLASS?dateRange=1dcontrol',
   traffic_br_1d: 'http/summary/BOT_CLASS?dateRange=1d&location=BR',
   traffic_us_1d: 'http/summary/BOT_CLASS?dateRange=1d&location=US',
+  // Requests for web pages only (HTML responses): the cut behind Cloudflare's "bots passed humans" claim of June 2026.
+  pages_world_1d: 'http/summary/BOT_CLASS?dateRange=1d&contentType=HTML',
+  pages_world_7d: 'http/summary/BOT_CLASS?dateRange=7d&contentType=HTML',
+  pages_br_1d: 'http/summary/BOT_CLASS?dateRange=1d&contentType=HTML&location=BR',
+  pages_us_1d: 'http/summary/BOT_CLASS?dateRange=1d&contentType=HTML&location=US',
+  pages_weekly: 'http/timeseries_groups/BOT_CLASS?dateRange=52w&aggInterval=1w&contentType=HTML',
   ai_bots_7d: 'ai/bots/summary/USER_AGENT?dateRange=7d&limitPerGroup=10',
   ai_purpose_7d: 'ai/bots/summary/CRAWL_PURPOSE?dateRange=7d',
   crawl_refer_7d: 'bots/crawlers/summary/CRAWL_REFER_RATIO?dateRange=7d',
@@ -51,6 +57,14 @@ async function get(path) {
   } finally { clearTimeout(t); }
 }
 
+// Weekly bot share of page requests: [[week start, bot %], ...]. The last bucket is dropped while its week is still open.
+function weekly(r) {
+  const S = r.serie_0 || {}, T = S.timestamps || [];
+  const w = T.map((t, i) => [String(t).slice(0, 10), num(S.bot?.[i]), num(S.human?.[i])]);
+  if (w.length < 8 || w.some(([d, b, h]) => !/^\d{4}-\d\d-\d\d$/.test(d) || !(b >= 0) || !(h >= 0) || Math.abs(b + h - 100) > 5)) throw new Error('bad weekly series');
+  return w.filter(([d]) => Date.parse(d) + 7 * 864e5 <= Date.now()).map(([d, b]) => [d, +b.toFixed(2)]);
+}
+
 const blocks = { ...prev.blocks }; let ok = 0, fail = 0;
 for (const [name, path] of Object.entries(JOBS)) {
   try {
@@ -62,6 +76,11 @@ for (const [name, path] of Object.entries(JOBS)) {
       data = Object.fromEntries(top.filter(x => x && x.service && Number.isFinite(+x.rank)).map(x => [String(x.service).slice(0, 40), +x.rank]));
       if (Object.keys(data).length < 5) { const e = new Error('ranking too short'); e.raw = JSON.stringify(r).slice(0, 600); throw e; }
       blocks[name] = { data, range: r.meta?.top_0?.date || null, updated: r.meta?.lastUpdated || null, fetched: new Date().toISOString() };
+      ok++; continue;
+    }
+    if (name === 'pages_weekly') {
+      try { data = weekly(r); } catch (e) { e.raw = JSON.stringify(r).slice(0, 600); throw e; }
+      blocks[name] = { data, range: r.meta?.dateRange?.[0] || null, updated: r.meta?.lastUpdated || null, fetched: new Date().toISOString() };
       ok++; continue;
     }
     try { data = check(name, r.summary_0); } catch (e) { e.raw = JSON.stringify({ keys: Object.keys(r || {}), summary_0: r?.summary_0 }).slice(0, 600); throw e; }
