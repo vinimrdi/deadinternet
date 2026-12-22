@@ -74,12 +74,12 @@ for (const [name, path] of Object.entries(JOBS)) {
       // Ordinal ranking of Generative AI services by Cloudflare DNS popularity: {service: rank}
       const top = Array.isArray(r.top_0) ? r.top_0 : [];
       data = Object.fromEntries(top.filter(x => x && x.service && Number.isFinite(+x.rank)).map(x => [String(x.service).slice(0, 40), +x.rank]));
-      if (Object.keys(data).length < 5) { const e = new Error('ranking too short'); e.raw = JSON.stringify(r).slice(0, 600); throw e; }
+      if (Object.keys(data).length < 5) { const e = new Error('ranking too short'); e.raw = JSON.stringify({ keys: Object.keys(r.serie_0 || {}), first: Object.fromEntries(Object.entries(r.serie_0 || {}).map(([k, v]) => [k, [...v.slice(0, 3), ...v.slice(-3)]])) }).slice(0, 900); throw e; }
       blocks[name] = { data, range: r.meta?.top_0?.date || null, updated: r.meta?.lastUpdated || null, fetched: new Date().toISOString() };
       ok++; continue;
     }
     if (name === 'pages_weekly') {
-      try { data = weekly(r); } catch (e) { e.raw = JSON.stringify(r).slice(0, 600); throw e; }
+      try { data = weekly(r); } catch (e) { e.raw = JSON.stringify({ keys: Object.keys(r.serie_0 || {}), first: Object.fromEntries(Object.entries(r.serie_0 || {}).map(([k, v]) => [k, [...v.slice(0, 3), ...v.slice(-3)]])) }).slice(0, 900); throw e; }
       blocks[name] = { data, range: r.meta?.dateRange?.[0] || null, updated: r.meta?.lastUpdated || null, fetched: new Date().toISOString() };
       ok++; continue;
     }
