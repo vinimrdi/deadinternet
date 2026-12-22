@@ -1,0 +1,24 @@
+name: Probe new sources (temporary)
+on:
+  push:
+    branches: [claude/project-thread-h0ef94]
+    paths: ['.github/workflows/probe.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - run: |
+          UA='deadinternettheory.live data robot (https://deadinternettheory.live)'
+          g(){ echo "=== $1"; curl -sSL -m 40 -A "$UA" -o /tmp/o -w '%{http_code} %{size_download} %{content_type}\n' "$2" || true; }
+          g podcast https://public.podcastindex.org/24hourFeedReport.html
+          sed 's/<script.*<\/script>//g; s/<[^>]*>/ /g' /tmp/o | tr -s ' \n' ' ' | head -c 2500; echo; echo RAW; head -c 1500 /tmp/o; echo; grep -o -i 'src="[^"]*"\|href="[^"]*"\|fetch([^)]*)' /tmp/o | sort -u | head -30
+          g podrobots https://public.podcastindex.org/robots.txt; head -c 300 /tmp/o
+          g steamrobots https://store.steampowered.com/robots.txt; head -c 900 /tmp/o
+          g steamsearch 'https://store.steampowered.com/search/results/?query&start=0&count=100&sort_by=Released_DESC&category1=998&infinite=1&cc=us&l=english'
+          node -e "const j=JSON.parse(require('fs').readFileSync('/tmp/o'));console.log(j.total_count,j.results_html.length);const r=[...j.results_html.matchAll(/data-ds-appid=\"(\d+)\"[\s\S]*?search_released[^>]*>\s*([^<]*?)\s*</g)].map(m=>m[1]+' '+m[2]);console.log(r.length,r.slice(0,4),r.slice(-4))" || head -c 300 /tmp/o
+          for id in $(node -e "const j=JSON.parse(require('fs').readFileSync('/tmp/o'));console.log([...j.results_html.matchAll(/data-ds-appid=\"(\d+)\"/g)].map(m=>m[1]).slice(0,12).join(' '))"); do
+            curl -sSL -m 30 -A "$UA" -b 'birthtime=0; lastagecheckage=1-0-1990; wants_mature_content=1' -o /tmp/p -w "$id %{http_code} %{size_download} " "https://store.steampowered.com/app/$id/?l=english&cc=us"; grep -c -i 'AI Generated Content Disclosure' /tmp/p || true; sleep 1; done
+          grep -i -A6 'AI Generated Content' /tmp/p | head -12
