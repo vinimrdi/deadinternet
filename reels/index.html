@@ -26,12 +26,19 @@ p.lead{margin:0 0 34px;max-width:58ch;text-wrap:pretty}
 .btns{display:flex;gap:8px;margin-top:auto}
 .btns a,.btns button{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid #3a3b40;background:none;color:var(--ink);font:400 13px/1 var(--mono);text-decoration:none;cursor:pointer}
 .btns a{background:var(--ember);border-color:var(--ember);color:#0b0b0b}
+.btns a,.btns button{text-align:center}
+.btns a.del{flex:0 0 44px;background:none;border-color:#3a3b40;color:var(--mute)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 16px}.day .head h2{margin:0}
+.delday{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;font:400 12px/1 var(--mono);color:var(--mute);text-decoration:none}
+.del svg,.delday svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.btns a.del:hover,.delday:hover{color:#ff8a5c}.btns a.del:hover{border-color:var(--ember)}
+.wait:empty{display:none}.wait{margin:0;font:400 12px/1.5 var(--mono);color:#ff8a5c}.card.leaving img{opacity:.35}
 .btns button.ok{border-color:var(--ember);color:#ff8a5c}
 summary{cursor:pointer;padding:8px 0}details{font:400 12px/1.5 var(--mono);color:var(--mute)}details pre{white-space:pre-wrap;font:400 13px/1.5 var(--mono);color:var(--ink);margin:4px 0 8px}
 :focus-visible{outline:2px solid var(--ember);outline-offset:3px}.empty{color:var(--mute)}
 </style></head><body><main>
 <h1>Daily Reels</h1>
-<p class="lead">Two videos a day, made automatically. Download, copy the caption, post. Morning: Daily check (~25 s). Evening: Dead Internet Files (~45 s).</p>
+<p class="lead">Two videos a day, made automatically. Download, copy the caption, post. Morning: Daily check (~25 s). Evening: Dead Internet Files (~45 s). Already posted? The trash icon deletes the files for good.</p>
 <div id="list" class="empty">Loading…</div>
 </main>
 <script>
@@ -39,17 +46,35 @@ summary{cursor:pointer;padding:8px 0}details{font:400 12px/1.5 var(--mono);color
 const REPO='vinimrdi/deadinternet',list=document.getElementById('list');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function parse(body){const out=[];const re=/<!--(daily|files)\|([^|]+)\|([^|]+)\|([^>]*)-->\s*```\n([\s\S]*?)\n```/g;let m;while((m=re.exec(body||'')))out.push({slot:m[1],file:m[2],cover:m[3],when:m[4],cap:m[5]});return out}
-fetch(`https://api.github.com/repos/${REPO}/releases?per_page=14`,{headers:{Accept:'application/vnd.github+json'}}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(rel=>{
- rel=rel.filter(r=>/^reels-\d{4}-\d{2}-\d{2}$/.test(r.tag_name));
- if(!rel.length){list.textContent='No videos yet. The first ones appear after the next daily run.';return}
+const TRASH='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9.5 7V4.5h5V7M6 7l1 13h10l1-13M10 11v5.5M14 11v5.5"/></svg>';
+// Deleting needs no key here: the link opens a prefilled GitHub issue, and .github/workflows/reels-delete.yml
+// only obeys the ones the repository owner submits.
+const delUrl=what=>`https://github.com/${REPO}/issues/new?`+new URLSearchParams({title:`Delete reel: ${what}`,body:'Press the green Create button to delete it for good. Leave the title as it is.'});
+const load=()=>fetch(`https://api.github.com/repos/${REPO}/releases?per_page=14`,{cache:'no-cache',headers:{Accept:'application/vnd.github+json'}}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(rel=>rel.filter(r=>/^reels-\d{4}-\d{2}-\d{2}$/.test(r.tag_name)));
+const waiting=new Set();let timer=0,tries=0;
+function askDelete(files){for(const f of files){waiting.add(f);const c=document.getElementById(f);if(!c)continue;c.classList.add('leaving');c.querySelector('.wait').textContent='Press Create on GitHub to confirm. It leaves this page in about a minute.'}
+ tries=0;clearTimeout(timer);timer=setTimeout(check,20000)}
+async function check(){
+ try{const rel=await load(),alive=new Set(rel.flatMap(r=>r.assets.map(a=>a.name)));for(const f of waiting)if(!alive.has(f))waiting.delete(f);if(![...document.querySelectorAll('.card')].every(c=>alive.has(c.id)))show(rel)}catch{}
+ if(!waiting.size)return;
+ if(++tries<12)timer=setTimeout(check,20000);
+ else{for(const f of waiting){const c=document.getElementById(f);if(c){c.classList.remove('leaving');c.querySelector('.wait').textContent='Not deleted yet. Tap the trash icon to try again.'}}waiting.clear()}
+}
+function show(rel){
  const today=new Date().toISOString().slice(0,10);list.className='';list.innerHTML='';
  for(const r of rel){const assets={};for(const a of r.assets)assets[a.name]=a.browser_download_url;
-  const sec=document.createElement('section');sec.className='day'+(r.tag_name.endsWith(today)?' today':'');sec.innerHTML=`<h2>${esc(r.name||r.tag_name)}</h2><div class="grid"></div>`;
+  const vids=parse(r.body).filter(v=>assets[v.file]);if(!vids.length)continue;
+  const sec=document.createElement('section');sec.className='day'+(r.tag_name.endsWith(today)?' today':'');sec.innerHTML=`<div class="head"><h2>${esc(r.name||r.tag_name)}</h2>${vids.length>1?`<a class="delday" target="_blank" rel="noopener" href="${esc(delUrl(r.tag_name.slice(6)))}">${TRASH}Delete both</a>`:''}</div><div class="grid"></div>`;
+  sec.querySelector('.delday')?.addEventListener('click',()=>askDelete(vids.map(v=>v.file)));
   const grid=sec.querySelector('.grid');
-  for(const v of parse(r.body)){if(!assets[v.file])continue;const c=document.createElement('div');c.className='card';
-   c.innerHTML=`<img alt="Cover of ${esc(v.file)}" loading="lazy" src="${esc(assets[v.cover]||'')}"><div class="meta"><div class="when">${esc(v.when)}</div><details><summary>Caption</summary><pre>${esc(v.cap)}</pre></details><div class="btns"><a href="${esc(assets[v.file])}" download>Download video</a><button type="button">Copy caption</button></div></div>`;
+  for(const v of vids){const c=document.createElement('div');c.className='card';c.id=v.file;
+   c.innerHTML=`<img alt="Cover of ${esc(v.file)}" loading="lazy" src="${esc(assets[v.cover]||'')}"><div class="meta"><div class="when">${esc(v.when)}</div><details><summary>Caption</summary><pre>${esc(v.cap)}</pre></details><p class="wait" role="status"></p><div class="btns"><a href="${esc(assets[v.file])}" download>Download video</a><button type="button">Copy caption</button><a class="del" target="_blank" rel="noopener" href="${esc(delUrl(v.file))}" aria-label="Delete ${esc(v.file)}" title="Delete this Reel">${TRASH}</a></div></div>`;
    const b=c.querySelector('button');b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(v.cap);b.textContent='Copied';b.classList.add('ok');setTimeout(()=>{b.textContent='Copy caption';b.classList.remove('ok')},2000)}catch{c.querySelector('details').open=true}});
+   c.querySelector('.del').addEventListener('click',()=>askDelete([v.file]));
    grid.appendChild(c)}
   list.appendChild(sec)}
-}).catch(e=>{list.textContent='Could not load the list right now ('+e.message+'). Try again in a minute.'});
+ for(const f of waiting){const c=document.getElementById(f);if(c){c.classList.add('leaving');c.querySelector('.wait').textContent='Press Create on GitHub to confirm. It leaves this page in about a minute.'}}
+ if(!list.children.length){list.className='empty';list.textContent='All posted. The next two videos arrive around 7 AM Brasília.'}
+}
+load().then(show).catch(e=>{list.textContent='Could not load the list right now ('+e.message+'). Try again in a minute.'});
 </script></body></html>

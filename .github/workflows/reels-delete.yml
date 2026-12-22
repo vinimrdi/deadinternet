@@ -1,0 +1,46 @@
+name: Delete a Reel
+# The trash icon on /reels/ opens a prefilled issue ("Delete reel: <file or date>").
+# Only issues opened by the repository owner run this; anyone else's are ignored.
+on:
+  issues:
+    types: [opened]
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: reels
+  cancel-in-progress: false
+jobs:
+  delete:
+    if: github.event.issue.user.id == github.event.repository.owner.id && startsWith(github.event.issue.title, 'Delete reel:')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Delete the files, then the empty days
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TITLE: ${{ github.event.issue.title }}
+        run: |
+          set -euo pipefail
+          WHAT="${TITLE#Delete reel: }"
+          if [[ ! "$WHAT" =~ ^([0-9]{4}-[0-9]{2}-[0-9]{2})(-[a-z0-9-]+\.mp4)?$ ]]; then echo "Not a Reel: nothing deleted"; exit 1; fi
+          DAY="${BASH_REMATCH[1]}"; PREFIX="${WHAT%.mp4}"; TAG="reels-$DAY"
+          # one video = .mp4 + -cover.jpg + .txt; a bare date = every file of that day
+          gh release view "$TAG" --json assets --jq '.assets[].name' > names.txt
+          while read -r NAME; do
+            if [ "$WHAT" = "$DAY" ] || [ "$NAME" = "$PREFIX.mp4" ] || [ "$NAME" = "$PREFIX-cover.jpg" ] || [ "$NAME" = "$PREFIX.txt" ]; then
+              gh release delete-asset "$TAG" "$NAME" --yes
+            fi
+          done < names.txt
+          # Today's Release stays, even empty: reels.yml checks it and would render the videos again.
+          TODAY="reels-$(date -u +%Y-%m-%d)"
+          gh api "repos/$GH_REPO/releases?per_page=100" --jq '.[] | select((.tag_name | test("^reels-[0-9]{4}-[0-9]{2}-[0-9]{2}$")) and (.assets | length == 0)) | .tag_name' > empty.txt
+          while read -r T; do
+            if [[ "$T" < "$TODAY" ]]; then gh release delete "$T" --yes --cleanup-tag; fi
+          done < empty.txt
+      - name: Close the request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh issue close "${{ github.event.issue.number }}"
