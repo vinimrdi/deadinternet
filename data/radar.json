@@ -2,169 +2,169 @@
  "source": "Cloudflare Radar",
  "license": "CC BY-NC 4.0",
  "url": "https://radar.cloudflare.com",
- "generated": "2026-12-22T07:53:44.398Z",
+ "generated": "2026-12-22T08:52:44.288Z",
  "ok": 13,
  "fail": 0,
  "blocks": {
   "traffic_world_1d": {
    "data": {
-    "human": 60.13072,
-    "bot": 39.86928
+    "human": 60.128754,
+    "bot": 39.871246
    },
    "range": {
-    "startTime": "2026-12-21T07:00:00Z",
-    "endTime": "2026-12-22T07:00:00Z"
+    "startTime": "2026-12-21T08:00:00Z",
+    "endTime": "2026-12-22T08:00:00Z"
    },
-   "updated": "2026-12-22T07:05:00Z",
+   "updated": "2026-12-22T08:20:00Z",
    "confidence": null,
-   "fetched": "2026-12-22T07:53:28.163Z"
+   "fetched": "2026-12-22T08:52:32.769Z"
   },
   "traffic_world_prev_1d": {
    "data": {
-    "human": 61.672147,
-    "bot": 38.327853
+    "human": 61.665347,
+    "bot": 38.334653
    },
    "range": {
-    "startTime": "2026-12-14T07:00:00Z",
-    "endTime": "2026-12-15T07:00:00Z"
+    "startTime": "2026-12-14T08:00:00Z",
+    "endTime": "2026-12-15T08:00:00Z"
    },
-   "updated": "2026-12-22T07:05:00Z",
+   "updated": "2026-12-22T08:20:00Z",
    "confidence": null,
-   "fetched": "2026-12-22T07:53:29.377Z"
+   "fetched": "2026-12-22T08:52:33.410Z"
   },
   "traffic_br_1d": {
    "data": {
-    "human": 74.79604,
-    "bot": 25.20396
+    "human": 74.723861,
+    "bot": 25.276139
    },
    "range": {
-    "startTime": "2026-12-21T07:00:00Z",
-    "endTime": "2026-12-22T07:00:00Z"
+    "startTime": "2026-12-21T08:00:00Z",
+    "endTime": "2026-12-22T08:00:00Z"
    },
-   "updated": "2026-12-22T07:20:00Z",
+   "updated": "2026-12-22T08:20:00Z",
    "confidence": null,
-   "fetched": "2026-12-22T07:53:29.840Z"
+   "fetched": "2026-12-22T08:52:33.862Z"
   },
   "traffic_us_1d": {
    "data": {
-    "bot": 56.252612,
-    "human": 43.747388
+    "bot": 56.210204,
+    "human": 43.789796
    },
    "range": {
-    "startTime": "2026-12-21T07:00:00Z",
-    "endTime": "2026-12-22T07:00:00Z"
+    "startTime": "2026-12-21T08:00:00Z",
+    "endTime": "2026-12-22T08:00:00Z"
    },
-   "updated": "2026-12-22T07:05:00Z",
+   "updated": "2026-12-22T08:05:00Z",
    "confidence": null,
-   "fetched": "2026-12-22T07:53:30.193Z"
+   "fetched": "2026-12-22T08:52:34.351Z"
   },
   "ai_bots_7d": {
    "data": {
-    "Googlebot": 26.86557,
-    "ClaudeBot": 10.748227,
-    "Bingbot": 10.59339,
-    "GPTBot": 9.855633,
-    "Meta-ExternalAgent": 8.043366,
-    "ShapBot": 7.417189,
-    "Applebot": 7.303307,
-    "OAI-SearchBot": 7.033668,
-    "Amazonbot": 3.729625,
-    "other": 8.410024
+    "Googlebot": 26.820543,
+    "ClaudeBot": 10.757057,
+    "Bingbot": 10.608233,
+    "GPTBot": 9.874431,
+    "Meta-ExternalAgent": 8.042013,
+    "ShapBot": 7.422036,
+    "Applebot": 7.283901,
+    "OAI-SearchBot": 7.054082,
+    "Amazonbot": 3.7286,
+    "other": 8.409104
    },
    "range": {
-    "startTime": "2026-12-15T07:00:00Z",
-    "endTime": "2026-12-22T07:00:00Z"
+    "startTime": "2026-12-15T08:00:00Z",
+    "endTime": "2026-12-22T08:00:00Z"
    },
-   "updated": "2026-12-21T23:30:00Z",
+   "updated": "2026-12-22T00:30:00Z",
    "confidence": null,
-   "fetched": "2026-12-22T07:53:42.889Z"
+   "fetched": "2026-12-22T08:52:42.667Z"
   },
   "ai_purpose_7d": {
    "data": {
-    "Mixed Purpose": 44.715217,
-    "Training": 42.83777,
-    "Search": 11.507855,
-    "User Action": 0.611476,
-    "Undeclared": 0.327683
+    "Mixed Purpose": 44.77153,
+    "Training": 42.787448,
+    "Search": 11.49954,
+    "User Action": 0.613026,
+    "Undeclared": 0.328457
    },
    "range": {
-    "startTime": "2026-12-15T07:00:00Z",
-    "endTime": "2026-12-22T07:00:00Z"
+    "startTime": "2026-12-15T08:00:00Z",
+    "endTime": "2026-12-22T08:00:00Z"
    },
    "updated": "2026-12-21T23:30:00Z",
    "confidence": null,
-   "fetched": "2026-12-22T07:53:43.454Z"
+   "fetched": "2026-12-22T08:52:43.021Z"
   },
   "crawl_refer_7d": {
    "data": {
-    "Perplexity": 3660.220859,
-    "OpenAI": 780.739182,
-    "Anthropic": 459.223087,
-    "Microsoft": 40.306243,
-    "Baidu": 35.856245,
-    "Yandex": 25.206018,
-    "ByteDance": 7.683134,
-    "Google": 3.114254,
-    "DuckDuckGo": 1.278818
+    "Perplexity": 3435.770115,
+    "OpenAI": 784.486259,
+    "Anthropic": 460.770809,
+    "Microsoft": 40.376095,
+    "Baidu": 35.844956,
+    "Yandex": 25.118462,
+    "ByteDance": 7.670131,
+    "Google": 3.115627,
+    "DuckDuckGo": 1.275762
    },
    "range": {
-    "startTime": "2026-12-15T07:00:00Z",
-    "endTime": "2026-12-22T07:00:00Z"
+    "startTime": "2026-12-15T08:00:00Z",
+    "endTime": "2026-12-22T08:00:00Z"
    },
-   "updated": "2026-12-21T23:30:00Z",
+   "updated": "2026-12-22T00:30:00Z",
    "confidence": null,
-   "fetched": "2026-12-22T07:53:43.795Z"
+   "fetched": "2026-12-22T08:52:43.477Z"
   },
   "ai_bots_all_7d": {
    "data": {
-    "Googlebot": 26.86557,
-    "ClaudeBot": 10.748227,
-    "Bingbot": 10.59339,
-    "GPTBot": 9.855633,
-    "Meta-ExternalAgent": 8.043366,
-    "ShapBot": 7.417189,
-    "Applebot": 7.303307,
-    "OAI-SearchBot": 7.033668,
-    "Amazonbot": 3.729625,
-    "Bytespider": 2.971046,
-    "Claude-SearchBot": 2.638772,
-    "PerplexityBot": 1.507935,
-    "ChatGPT-User": 0.317068,
-    "imgproxy": 0.275421,
-    "Bravebot": 0.179909,
-    "YouBot": 0.129854,
-    "DuckAssistBot": 0.100754,
-    "Google-Agent": 0.06812,
-    "Claude-User": 0.067804,
-    "Google-CloudVertexBot": 0.027177,
-    "MistralAI-User": 0.026787,
-    "Google-NotebookLM": 0.017591,
-    "CCBot": 0.016093,
-    "img2dataset": 0.014203,
-    "Qualifiedbot": 0.011552,
-    "Meta-ExternalFetcher": 0.00913,
-    "EchoboxBot": 0.006514,
-    "Perplexity-User": 0.003625,
-    "Timpibot": 0.003064,
-    "NovaAct": 0.00232,
-    "AI Search": 0.002112,
-    "cohere-ai": 0.002082,
-    "Claude-Web": 0.001861,
-    "TikTokSpider": 0.001751,
-    "anthropic-ai": 0.001748,
-    "atlassian-bot": 0.001468,
-    "Grok": 0.000763,
-    "AI2Bot": 0.000689,
-    "ISSCyberRiskCrawler": 0.00059,
-    "other": 0.002221
+    "Googlebot": 26.820543,
+    "ClaudeBot": 10.757057,
+    "Bingbot": 10.608233,
+    "GPTBot": 9.874431,
+    "Meta-ExternalAgent": 8.042013,
+    "ShapBot": 7.422036,
+    "Applebot": 7.283901,
+    "OAI-SearchBot": 7.054082,
+    "Amazonbot": 3.7286,
+    "Bytespider": 2.969233,
+    "Claude-SearchBot": 2.638989,
+    "PerplexityBot": 1.509073,
+    "ChatGPT-User": 0.316898,
+    "imgproxy": 0.275492,
+    "Bravebot": 0.180204,
+    "YouBot": 0.129634,
+    "DuckAssistBot": 0.100526,
+    "Google-Agent": 0.067849,
+    "Claude-User": 0.067752,
+    "Google-CloudVertexBot": 0.027208,
+    "MistralAI-User": 0.026807,
+    "Google-NotebookLM": 0.017565,
+    "CCBot": 0.016124,
+    "img2dataset": 0.014176,
+    "Qualifiedbot": 0.011536,
+    "Meta-ExternalFetcher": 0.009165,
+    "EchoboxBot": 0.006475,
+    "Perplexity-User": 0.003655,
+    "Timpibot": 0.003089,
+    "NovaAct": 0.002298,
+    "AI Search": 0.002106,
+    "cohere-ai": 0.002101,
+    "Claude-Web": 0.001881,
+    "TikTokSpider": 0.001773,
+    "anthropic-ai": 0.001766,
+    "atlassian-bot": 0.001466,
+    "Grok": 0.000752,
+    "AI2Bot": 0.000681,
+    "ISSCyberRiskCrawler": 0.000596,
+    "other": 0.002234
    },
    "range": {
-    "startTime": "2026-12-15T07:00:00Z",
-    "endTime": "2026-12-22T07:00:00Z"
+    "startTime": "2026-12-15T08:00:00Z",
+    "endTime": "2026-12-22T08:00:00Z"
    },
-   "updated": "2026-12-21T23:30:00Z",
+   "updated": "2026-12-22T00:30:00Z",
    "confidence": null,
-   "fetched": "2026-12-22T07:53:44.117Z"
+   "fetched": "2026-12-22T08:52:43.953Z"
   },
   "genai_rank": {
    "data": {
@@ -201,46 +201,46 @@
    },
    "range": "2026-12-22",
    "updated": null,
-   "fetched": "2026-12-22T07:53:44.398Z"
+   "fetched": "2026-12-22T08:52:44.288Z"
   },
   "pages_world_1d": {
    "data": {
-    "bot": 63.265962,
-    "human": 36.734038
+    "bot": 63.350671,
+    "human": 36.649329
    },
    "range": {
-    "startTime": "2026-12-21T07:00:00Z",
-    "endTime": "2026-12-22T07:00:00Z"
+    "startTime": "2026-12-21T08:00:00Z",
+    "endTime": "2026-12-22T08:00:00Z"
    },
-   "updated": "2026-12-22T06:30:00Z",
+   "updated": "2026-12-22T07:30:00Z",
    "confidence": null,
-   "fetched": "2026-12-22T07:53:30.564Z"
+   "fetched": "2026-12-22T08:52:34.783Z"
   },
   "pages_br_1d": {
    "data": {
-    "bot": 51.478467,
-    "human": 48.521533
+    "bot": 51.461128,
+    "human": 48.538872
    },
    "range": {
-    "startTime": "2026-12-21T07:00:00Z",
-    "endTime": "2026-12-22T07:00:00Z"
+    "startTime": "2026-12-21T08:00:00Z",
+    "endTime": "2026-12-22T08:00:00Z"
    },
-   "updated": "2026-12-22T06:30:00Z",
+   "updated": "2026-12-22T07:30:00Z",
    "confidence": null,
-   "fetched": "2026-12-22T07:53:31.207Z"
+   "fetched": "2026-12-22T08:52:35.519Z"
   },
   "pages_us_1d": {
    "data": {
-    "bot": 77.472807,
-    "human": 22.527193
+    "bot": 77.484133,
+    "human": 22.515867
    },
    "range": {
-    "startTime": "2026-12-21T07:00:00Z",
-    "endTime": "2026-12-22T07:00:00Z"
+    "startTime": "2026-12-21T08:00:00Z",
+    "endTime": "2026-12-22T08:00:00Z"
    },
-   "updated": "2026-12-22T06:30:00Z",
+   "updated": "2026-12-22T07:30:00Z",
    "confidence": null,
-   "fetched": "2026-12-22T07:53:31.782Z"
+   "fetched": "2026-12-22T08:52:36.377Z"
   },
   "pages_weekly": {
    "data": [
@@ -381,8 +381,8 @@
      61.72
     ]
    ],
-   "updated": "2026-12-22T06:30:00Z",
-   "fetched": "2026-12-22T07:53:42.510Z"
+   "updated": "2026-12-22T07:30:00Z",
+   "fetched": "2026-12-22T08:52:42.307Z"
   }
  }
 }
