@@ -180,13 +180,13 @@ ${table('Share of traffic that comes from bots', ['Who measured', 'Bots', 'What 
   [a(IMP, 'Imperva'), '51%', 'All web traffic it analyzed', '2024'],
   [a(CFH, 'Cloudflare'), '60%', 'Requests for web pages (HTML) on its network', '2026'],
   [a(FAS, 'Fastly'), '49%', 'All requests on its network', 'January 2026'],
-  ...(P ? [[a('https://radar.cloudflare.com/traffic#bot-vs-human', 'Cloudflare Radar'), pc(P.data.bot) + '%', 'Requests for web pages (HTML) on its network, worldwide', 'Last 24 hours']] : []),
+  ...(P ? [[a('https://radar.cloudflare.com/bots', 'Cloudflare Radar'), pc(P.data.bot) + '%', 'Requests for web pages (HTML) on its network, worldwide', 'Last 24 hours']] : []),
   [a('https://radar.cloudflare.com/bots', 'Cloudflare Radar'), pc(w.bot) + '%', 'All HTTP requests on its network, worldwide', 'Last 24 hours'],
 ])}
 ${P && PW && PW.data.length > 9 ? `<h2>Bots passed humans on web pages</h2>
 <p>In June 2026 Cloudflare's CEO, Matthew Prince, said bots had overtaken people in requests for web pages, at about 57%. We read the same slice from Cloudflare's API every hour. It counts requests for pages. It does not count people, accounts or comments.</p>
 <figure>${columns(PW.data.map(([d, v]) => [day(d), v]), 'Bot share of web page requests on Cloudflare, by week', v => pc(v) + '%')}
-<figcaption>Bot share of HTML requests, by week, since Cloudflare opened this slice. Source: ${a('https://radar.cloudflare.com/traffic#bot-vs-human', 'Cloudflare Radar')}, CC BY-NC 4.0. ${a('/data/radar.json', 'All values')}.</figcaption></figure>
+<figcaption>Bot share of HTML requests, by week, since Cloudflare opened this slice. Source: ${a('https://radar.cloudflare.com/bots', 'Cloudflare Radar')}, CC BY-NC 4.0. ${a('/data/radar.json', 'All values')}.</figcaption></figure>
 ${b.pages_us_1d && b.pages_br_1d ? bars([['United States', b.pages_us_1d.data.bot], ['World', P.data.bot], ['Brazil', b.pages_br_1d.data.bot]]) + '<p class="src">Requests for web pages, last 24 hours.</p>' : ''}` : ''}
 <h2>All requests, last 24 hours, by country</h2>
 ${bars([['United States', us.bot], ['World', w.bot], ['Brazil', br.bot]])}
