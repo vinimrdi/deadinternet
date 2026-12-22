@@ -25,6 +25,11 @@ export const SOURCES = [
   { co: 'Mistral', rss: 'https://mistral.ai/news/rss', hosts: ['mistral.ai'] },
   { co: 'NVIDIA', rss: 'https://blogs.nvidia.com/feed/', hosts: ['blogs.nvidia.com'] },
   { co: 'Hugging Face', rss: 'https://huggingface.co/blog/feed.xml', hosts: ['huggingface.co'] },
+  { co: 'ElevenLabs', rss: 'https://elevenlabs.io/blog/rss.xml', hosts: ['elevenlabs.io'] },
+  { co: 'Suno', rss: 'https://suno.com/blog/rss.xml', hosts: ['suno.com'] },
+  { co: 'Stability AI', map: 'https://stability.ai/sitemap.xml', path: /^\/news-updates\/[^/]+$/, hosts: ['stability.ai'] },
+  { co: 'DeepSeek', map: 'https://api-docs.deepseek.com/sitemap.xml', path: /^\/news\/news\d+\/?$/, hosts: ['api-docs.deepseek.com'] },
+  // Perplexity answers 403 to robots, and Qwen's blog has no text without JavaScript, so neither is read.
 ];
 
 /* ---------- what counts ----------
@@ -118,8 +123,9 @@ async function fromMap(s, have, seen) {
     const h = await get(url).catch(() => null);
     if (!h) return; // tried again next time
     seen.add(url);
-    const d = iso((h.match(/publishedOn\\?":\\?"([^"\\]+)/) || [])[1] || meta(h, 'article:published_time') || (h.match(/"datePublished":\s*"([^"]+)/) || [])[1] || (strip(h).match(/\b(January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, 20\d\d\b/) || [])[0] || '');
-    const title = strip((h.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || ['', ''])[1]).replace(/\s+[\\|]\s+(Anthropic|xAI|SpaceXAI|Meta AI).*$/, '');
+    const slug = url.match(/\/news(2\d)(\d\d)(\d\d)\/?$/); // DeepSeek dates its posts in the address
+    const d = iso(slug ? `20${slug[1]}-${slug[2]}-${slug[3]}` : (h.match(/publishedOn\\?":\\?"([^"\\]+)/) || [])[1] || meta(h, 'article:published_time') || (h.match(/"datePublished":\s*"([^"]+)/) || [])[1] || (strip(h).match(/\b(January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, 20\d\d\b/) || [])[0] || '');
+    const title = strip((h.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || ['', ''])[1]).replace(/\s+[\\|]\s+(Anthropic|xAI|SpaceXAI|SpaceX Super Intelligence|Meta AI|Stability AI|DeepSeek API Docs).*$/, '');
     const sum = meta(h, 'description'), topic = d && title && topicOf(title, sum);
     if (topic) out.push({ co: s.co, d, title, url, topic, q: quote(h, topic, sum) });
   }));
