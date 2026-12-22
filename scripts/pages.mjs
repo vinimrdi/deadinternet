@@ -318,6 +318,7 @@ function live24() {
 
 function dataPage() {
   const N = read('aiweb'), M = read('aimedium'), G = read('ghagents'), X = read('xnotes'), S = read('stackoverflow'), F = read('aifeed'), R = read('radar'), L = live24();
+  const Q = fs.existsSync('data/signals.json') ? read('signals') : {};
   const files = [
     ['Bot share, five open networks', `At least ${pc(L.v)}%`, `${L.n} samples in the 24 hours to ${day(L.t)}`, 'history'],
     ['AI-written news articles', `${pc(N.latest.est)}%`, `Daily sample, ${day(N.latest.date)}`, 'aiweb'],
@@ -326,6 +327,9 @@ function dataPage() {
     ['X Community Notes that flag AI', `${pc(X.last30.pc)}%`, 'Last 30 days', 'xnotes'],
     ['AI models built from another model', `${pc(100 * F.models.built / F.models.total)}%`, 'New on Hugging Face, last 7 days', 'aifeed'],
     ['New Stack Overflow questions', int(S.latest.n), `${month(S.latest.m)}, from a peak of ${int(S.peak.n)} in ${month(S.peak.m)}`, 'stackoverflow'],
+    ...(Q.steam ? [['New Steam games that declare AI content', `${pc(Q.steam.latest.pc)}%`, `Released in the 7 days to ${day(Q.steam.latest.d)}`, 'signals']] : []),
+    ...(Q.podcasts ? [['New podcasts flagged as spam, AI or promotion', `${pc(Q.podcasts.latest.flagged)}%`, `24 hours to ${day(Q.podcasts.latest.d)}. Podcast Index`, 'signals']] : []),
+    ...(Q.hn ? [['Hacker News comments removed', `${pc(Q.hn.latest.removed)}%`, month(Q.hn.latest.m), 'signals']] : []),
     ...(R.blocks.pages_world_1d ? [['Web page requests from bots', `${pc(R.blocks.pages_world_1d.data.bot)}%`, 'HTML only, last 24 hours. Cloudflare Radar, CC BY-NC 4.0', 'radar']] : []),
     ['All web requests from bots', `${pc(R.blocks.traffic_world_1d.data.bot)}%`, 'Last 24 hours. Cloudflare Radar, CC BY-NC 4.0', 'radar'],
   ];
@@ -363,6 +367,9 @@ ${badge('bot-share', 'Bot share of activity on five open networks')}
 <li><b>Medium.</b> New posts from public tag feeds over seven days, with the same detector and correction.</li>
 <li><b>GitHub.</b> Pull requests whose branch name carries the default prefix of an AI agent. Agents that change the prefix are missed.</li>
 <li><b>X Community Notes.</b> Published notes whose text says the post was made with AI. This counts what readers caught, not all AI on X.</li>
+<li><b>Steam.</b> Store pages of games released in the last seven days. We count the ones with the AI content disclosure, which developers fill in themselves.</li>
+<li><b>Podcasts.</b> The daily report of the Podcast Index, which sorts new shows with keyword rules. Its categories overlap.</li>
+<li><b>Hacker News.</b> Comments removed by moderators or user flags, for any reason, in the public ClickHouse copy.</li>
 <li><b>Hugging Face.</b> New public models that declare another model as their base.</li></ul>
 <p>The code behind every file is ${a(REPO, 'on GitHub')}.</p>
 <h2>How to cite</h2>

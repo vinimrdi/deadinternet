@@ -325,6 +325,7 @@ a{color:#ff8a5c;text-decoration-color:rgba(255,138,92,.35);text-underline-offset
 <div id="ctxFeed"></div>
 <div id="ctxLab"></div>
 <div id="ctxAw"></div><div id="ctxX"></div><div id="ctxAg"></div>
+<div id="ctxSg"></div>
 <div id="ctxSo"></div>
 <div id="ctxBr"></div>
 <h3>Who is crawling the web</h3>
@@ -413,6 +414,7 @@ en:{title:'Is the internet<br><i>dead</i> right now?',connecting:'connecting',li
 <div id="ctxFeed"></div>
 <div id="ctxLab"></div>
 <div id="ctxAw"></div><div id="ctxX"></div><div id="ctxAg"></div>
+<div id="ctxSg"></div>
 <div id="ctxSo"></div>
 <div id="ctxBr"></div>
 <h3>Who is crawling the web</h3>
@@ -502,6 +504,7 @@ pt:{title:'Quão morta está<br><i>a internet,</i> agora?',connecting:'conectand
 <div id="ctxFeed"></div>
 <div id="ctxLab"></div>
 <div id="ctxAw"></div><div id="ctxX"></div><div id="ctxAg"></div>
+<div id="ctxSg"></div>
 <div id="ctxSo"></div>
 <div id="ctxBr"></div>
 <h3>Quem está rastreando a web</h3>
@@ -935,6 +938,8 @@ let af=null;async function loadAf(){try{const r=await fetch('data/aifeed.json',{
  if(!d.generated||!d.models||Date.now()-Date.parse(d.generated)>4*864e5)return;af=d}catch(e){}}
 let lb=null;async function loadLb(){try{const r=await fetch('data/ailabs.json',{cache:'no-store'});if(!r.ok)return;const d=await r.json();
  if(!Array.isArray(d.items)||!d.items.length)return;lb=d;if(ovl==='ctx'&&$('#ctxLab'))renderLabctx(lang==='pt')}catch(e){}}
+let sg=null;async function loadSg(){try{const r=await fetch('data/signals.json',{cache:'no-store'});if(!r.ok)return;const d=await r.json();
+ if(!d.steam&&!d.podcasts&&!d.hn)return;sg=d;if(ovl==='ctx'&&$('#ctxSg'))renderSgctx(lang==='pt')}catch(e){}}
 let aw=null;async function loadAw(){try{const r=await fetch('data/aiweb.json',{cache:'no-store'});if(!r.ok)return;const d=await r.json();
  if(!d.latest||!d.days||Date.now()-Date.parse(d.updated)>4*864e5)return;aw=d}catch(e){}}
 /* the theory's own claims, each next to the live number that tests it */
@@ -1096,6 +1101,19 @@ function renderLabctx(pt){const c=$('#ctxLab');if(!c||!lb)return;const I=lbPick(
  const dt=d=>new Date(d+'T12:00:00Z').toLocaleDateString(pt?'pt-BR':'en-US',{day:'numeric',month:'short',year:'numeric'});
  c.innerHTML=`<h3>${pt?'O que as empresas de IA dizem':'What the AI companies say'}</h3><p>${pt?'Um robô lê os canais oficiais das empresas de IA várias vezes por dia e separa o que toca na teoria. É a versão delas, não uma medição nossa. Títulos e trechos ficam no inglês original.':'A robot reads the official channels of the AI companies several times a day and picks what touches the theory. This is their side of the story, not our measurement. Titles and quotes are word for word.'}</p>
  <ul class="facts">${I.map(i=>`<li><b>${esc(i.co)}, ${dt(i.d)} · ${LBT[i.topic][pt?1:0]}.</b> <a lang="en" href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a>${i.q?`<br><span lang="en">“${esc(i.q.replace(/^[“"]|[”"]$/g,''))}”</span>`:''}</li>`).join('')}</ul>`;buildToc()}
+/* podcasts, Steam and Hacker News (scripts/signals.mjs): every number carries its own date */
+function renderSgctx(pt){const c=$('#ctxSg');if(!c||!sg)return;const a=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`,f=n=>Number(n).toLocaleString(pt?'pt-BR':'en-US');let h='';
+ const S=sg.steam&&sg.steam.latest,P=sg.podcasts&&sg.podcasts.latest,H=sg.hn;
+ if(S)h+=`<h3>${pt?'Jogos novos: a IA declarada':'New games: AI, declared'}</h3><p>${pt?`<b>${num(S.pc)}%</b> dos jogos lançados na Steam nos sete dias até ${agDate(S.d,1)} declaram usar conteúdo feito por IA. Em novembro de 2025 eram 24%. Aqui não há detector: é o próprio estúdio que conta, na página do jogo. Declarar IA não quer dizer que o jogo inteiro foi feito por ela.`:`<b>${num(S.pc)}%</b> of the games released on Steam in the seven days to ${agDate(S.d,0)} say they use AI-made content. In November 2025 it was 24%. There is no detector here: the studio itself says so on the game's page. Using AI does not mean the whole game was made by it.`}</p>
+ <p><em>${pt?`Fonte: páginas oficiais da Steam, ${f(S.n)} de ${f(S.of)} lançamentos lidos. Novembro de 2025: ${a('https://gameschart.com/guides/steam-ai-games-next-fest-filter/','SteamDB, via GamesChart')}.`:`Source: official Steam store pages, ${f(S.n)} of ${f(S.of)} releases read. November 2025: ${a('https://gameschart.com/guides/steam-ai-games-next-fest-filter/','SteamDB, via GamesChart')}.`}</em></p>`;
+ if(P)h+=`<h3>${pt?'Podcasts novos: quantos são de verdade?':'New podcasts: how many are real?'}</h3><p>${pt?`<b>${num(P.flagged)}%</b> dos ${f(P.n)} podcasts criados em um dia, até ${agDate(P.d,1)}, caíram no filtro de spam, IA ou propaganda. Os com sinais de IA são ${num(P.ai)}%. Em abril de 2026, eram 39%, quando uma única empresa publicava milhares de programas.`:`<b>${num(P.flagged)}%</b> of the ${f(P.n)} podcasts created in one day, up to ${agDate(P.d,0)}, were flagged as spam, AI or promotion. Those with signs of AI are ${num(P.ai)}%. In April 2026 that was 39%, when a single company was publishing thousands of shows.`}</p>
+ <p><em>${pt?`Fonte: ${a('https://public.podcastindex.org/24hourFeedReport.html','Podcast Index')}, que separa por palavras no título e na descrição. IA sem aviso passa. Abril: ${a('https://futurism.com/artificial-intelligence/half-ai-podcasts-slop','Bloomberg, via Futurism')}.`:`Source: ${a('https://public.podcastindex.org/24hourFeedReport.html','Podcast Index')}, which sorts by words in the title and description. Undisclosed AI slips through. April: ${a('https://futurism.com/artificial-intelligence/half-ai-podcasts-slop','Bloomberg, via Futurism')}.`}</em></p>`;
+ if(H&&H.latest&&H.months.length>24){const M=H.months.filter(m=>m.m<=H.latest.m),L=H.latest,B=M.find(m=>m.m===(+L.m.slice(0,4)-3)+L.m.slice(4))||M[0],W=640,Y=110,bw=W/M.length,mx=Math.max(...M.map(m=>m.removed));
+ const bars=M.map((m,i)=>`<rect x="${(i*bw).toFixed(1)}" y="${(Y-Y*m.removed/mx).toFixed(1)}" width="${(bw-1).toFixed(1)}" height="${(Y*m.removed/mx).toFixed(1)}" fill="${m.m>='2026-03'?'#ff5a1f':'#8a877f'}" opacity="${m===L?1:.7}"><title>${mth(m.m,pt)}: ${num(m.removed)}%</title></rect>`).join('');
+ h+=`<h3>${pt?'O Vale do Silício pediu para falar só com humanos':'Silicon Valley asked to talk to humans only'}</h3><p>${pt?`O Hacker News é o fórum de quem constrói a tecnologia. Em março de 2026 ele proibiu comentários escritos por IA, e o aviso virou o post mais votado do ano. Em ${mth(L.m,pt)}, <b>${num(L.removed)}%</b> dos comentários foram removidos, contra ${num(B.removed)}% em ${mth(B.m,pt)}. A desconfiança também subiu: comentários que falam em texto de IA ou "slop" foram de ${num(B.suspect)}% para ${num(L.suspect)}%.`:`Hacker News is the forum of the people who build the technology. In March 2026 it banned AI-written comments, and the notice became the most upvoted post of the year. In ${mth(L.m,pt)}, <b>${num(L.removed)}%</b> of comments were removed, against ${num(B.removed)}% in ${mth(B.m,pt)}. Suspicion grew too: comments that mention AI-written text or "slop" went from ${num(B.suspect)}% to ${num(L.suspect)}%.`}</p>
+ <svg viewBox="0 0 ${W} ${Y+18}" style="width:100%;height:auto;display:block" role="img" aria-label="${pt?'Comentários removidos no Hacker News, por mês':'Hacker News comments removed, by month'}">${bars}<text x="0" y="${Y+14}" fill="#8a877f" font-size="11" font-family="monospace">${mth(M[0].m,pt)}</text><text x="${W}" y="${Y+14}" fill="#8a877f" font-size="11" font-family="monospace" text-anchor="end">${mth(L.m,pt)} · ${num(L.removed)}%</text></svg>
+ <p><em>${pt?`Comentários removidos por mês; em laranja, desde a ${a('https://news.ycombinator.com/item?id=47340079','regra')}. A remoção inclui spam e brigas, não só IA. Fonte: cópia pública do Hacker News no ClickHouse.`:`Comments removed per month; in orange, since the ${a('https://news.ycombinator.com/item?id=47340079','rule')}. Removal covers spam and fights, not only AI. Source: public ClickHouse copy of Hacker News.`}</em></p>`}
+ if(h){c.innerHTML=h;buildToc()}}
 function renderSoctx(pt){const c=$('#ctxSo');if(!c||!so)return;const ms=so.months.filter(m=>m.m>='2015-01');const mx=Math.max(...ms.map(m=>m.n));const P=so.peak,L=so.latest,f=n=>Number(n).toLocaleString(pt?'pt-BR':'en-US');
  const W=640,H=120,bw=W/ms.length;const bars=ms.map((m,i)=>`<rect x="${(i*bw).toFixed(2)}" y="${(H-H*m.n/mx).toFixed(1)}" width="${Math.max(.6,bw-.6).toFixed(2)}" height="${Math.max(.5,H*m.n/mx).toFixed(1)}" fill="${m.m>='2022-12'?'#ff5a1f':'#8a877f'}" opacity="${m===L?1:.7}"><title>${m.m}: ${f(m.n)}</title></rect>`).join('');
  const cut=num(100*(1-L.n/P.n));const gpt=ms.findIndex(m=>m.m==='2022-12');
@@ -1125,7 +1143,7 @@ function fillCtx(){const k=$('#ctxKpis');if(!k)return;const pt=lang==='pt';const
  const[n,m]=K5.reduce((a,k)=>{const[x,y]=windowStats(k);return[a[0]+x,a[1]+y]},[0,0]);if(n)out.push([num(100*m/n)+'%',pt?'dos eventos nas 5 redes ao vivo no último minuto vieram de bots (esta página)':'of events across the 5 live networks in the last minute came from bots (this page)']);
  if(af&&af.models.total)out.splice(3,0,[num(100*af.models.built/af.models.total)+'%',pt?'dos modelos de IA novos no Hugging Face na última semana nasceram de outro modelo (IA feita de IA)':'of new AI models on Hugging Face last week were built from another model (AI made from AI)']);
  k.innerHTML=out.map(([v,l])=>`<div><b>${v}</b><small>${l}</small></div>`).join('');
- renderCtctx(pt);renderBrctx(pt);renderFeedctx(pt);renderLabctx(pt);renderXctx(pt);renderAwctx(pt);renderAgctx(pt);renderSoctx(pt);
+ renderCtctx(pt);renderBrctx(pt);renderFeedctx(pt);renderLabctx(pt);renderXctx(pt);renderAwctx(pt);renderAgctx(pt);renderSgctx(pt);renderSoctx(pt);
  const c=$('#ctxRadar');
  if(!b||!b.ai_bots_7d){c.innerHTML=`<p>${pt?'Na semana até 21 de dezembro de 2026, o Googlebot fazia 26,8% dos acessos dos robôs que alimentam IA. Depois vinham ClaudeBot e Bingbot, com 10,7% cada, e GPTBot, com 9,8% (Cloudflare Radar, CC BY-NC 4.0).':'In the week to December 21, 2026, Googlebot made 26.8% of requests from the crawlers that feed AI. ClaudeBot and Bingbot followed with 10.7% each, then GPTBot with 9.8% (Cloudflare Radar, CC BY-NC 4.0).'}</p>`;return}
  let h=pagesHTML(b,pt)+`<p>${pt?'Fatia de cada robô de IA no tráfego de rastreamento de IA, últimos 7 dias:':'Share of each AI crawler in AI crawling traffic, last 7 days:'}</p>`+bars(b.ai_bots_7d.data,v=>num(v)+'%');
@@ -1264,7 +1282,7 @@ function frame(now){
 window.__frame=frame;
 applyLang();renderStats();
 requestAnimationFrame(frame);
-connectWiki();connectSky();pollGh();NR.forEach(connectNostr);pollLemmy();pollHf();loadRead();loadTrend();loadRadar();loadX();loadAg();loadSo();loadAw();loadAf();loadLb();setInterval(loadLb,30*60000);setTimeout(renderTheory,1200);setTimeout(()=>{renderTheory();fitLeft();$('#head').classList.remove('settle')},2500);setTimeout(renderTheory,6000);setInterval(loadRadar,15*60e3);
+connectWiki();connectSky();pollGh();NR.forEach(connectNostr);pollLemmy();pollHf();loadRead();loadTrend();loadRadar();loadX();loadAg();loadSo();loadAw();loadAf();loadLb();loadSg();setInterval(loadLb,30*60000);setInterval(loadSg,60*60000);setTimeout(renderTheory,1200);setTimeout(()=>{renderTheory();fitLeft();$('#head').classList.remove('settle')},2500);setTimeout(renderTheory,6000);setInterval(loadRadar,15*60e3);
 
 /* ---------- popular networks, open networks and the "never empty" rule ---------- */
 function renderNets(){const pt=lang==='pt';
