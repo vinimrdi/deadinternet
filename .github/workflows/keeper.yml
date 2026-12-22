@@ -30,6 +30,7 @@ jobs:
             if [ "$H" = "07" ] && [ "$(date -u +%u)" = "1" ]; then gh workflow run scout.yml -R "$REPO" || true; fi
             if [ "$H" = "05" ]; then gh workflow run aifeed.yml -R "$REPO" || true; fi
             case "$H" in 00|06|12|18) gh workflow run aimedium.yml -R "$REPO" || true;; esac
+            case "$H" in 02|05|08|11|14|17|20|23) gh workflow run ailabs.yml -R "$REPO" || true;; esac
             if [ "$H" = "03" ]; then gh workflow run ghagents.yml -R "$REPO" || true; fi
             if [ "$H" = "04" ]; then gh workflow run stackoverflow.yml -R "$REPO" || true; fi
             case "$H" in 01|07|13|19) gh workflow run pages.yml -R "$REPO" || true;; esac
