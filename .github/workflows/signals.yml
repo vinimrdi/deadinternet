@@ -4,7 +4,7 @@ on:
     - cron: '43 3,9,15,21 * * *'
   workflow_dispatch:
   push:
-    branches: [main, claude/project-thread-h0ef94]
+    branches: [main]
     paths: ['scripts/signals.mjs']
 permissions:
   contents: write
