@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['index.html', 'scripts/pages.mjs', 'scripts/daily.mjs']
+    paths: ['index.html', 'scripts/pages.mjs', 'scripts/daily.mjs', 'data/studies.json', 'data/cases.json']
 permissions:
   contents: write
 concurrency:

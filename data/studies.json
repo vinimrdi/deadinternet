@@ -1,0 +1,78 @@
+{
+ "about": "Published studies shown on the network pages. pangram: share fully written by AI [50 to 250 words, over 250 words]. gptzero: [written by AI, mixed, posts checked]. checked: the day someone last looked for new editions.",
+ "checked": "2026-12-22",
+ "pangram": {
+  "period": "April to June 2026",
+  "shares": {
+   "LinkedIn": [
+    30,
+    41
+   ],
+   "Medium": [
+    28,
+    31
+   ],
+   "X": [
+    9,
+    29
+   ],
+   "Reddit": [
+    3,
+    13
+   ],
+   "Substack": [
+    12,
+    10
+   ]
+  }
+ },
+ "gptzero": {
+  "period": "June to October 2026",
+  "shares": {
+   "LinkedIn": [
+    41.6,
+    5.4,
+    "5.5 million"
+   ],
+   "Medium": [
+    33.2,
+    6,
+    "33,000"
+   ],
+   "Facebook": [
+    24.8,
+    3.4,
+    "4.5 million"
+   ],
+   "Substack": [
+    16.4,
+    4.7,
+    "71,000"
+   ],
+   "X": [
+    13.1,
+    1.5,
+    "2.2 million"
+   ],
+   "Reddit": [
+    4.4,
+    1.3,
+    "5.8 million"
+   ]
+  }
+ },
+ "substack_random": {
+  "period": "July to October 2026",
+  "random": [
+   36.2,
+   34,
+   38.4
+  ],
+  "most_subscribed": 15.5,
+  "bestsellers": [
+   10.3,
+   7.1,
+   13.5
+  ]
+ }
+}
