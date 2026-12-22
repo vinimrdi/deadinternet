@@ -46,6 +46,11 @@ const fresh = (iso, h) => iso && (now - Date.parse(iso)) < h * 3600e3;
     const pc = gh.latest.pc;
     LIVE.gh = { k: 'num', pre0: 'GITHUB · YESTERDAY', v: +pc.toFixed(1), dec: 1, text: 'of new pull requests were opened by AI coding agents.', src: `${fmt(gh.latest.total)} PULL REQUESTS · A FLOOR`, cap: `GitHub: ${pc.toFixed(1)}% of yesterday's ${fmt(gh.latest.total)} new pull requests came from AI coding agents. A year ago: ${gh.yearAgo ? gh.yearAgo.pc.toFixed(1) : '?'}%.` };
   }
+  const st = read('signals.json')?.steam;
+  if (st?.latest && fresh(st.read, 96) && st.latest.n >= 200) {
+    const L = st.latest;
+    LIVE.steam = { k: 'num', pre0: 'STEAM · LAST 7 DAYS', v: +L.pc.toFixed(1), dec: 1, text: 'of new games say on their store page that they use AI.', src: `${fmt(L.n)} STORE PAGES · OUR DAILY CHECK`, cap: `Steam: ${L.pc.toFixed(1)}% of the games released in the last 7 days say on their store page that they use AI content (we read ${fmt(L.n)} of ${fmt(L.of)} pages).` };
+  }
   const so = read('stackoverflow.json');
   if (so) LIVE.so = so;
 }
@@ -72,7 +77,7 @@ function timeline(cards, dur) { // spreads cards; first starts at -1 so frame 0 
 
 /* ---------- Daily check: rotates platforms and live numbers by day ---------- */
 function daily() {
-  const live = ['x', 'news', 'hf', 'gh'].filter(k => LIVE[k]).map(k => LIVE[k]);
+  const live = ['x', 'news', 'hf', 'gh', 'steam'].filter(k => LIVE[k]).map(k => LIVE[k]);
   const p1 = PLAT[(N - 1) % PLAT.length], p2 = PLAT[(N + 1) % PLAT.length];
   const l1 = live.length ? live[(N - 1) % live.length] : PLAT[(N) % PLAT.length];
   const l2 = live.length > 1 ? live[N % live.length] : PLAT[(N + 2) % PLAT.length];
@@ -85,7 +90,7 @@ function daily() {
   return { name: 'daily', dur: 25, marks: [4.5, 8.5, 12.5, 16.5, 21], cfg: { dur: 25, tag: `DAILY CHECK · DAY ${N}`, title: 'Is the internet _dead_ right now?', titleSize: 80, chips: CHIPS, pOff: N % 9, cards }, caption };
 }
 
-/* ---------- Dead Internet Files: one proof per episode, 12 in rotation ---------- */
+/* ---------- Dead Internet Files: one proof per episode, 13 in rotation ---------- */
 const CLOSE = { k: 'text', text: 'Is your feed still _alive?_', src: URL_TXT, size: 84 };
 const LEARN = { k: 'text', text: 'And the next AI models are trained on posts like these. *AI is learning from AI.*', size: 60 };
 const SAME = { k: 'text', text: 'Instagram, YouTube, TikTok, X: _same story, different feed._', size: 60 };
@@ -101,6 +106,12 @@ function files() {
       { k: 'text', text: 'Kapwing also opened a _brand-new_ YouTube account and watched what it was fed.', size: 58 },
       { k: 'num', pre0: 'NEW ACCOUNT', v: 21, text: 'of the first 500 Shorts were AI-made.', src: 'KAPWING · NEW-ACCOUNT FEED TEST' }, LEARN, SAME, CLOSE],
       cap: 'Kapwing found 278 YouTube channels that post nothing but AI-made videos. Together they earn an estimated $117 million a year.\n\nThen they opened a brand-new account: one in five of the first 500 Shorts it was shown was AI-made.', tags: '#youtube' },
+    { title: LIVE.steam ? `*${Math.round(LIVE.steam.v)}%* of new Steam games say they use AI.` : '*More than half* of new Steam games say they use AI.', cards: [
+      LIVE.steam ? { ...LIVE.steam } : { k: 'num', pre0: 'STEAM · NOV 2026', v: 53, text: 'of new games say on their store page that they use AI.', src: 'STEAMDB, VIA GAMESCHART' },
+      { k: 'bars', text: 'New games that declare AI', rows: [['Nov 2026', 53], ['Nov 2025', 24], ['Jan 2024', 2]], src: 'STEAMDB, VIA GAMESCHART · FULL MONTHS' },
+      { k: 'text', text: 'No AI detector here. _The studios say it themselves._', size: 64 },
+      { k: 'text', text: 'It doesn’t mean AI made the whole game. _It means AI is in it._', size: 60 }, SAME, CLOSE],
+      cap: (LIVE.steam ? LIVE.steam.cap + '\n\n' : '') + 'In November 2025 it was 24% of new games. In January 2024, about 2% (SteamDB, via GamesChart).\n\nNo detector involved: the studios declare it themselves. It does not mean AI made the whole game.', tags: '#steam #gaming' },
     { title: 'A new TikTok account got *59%* AI videos.', cards: [
       { k: 'num', pre0: 'TIKTOK · NEW ACCOUNT', v: 59, text: 'of the first 500 videos it was shown were AI-made.', src: 'KAPWING · MAY 2026' },
       { k: 'text', text: 'That’s _294 of 500 videos,_ before the app knew anything about the person.', size: 60 },
