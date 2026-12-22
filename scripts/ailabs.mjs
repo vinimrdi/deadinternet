@@ -19,12 +19,12 @@ export const SOURCES = [
   { co: 'Google DeepMind', rss: 'https://deepmind.google/blog/rss.xml', hosts: ['deepmind.google', 'blog.google'] },
   { co: 'Google', rss: 'https://blog.google/innovation-and-ai/technology/ai/rss/', hosts: ['blog.google'] },
   { co: 'Meta', rss: 'https://about.fb.com/news/feed/', hosts: ['about.fb.com'] },
+  { co: 'Meta AI', list: 'https://ai.meta.com/blog/', path: /^\/blog\/[^/]+\/$/, hosts: ['ai.meta.com'] },
   { co: 'Microsoft', rss: 'https://blogs.microsoft.com/feed/', hosts: ['blogs.microsoft.com'] },
-  { co: 'xAI', map: 'https://x.ai/sitemap.xml', path: /^\/(news|blog)\/[^/]+$/, hosts: ['x.ai'] },
+  { co: 'xAI', map: 'https://spacexsi.com/sitemap.xml', path: /^\/news\/[^/]+$/, hosts: ['spacexsi.com'] },
   { co: 'Mistral', rss: 'https://mistral.ai/news/rss', hosts: ['mistral.ai'] },
   { co: 'NVIDIA', rss: 'https://blogs.nvidia.com/feed/', hosts: ['blogs.nvidia.com'] },
   { co: 'Hugging Face', rss: 'https://huggingface.co/blog/feed.xml', hosts: ['huggingface.co'] },
-  { co: 'GitHub', rss: 'https://github.blog/feed/', hosts: ['github.blog'] },
 ];
 
 /* ---------- what counts ----------
@@ -33,16 +33,25 @@ const TOPICS = [
   ['label', /watermark|synthid|c2pa|content credentials|provenance|(detect|identif|label|verif)\w*[^.]{0,40}\b(ai|synthetic|machine)[- ](generated|made|written|content|images?|videos?|media)/i],
   ['abuse', /deepfake|influence operation|disinformation|misinformation|impersonat|\bscams?\b|\bspam\b|fake (accounts?|profiles?|reviews?|personas?)|(malicious|deceptive|covert)[^.]{0,40}\b(use|uses|operation|campaign|recruitment|accounts?|networks?|activity)\b|bot (networks?|farms?)|(counter|detect|disrupt|combat|prevent)\w* (the )?(misuse|malicious uses?)\b/i],
   ['content', /\b(ai|machine|synthetically)[- ](generated|written|made)\b(?! code)|synthetic (media|content|images|videos)|ai slop|dead internet/i],
-  ['crawl', /crawler|crawling|web scrap|robots\.txt|\bpublishers?\b|opt[- ]?out|agentic web|open web|(agents?)[^.]{0,30}\b(brows|surf|visit)\w*[^.]{0,20}\b(web|internet|sites?)/i],
+  ['crawl', /crawler|crawling|web scrap|robots\.txt|opt[- ]?out|agentic web|open web|(agents?)[^.]{0,30}\b(brows|surf|visit)\w*[^.]{0,20}\b(web|internet|sites?)/i],
   ['train', /synthetic data|model collapse|distillation attack|\bdistilling\b|trained on (its|their) own/i],
-  ['usage', /\b\d[\d.,]*\s*(million|billion|m|b)\b[^.]{0,40}\b(weekly|monthly|daily|active)\b[^.]{0,20}\b(users|people|developers|messages|images|videos)\b|\b(million|billion) (users|people|images|videos|messages|prompts)\b/i],
+  ['usage', /\b\d[\d.,]*\s*(million|billion|m|b)\b[^.]{0,40}\b(weekly|monthly|daily|active)\b[^.]{0,20}\b(users|people|developers|messages|images|videos)\b|\b(million|billion) (users|images|videos)\b/i],
 ];
 // Sentences worth quoting: on the post's own topic, with a figure and a word that belongs to the subject.
 // When there is none, the company's own summary of the post is used instead.
 const FIGURE = /\b\d[\d.,]*\s*(%|percent|per cent|million|billion|trillion)|\b\d{1,3}(,\d{3})+\b/i;
 const SUBJECT = /\b(ai|bots?|accounts?|users|people|images?|videos?|posts?|content|messages|conversations|crawl\w*|websites?|web pages|watermark\w*|deepfakes?|scams?|traffic|synthetic|chatgpt|claude|gemini|copilot|grok|agents?)\b/i;
 
-export const topicOf = (title, sum) => (TOPICS.find(([, r]) => r.test(title)) || TOPICS.find(([, r]) => r.test(sum)) || [])[0] || null;
+// Scams and fakes count only when AI or bots are part of the story, and watermarks only when they mark text or media.
+const AI = /\bAI\b|\bbots?\b|chatgpt|openai|claude|gemini|grok|copilot|deepfake|fake (accounts?|profiles?|personas?)/i;
+const OFF = /\bproteins?\b|theorem|millennium prize/i;
+// "How Acme uses X" and the like are customer stories, not news about the web.
+const CUSTOMER = /^how (?!ai\b|claude|chatgpt|people)[\w .&’'-]+? (uses?|is using|are using|combines|builds?|built|scales?|turns?)\b|\bunlocks\b|\bcustomer stor/i;
+export function topicOf(title, sum) {
+  if (OFF.test(title + ' ' + sum) || CUSTOMER.test(title)) return null;
+  const t = (TOPICS.find(([, r]) => r.test(title)) || TOPICS.find(([, r]) => r.test(sum)) || [])[0];
+  return t && (t !== 'abuse' || AI.test(title + ' ' + sum)) ? t : null;
+}
 
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', rsquo: '’', lsquo: '‘', ldquo: '“', rdquo: '”', mdash: '—', ndash: '–', hellip: '…' };
 const dec = s => s.replace(/&(#x?[0-9a-f]+|\w+);/gi, (m, e) => {
@@ -56,10 +65,10 @@ export function quote(html, topic, sum) {
   const own = TOPICS.find(t => t[0] === topic)[1];
   const paras = [...html.matchAll(/<(p|li)\b[^>]*>([\s\S]*?)<\/\1>/gi)].map(m => strip(m[2]));
   let best = null, top = 0;
-  paras.forEach((p, i) => {
+  paras.slice(0, 25).forEach((p, i) => { // the point of a post is near its top
     for (const s of p.split(/(?<=[.!?][”"’)]?)\s+(?=[“"A-Z0-9])/)) {
       if (s.length < 50 || s.length > 260 || !/^[“"A-Z0-9]/.test(s) || !/[.!?][”"’)]?$/.test(s) || !own.test(s) || !FIGURE.test(s) || !SUBJECT.test(s)) continue;
-      if (/^(this|these|that|those|it|they|he|she|but|however|and|so)\b/i.test(s) || /©|cookie|subscribe|sign up/i.test(s)) continue; // needs its neighbours to make sense
+      if (/^(this|these|that|those|it|they|he|she|but|however|and|so)\b/i.test(s) || /©|cookie|subscribe|sign up|\((left|right)\)|^(figure|table|detection vs)/i.test(s)) continue; // needs its neighbours to make sense
       const score = 1 + (/%|percent|million|billion/.test(s) ? 1 : 0) - i / 1000;
       if (score > top) { top = score; best = s; }
     }
@@ -97,18 +106,20 @@ async function fromRss(s, have) {
 }
 
 async function fromMap(s, have, seen) {
-  const x = await get(s.map);
-  const all = [...x.matchAll(/<url>([\s\S]*?)<\/url>/gi)].map(m => ({ url: okUrl(strip(tag(m[1], 'loc')), s), mod: strip(tag(m[1], 'lastmod')) }))
+  const x = await get(s.map || s.list);
+  // A blog index has no dates; the article page does.
+  const all = s.list ? [...new Set([...x.matchAll(/href="([^"]+)"/g)].map(m => okUrl(m[1], s)))].filter(u => u && s.path.test(new URL(u).pathname)).map(url => ({ url }))
+    : [...x.matchAll(/<url>([\s\S]*?)<\/url>/gi)].map(m => ({ url: okUrl(strip(tag(m[1], 'loc')), s), mod: strip(tag(m[1], 'lastmod')) }))
     .filter(e => e.url && s.path.test(new URL(e.url).pathname) && (!e.mod || Date.parse(e.mod) > SINCE)).sort((a, b) => b.mod.localeCompare(a.mod));
-  if (!all.length) throw new Error('sitemap has no posts');
+  if (!all.length) throw new Error('index has no posts');
   const out = [];
   const todo = all.map(e => e.url).filter(u => !have.has(u) && !seen.has(u)).slice(0, PAGES);
   for (let k = 0; k < todo.length && Date.now() < HARD_STOP; k += 5) await Promise.all(todo.slice(k, k + 5).map(async url => {
     const h = await get(url).catch(() => null);
     if (!h) return; // tried again next time
     seen.add(url);
-    const d = iso((h.match(/publishedOn\\?":\\?"([^"\\]+)/) || [])[1] || meta(h, 'article:published_time') || (h.match(/"datePublished":\s*"([^"]+)/) || [])[1] || '');
-    const title = strip((h.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || ['', ''])[1]).replace(/\s+[\\|]\s+(Anthropic|xAI).*$/, '');
+    const d = iso((h.match(/publishedOn\\?":\\?"([^"\\]+)/) || [])[1] || meta(h, 'article:published_time') || (h.match(/"datePublished":\s*"([^"]+)/) || [])[1] || (strip(h).match(/\b(January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, 20\d\d\b/) || [])[0] || '');
+    const title = strip((h.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || ['', ''])[1]).replace(/\s+[\\|]\s+(Anthropic|xAI|SpaceXAI|Meta AI).*$/, '');
     const sum = meta(h, 'description'), topic = d && title && topicOf(title, sum);
     if (topic) out.push({ co: s.co, d, title, url, topic, q: quote(h, topic, sum) });
   }));
@@ -124,11 +135,11 @@ async function main() {
     try {
       const r = s.rss ? await fromRss(s, have) : await fromMap(s, have, seen);
       for (const i of r.items) if (!items.some(o => o.url === i.url || (o.title === i.title && o.d === i.d))) items.push(i);
-      sources[s.co] = { url: s.rss || s.map, ok: true, last_ok: now, posts_read: r.read };
+      sources[s.co] = { url: s.rss || s.map || s.list, ok: true, last_ok: now, posts_read: r.read };
       ok++;
       log(s.co, 'read', r.read, 'kept', r.items.length);
     } catch (e) {
-      sources[s.co] = { url: s.rss || s.map, ...old.sources[s.co], ok: false, error: e.message.slice(0, 120) };
+      sources[s.co] = { url: s.rss || s.map || s.list, ...old.sources[s.co], ok: false, error: e.message.slice(0, 120) };
       log(s.co, 'failed:', e.message);
     }
   }));
