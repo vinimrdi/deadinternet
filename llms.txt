@@ -7,6 +7,8 @@ The live headline is a lower bound: the equal-weight mean of the bot share acros
 ## Pages
 - [Live observatory](https://deadinternettheory.live/): the live 3D network, the theory explained and its claims checked.
 - [How much of the internet is AI-generated?](https://deadinternettheory.live/how-much-of-the-internet-is-ai/): studies side by side, plus our own daily samples.
+- How much is AI on [LinkedIn](https://deadinternettheory.live/how-much-of-linkedin-is-ai/), [Reddit](https://deadinternettheory.live/how-much-of-reddit-is-ai/), [X](https://deadinternettheory.live/how-much-of-x-is-ai/), [Medium](https://deadinternettheory.live/how-much-of-medium-is-ai/) and [Substack](https://deadinternettheory.live/how-much-of-substack-is-ai/): each study, its sample and its limits.
+- [Dead internet theory examples](https://deadinternettheory.live/dead-internet-theory-examples/): ten documented cases, with sources.
 - [What percentage of internet traffic is bots?](https://deadinternettheory.live/bot-traffic/): why Imperva, Cloudflare and Fastly differ.
 - [Open data and badges](https://deadinternettheory.live/data/): latest values, downloads, method, how to cite.
 - [Português](https://deadinternettheory.live/pt/): the observatory in Brazilian Portuguese.
@@ -20,6 +22,7 @@ The live headline is a lower bound: the equal-weight mean of the bot share acros
 - [New Stack Overflow questions per month](https://deadinternettheory.live/data/stackoverflow.json)
 - [Hourly bot share, five open networks](https://deadinternettheory.live/data/history.json)
 - [Cloudflare Radar snapshot, CC BY-NC 4.0](https://deadinternettheory.live/data/radar.json): bot share of web page requests (HTML) and, separately, of all HTTP requests
+- [One line per day, kept for good](https://deadinternettheory.live/data/daily.json)
 
 ## Source
 - Code: https://github.com/vinimrdi/deadinternet

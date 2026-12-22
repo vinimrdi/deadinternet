@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['index.html', 'scripts/pages.mjs']
+    paths: ['index.html', 'scripts/pages.mjs', 'scripts/daily.mjs']
 permissions:
   contents: write
 concurrency:
@@ -22,12 +22,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Daily archive
+        run: node scripts/daily.mjs || true
       - name: Build
         run: node scripts/pages.mjs
       - name: Commit
         id: commit
         run: |
-          git add pt how-much-of-the-internet-is-ai bot-traffic data/index.html data/pages.json badge sitemap.xml
+          git add pt how-much-of-* dead-internet-theory-examples bot-traffic data/daily.json data/index.html data/pages.json badge sitemap.xml
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git config user.name "pulse-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

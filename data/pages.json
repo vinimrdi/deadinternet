@@ -1,22 +1,46 @@
 {
  "/": {
-  "hash": "a272ec1dd152020a",
+  "hash": "7a52a2bd7c5543b2",
   "lastmod": "2026-12-22"
  },
  "/pt/": {
-  "hash": "6dd797f00d9af22a",
+  "hash": "9f49a4c7ea8e3abf",
   "lastmod": "2026-12-22"
  },
  "/how-much-of-the-internet-is-ai/": {
-  "hash": "31600015300251b9",
+  "hash": "95c13bfe31c73ef2",
+  "lastmod": "2026-12-22"
+ },
+ "/how-much-of-linkedin-is-ai/": {
+  "hash": "a6943ed5e4f0b27f",
+  "lastmod": "2026-12-22"
+ },
+ "/how-much-of-reddit-is-ai/": {
+  "hash": "2cbf6fe10c910074",
+  "lastmod": "2026-12-22"
+ },
+ "/how-much-of-x-is-ai/": {
+  "hash": "2cfb1b5eca952b93",
+  "lastmod": "2026-12-22"
+ },
+ "/how-much-of-medium-is-ai/": {
+  "hash": "9687fae0be757f6a",
+  "lastmod": "2026-12-22"
+ },
+ "/how-much-of-substack-is-ai/": {
+  "hash": "81844bcc17af3366",
+  "lastmod": "2026-12-22"
+ },
+ "/dead-internet-theory-examples/": {
+  "hash": "40689313e8a3f2ab",
   "lastmod": "2026-12-22"
  },
  "/bot-traffic/": {
-  "hash": "becbf06ea147718e",
+  "hash": "c1a3dd241960b6c2",
   "lastmod": "2026-12-22"
  },
  "/data/": {
-  "hash": "0a648a36382e9537",
+  "hash": "9ea85354cfb5e20f",
   "lastmod": "2026-12-22"
  }
 }
