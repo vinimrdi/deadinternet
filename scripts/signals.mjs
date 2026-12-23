@@ -25,6 +25,15 @@ async function get(url, opt = {}) {
     await sleep(20000 * (a + 1));
   }
 }
+// One base for every Steam figure: pages read, out of the releases listed now. Anything else is not a reading.
+const steamOk = r => !!r && r.n >= 200 && r.n <= r.of && r.pc >= 0 && r.pc <= 100 && (r.yes == null || r.yes <= r.n);
+// Readings stored before this check existed: a broken one gives way to the last good day.
+if (db.steam) {
+  const days = (db.steam.days || []).filter(steamOk);
+  const latest = steamOk(db.steam.latest) ? db.steam.latest : days.at(-1);
+  if (latest !== db.steam.latest) console.log(`::warning::steam: dropped an impossible reading, ${JSON.stringify(db.steam.latest)}`);
+  db.steam = latest ? {...db.steam, latest, days, read: latest === db.steam.latest ? db.steam.read : latest.d + 'T12:00:00Z'} : {pool: db.steam.pool};
+}
 const keepDay = (days = [], row) => [...days.filter(d => d.d !== row.d), row].sort((a, b) => a.d < b.d ? -1 : 1);
 
 async function podcasts(old) {
@@ -71,10 +80,12 @@ async function steam(old) {
     } catch (e) { bad++; if (bad > 40) throw e; }
     await sleep(900);
   }
-  const all = Object.values(pool), n = all.length, yes = all.filter(v => v[1]).length;
+  // Sample = listed in this week's search AND read. A page read days ago whose game left the listing does not count.
+  const all = [...found.keys()].filter(id => pool[id]), n = all.length, yes = all.filter(id => pool[id][1]).length;
   console.log(`steam: ${found.size} releases in 7 days, ${n} read, ${bad} unreadable`);
   if (n < 200) throw new Error('sample too small');
-  const row = {d: today, n, of: found.size, pc: r2(100 * yes / n)};
+  const row = {d: today, yes, n, of: found.size, pc: r2(100 * yes / n)};
+  if (!steamOk(row)) throw new Error('inconsistent counts ' + JSON.stringify(row));
   return {read: new Date().toISOString(), latest: row, days: keepDay(old?.days, row), pool};
 }
 
@@ -96,7 +107,7 @@ for (const [k, f] of Object.entries({podcasts, hn, steam})) {
 }
 if (!good) process.exit(1);
 writeFileSync(OUT, JSON.stringify({
-  about: 'podcasts: new shows in 24 hours sorted by the Podcast Index with keyword rules, categories overlap. steam: games released in the last 7 days whose store page says they use AI content, as declared by the developer; n pages read of the releases listed. hn: Hacker News comments per month, removed by moderators or flags, and comments with words that suspect AI. None of them is an AI-text detector.',
+  about: 'podcasts: new shows in 24 hours sorted by the Podcast Index with keyword rules, categories overlap. steam: games released in the last 7 days whose store page says they use AI content, as declared by the developer; yes games that declare it, n pages read, of releases listed in the same 7 days. hn: Hacker News comments per month, removed by moderators or flags, and comments with words that suspect AI. None of them is an AI-text detector.',
   sources: {podcasts: 'https://public.podcastindex.org/24hourFeedReport.html', steam: 'https://store.steampowered.com', hn: 'https://news.ycombinator.com, public ClickHouse copy'},
-  generated: new Date().toISOString(), podcasts: db.podcasts, hn: db.hn, steam: db.steam
+  generated: new Date().toISOString(), podcasts: db.podcasts, hn: db.hn, steam: db.steam?.latest ? db.steam : undefined
 }));
