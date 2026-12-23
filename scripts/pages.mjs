@@ -21,6 +21,7 @@ if (process.argv.includes('--indexnow')) {
 const read = f => JSON.parse(fs.readFileSync(`data/${f}.json`, 'utf8'));
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pc = v => { const n = Number(v); if (v == null || !Number.isFinite(n) || n < 0 || n > 100) throw new Error('bad share: ' + v); return n.toFixed(1).replace(/\.0$/, ''); };
+const low = v => Number(v) < .05 ? 'under 0.1%' : pc(v) + '%'; // a share that would print as 0%
 const int = v => { const n = Number(v); if (v == null || !Number.isFinite(n) || n < 0) throw new Error('bad count: ' + v); return Math.round(n).toLocaleString('en-US'); };
 const day = d => { const t = new Date(String(d).slice(0, 10) + 'T12:00:00Z'); if (isNaN(t)) throw new Error('bad date: ' + d); return t.toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }); };
 const month = m => new Date(m + '-15T12:00:00Z').toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
@@ -187,7 +188,7 @@ function netPage(k) {
   if (k !== 'Substack' && Math.round(ai) !== Number(v)) throw new Error(`${k}: headline ${v} does not match GPTZero ${ai}`);
   let updated = ST.checked, M, X;
   const rows = [
-    [`Posts seen by GPTZero users`, pc(ai) + '%', `${n} posts, ${ST.gptzero.period}`, a(GPZ, 'GPTZero')],
+    [`Posts seen by GPTZero users (published estimate)`, pc(ai) + '%', `${n} posts, ${ST.gptzero.period}`, a(GPZ, 'GPTZero')],
     ['Posts over 250 words', long + '%', ST.pangram.period, a(PAN, 'Pangram, via The Decoder')],
     ['Posts of 50 to 250 words', short + '%', 'Same study', a(PAN, 'Pangram, via The Decoder')],
   ];
@@ -214,8 +215,8 @@ function netPage(k) {
     },
   }[k];
   if (k === 'X') { X = read('xnotes'); updated = newest(X.generated, updated); rows.push(['Community Notes that say a post is AI-made', pc(X.last30.pc) + '%', `${int(X.last30.n)} notes, last 30 days`, a('/data/xnotes.json', 'Our count')]); }
-  if (k === 'Medium') { M = read('aimedium').latest; updated = newest(M.date, updated); rows.push(['New posts in public tag feeds', pc(M.est) + '%', `${int(M.n)} posts, ${day(M.date)}`, a('/data/aimedium.json', 'Our sample')]); }
-  if (k === 'Substack') rows.unshift(['Free posts drawn at random', pc(SR.random[0]) + '%', `${SR.period}, range ${pc(SR.random[1])} to ${pc(SR.random[2])}%`, a(SUB, 'atineoSE, open method')], ['Free posts from bestsellers', pc(SR.bestsellers[0]) + '%', `Same study, range ${pc(SR.bestsellers[1])} to ${pc(SR.bestsellers[2])}%`, a(SUB, 'atineoSE, open method')]);
+  if (k === 'Medium') { M = read('aimedium').latest; updated = newest(M.date, updated); rows.push(['New posts in public tag feeds (our own sample)', pc(M.est) + '%', `${int(M.n)} posts over ${int(M.window_days)} days, open detector, ${day(M.date)}`, a('/data/aimedium.json', 'Our sample')]); }
+  if (k === 'Substack') rows.unshift(['Free posts drawn at random, AI-assisted text included (published estimate)', pc(SR.random[0]) + '%', `${SR.period}, range ${pc(SR.random[1])} to ${pc(SR.random[2])}%`, a(SUB, 'atineoSE, open method')], ['Free posts from bestsellers', pc(SR.bestsellers[0]) + '%', `Same study, range ${pc(SR.bestsellers[1])} to ${pc(SR.bestsellers[2])}%`, a(SUB, 'atineoSE, open method')]);
   const get = f => typeof f === 'function' ? f() : f;
   return page({
     url: netUrl(k), h1: `How much of ${at} is AI-generated?`,
@@ -319,15 +320,16 @@ function live24() {
 function dataPage() {
   const N = read('aiweb'), M = read('aimedium'), G = read('ghagents'), X = read('xnotes'), S = read('stackoverflow'), F = read('aifeed'), R = read('radar'), L = live24();
   const Q = fs.existsSync('data/signals.json') ? read('signals') : {};
+  const SL = Q.steam && [Q.steam.latest, ...(Q.steam.days || []).slice().reverse()].find(r => r && r.n >= 200 && r.n <= r.of);
   const files = [
     ['Bot share, five open networks', `At least ${pc(L.v)}%`, `${L.n} samples in the 24 hours to ${day(L.t)}`, 'history'],
     ['AI-written news articles', `${pc(N.latest.est)}%`, `Daily sample, ${day(N.latest.date)}`, 'aiweb'],
-    ['AI-written Medium posts', `${pc(M.latest.est)}%`, `7-day pool, ${day(M.latest.date)}`, 'aimedium'],
+    ['AI-written Medium posts, our own sample', `${pc(M.latest.est)}%`, `${int(M.latest.n)} posts in 7 days, open detector, ${day(M.latest.date)}`, 'aimedium'],
     ['GitHub pull requests by AI agents', `${pc(G.latest.pc)}%`, `Lower bound, ${day(G.latest.d)}`, 'ghagents'],
     ['X Community Notes that flag AI', `${pc(X.last30.pc)}%`, 'Last 30 days', 'xnotes'],
     ['AI models built from another model', `${pc(100 * F.models.built / F.models.total)}%`, 'New on Hugging Face, last 7 days', 'aifeed'],
     ['New Stack Overflow questions', int(S.latest.n), `${month(S.latest.m)}, from a peak of ${int(S.peak.n)} in ${month(S.peak.m)}`, 'stackoverflow'],
-    ...(Q.steam ? [['New Steam games that declare AI content', `${pc(Q.steam.latest.pc)}%`, `Released in the 7 days to ${day(Q.steam.latest.d)}`, 'signals']] : []),
+    ...(SL ? [['New Steam games that declare AI content', `${pc(SL.pc)}%`, `${int(SL.n)} store pages read, of ${int(SL.of)} games released in the 7 days to ${day(SL.d)}`, 'signals']] : []),
     ...(Q.podcasts ? [['New podcasts flagged as spam, AI or promotion', `${pc(Q.podcasts.latest.flagged)}%`, `24 hours to ${day(Q.podcasts.latest.d)}. Podcast Index`, 'signals']] : []),
     ...(Q.hn ? [['Hacker News comments removed', `${pc(Q.hn.latest.removed)}%`, month(Q.hn.latest.m), 'signals']] : []),
     ...(R.blocks.pages_world_1d ? [['Web page requests from bots', `${pc(R.blocks.pages_world_1d.data.bot)}%`, 'HTML only, last 24 hours. Cloudflare Radar, CC BY-NC 4.0', 'radar']] : []),
@@ -351,7 +353,7 @@ function dataPage() {
 ${table('Newest value in each file', ['What it tracks', 'Now', 'Period', 'File'], files.map(f => [f[0], f[1], f[2], a(`/data/${f[3]}.json`, f[3] + '.json')]))}
 <p>One line per day, kept for good, is in ${a('/data/daily.json', 'daily.json')}.</p>
 <h2>AI agents are writing more public code</h2>
-<figure>${columns(gh, 'Share of new GitHub pull requests opened by AI coding agents, by month', v => pc(v) + '%')}
+<figure>${columns(gh, 'Share of new GitHub pull requests opened by AI coding agents, by month', low)}
 <figcaption>Share of new public GitHub pull requests opened by AI agents. One sampled day per month, and the latest day. ${a('/data/ghagents.json', 'All values')}.</figcaption></figure>
 <h2>People ask fewer questions in public</h2>
 <figure>${columns(so, 'New Stack Overflow questions per month', int)}

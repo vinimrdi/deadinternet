@@ -47,9 +47,9 @@ const fresh = (iso, h) => iso && (now - Date.parse(iso)) < h * 3600e3;
     LIVE.gh = { k: 'num', pre0: 'GITHUB · YESTERDAY', v: +pc.toFixed(1), dec: 1, text: 'of new pull requests were opened by AI coding agents.', src: `${fmt(gh.latest.total)} PULL REQUESTS · A FLOOR`, cap: `GitHub: ${pc.toFixed(1)}% of yesterday's ${fmt(gh.latest.total)} new pull requests came from AI coding agents. A year ago: ${gh.yearAgo ? gh.yearAgo.pc.toFixed(1) : '?'}%.` };
   }
   const st = read('signals.json')?.steam;
-  if (st?.latest && fresh(st.read, 96) && st.latest.n >= 200) {
-    const L = st.latest;
-    LIVE.steam = { k: 'num', pre0: 'STEAM · LAST 7 DAYS', v: +L.pc.toFixed(1), dec: 1, text: 'of new games say on their store page that they use AI.', src: `${fmt(L.n)} STORE PAGES · OUR DAILY CHECK`, cap: `Steam: ${L.pc.toFixed(1)}% of the games released in the last 7 days say on their store page that they use AI content (we read ${fmt(L.n)} of ${fmt(L.of)} pages).` };
+  const L = [st?.latest, ...(st?.days || []).slice().reverse()].find(r => r && r.n >= 200 && r.n <= r.of);
+  if (L && fresh(L.d + 'T12:00:00Z', 96)) {
+    LIVE.steam = { k: 'num', pre0: 'STEAM · LAST 7 DAYS', v: +L.pc.toFixed(1), dec: 1, text: 'of new games say on their store page that they use AI.', src: `${fmt(L.n)} STORE PAGES · OUR DAILY CHECK`, cap: `Steam: ${L.pc.toFixed(1)}% of the games released in the 7 days to ${L.d} say on their store page that they use AI content (we read ${fmt(L.n)} of ${fmt(L.of)} pages).` };
   }
   const so = read('stackoverflow.json');
   if (so) LIVE.so = so;
