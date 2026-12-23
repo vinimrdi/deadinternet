@@ -228,22 +228,24 @@ button:active{transform:scale(.97)}
 #ghAg{display:block;font-style:normal;color:#ff5a1f;opacity:.85;margin-top:2px}#h-x span{display:block;white-space:normal;width:190px;line-height:1.4}#h-x{text-shadow:0 0 4px #060709,0 0 8px #060709}#h-ai b{color:var(--ink)}#h-br b{color:var(--ink)}#h-br{text-shadow:0 0 4px #060709,0 0 8px #060709}#h-br span{display:block;letter-spacing:0;font-size:9.5px;margin-top:2px;white-space:normal;width:170px;line-height:1.4}.brl{color:var(--ink)}.brl em{font-style:normal;color:#ff8a5c;margin-left:6px}.brl.z{opacity:.45}.brt{width:100%;border-collapse:collapse;font:400 11.5px var(--mono);min-width:640px}.brt th,.brt td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}.brt th:first-child,.brt td:first-child{text-align:left}.brt th{color:var(--mute);font-weight:400;font-size:10px;vertical-align:bottom}.brt td b{color:#ff8a5c;font-weight:400}.brw{overflow-x:auto;margin:10px 0 6px}.fl{padding-left:18px}.fl li{margin:6px 0}#h-ai{text-shadow:0 0 4px #060709,0 0 8px #060709}
 a{color:#ff8a5c;text-decoration-color:rgba(255,138,92,.35);text-underline-offset:2px}a:hover{color:#ffb08f}#method .ctt td:nth-child(3),#method .ctt th:nth-child(3){text-align:left;white-space:normal}#h-ct b{color:#ff5a1f}#h-ct{text-shadow:0 0 4px #060709,0 0 8px #060709}#h-ct span{display:block;letter-spacing:0;font-size:9.5px;margin-top:2px;white-space:nowrap;color:var(--mute)}.ctl em{color:#ff5a1f;font-style:normal;margin-left:5px}.ctl small{display:block;color:var(--mute);font-size:8.5px;letter-spacing:0}
 @media (max-width:900px){#brl,#h-br,#ctl,#h-ct{display:none!important}.crl small{display:none}.crl:nth-child(n+3){display:none}.crl{font-size:9.5px}#s-ai{display:none}}
-@media (prefers-reduced-motion:reduce){#clock .rec b{animation:none}#tick li{animation:none}.bar b{transition:none}}
+@media (prefers-reduced-motion:reduce){#clock .rec b{animation:none}#tick li{animation:none}.bar b,.hub,.crl,#head *{transition:none!important}}
 
 .hub b,.crl,#ctl .ctl,#brl .brl{font:400 11px var(--mono);letter-spacing:0}#crl .crl,#ctl .ctl,#brl .brl{color:var(--ink)}#crl .crl em,#ctl .ctl em,#brl .brl em{font:inherit;color:#ff8a5c;margin-left:6px}
 #src{width:212px!important}.nk,.ok{font:400 10.5px var(--mono);color:var(--mute);padding-bottom:7px}.ok{margin-top:16px}
 .nets .g,.opn{border-top:1px solid var(--line);padding-top:4px}
 .nr{display:grid;grid-template-columns:72px 42px 1fr;align-items:baseline;gap:0 8px;padding:4px 0;min-height:28px;box-sizing:border-box}.nr,.opn .s{cursor:help}.nr:focus-visible,.opn .s:focus-visible{outline:1px solid var(--ember);outline-offset:2px}
-.nr .a,.opn .s .nm{font:400 12px/20px var(--mono);color:var(--ink)}.nr .b,.opn .s .pc{font:300 17px/20px var(--serif);color:var(--ink);letter-spacing:-.01em;text-align:right;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap;margin:0}.nr .b i,.opn .s .pc i,.opn .s .pc::after{font:300 12px/1 var(--serif);color:var(--mute);margin-left:1px;letter-spacing:0}
+.nr .a,.opn .s .nm{font:400 12px/20px var(--mono);color:var(--ink)}.nr .b,.opn .s .pc{font:300 17px/20px var(--serif);color:var(--ink);letter-spacing:-.01em;text-align:right;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap;margin:0}.nr .b i,.opn .s .pc i{font:300 12px/1 var(--serif);color:var(--mute);margin-left:1px;letter-spacing:0}
 .nr .c,.opn .s .pc em{font:400 10.5px/20px var(--mono);color:#9a968c;white-space:nowrap;letter-spacing:0}
-.opn .s{border:0!important;padding:0;min-width:0;position:relative}.opn .s:not(.last) .pc::after{content:"%"}.opn .s .st,.opn .s .lg,.opn .s .pc small,.opn .s .bar{display:none}.opn .s .df,.opn #s-hf,.opn #s-ai{display:none!important}
-#tip{position:fixed;z-index:4;width:250px;padding:12px 14px;background:rgba(6,7,9,.96);border:1px solid #2a2b2f;font:400 12px/1.5 var(--mono);color:#c9c3b4;display:none}#tip.on{display:block}#tip b{font-weight:400;color:var(--ink)}
+.opn .s{border:0!important;padding:0;min-width:0;position:relative}.opn .s .st,.opn .s .lg,.opn .s .pc small,.opn .s .bar{display:none}.opn .s .df,.opn #s-hf,.opn #s-ai{display:none!important}
+#tip{position:fixed;z-index:4;width:290px;padding:12px 14px;background:rgba(6,7,9,.96);border:1px solid #2a2b2f;font:400 12px/1.5 var(--mono);color:#c9c3b4;display:none}#tip.on{display:block}#tip b{font-weight:400;color:var(--ink)}#tip dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:9px 0 0;padding-top:9px;border-top:1px solid #2a2b2f;font-size:11px}#tip .tx{display:none;float:right;width:44px;height:44px;margin:-12px -14px 0 0;font-size:20px;color:var(--mute)}@media(max-width:900px){#tip{background:var(--bg)}#tip .tx{display:block}}#tip dt{color:#9a968c}#tip dd{margin:0}
+.hub,.crl{filter:opacity(1);transition:opacity .4s,filter .35s}.foc .hub:not(.lit),.foc .crl:not(.lit){filter:opacity(.22)}
+#clock .rec.held b{animation:none;border-radius:1px;background:var(--ink)}.tools button[aria-pressed=true]{color:var(--ember)}
 @media(min-width:901px){.opn .s{display:grid;grid-template-columns:72px 42px 1fr;gap:0 8px;align-items:baseline;padding:3px 0;min-height:26px}.opn .s .pc em{position:absolute;left:130px}.tools button{padding:7px;border:0}.tools button span{display:none}.hbar{gap:8px;margin-bottom:18px}}
 @media(min-width:901px){#src #ctxBtn,#src #methodBtn{display:inline-block;margin-top:16px;font-size:11px;line-height:1.4;vertical-align:baseline}}
 #h-ct,#blocked{display:none!important}#since{margin-top:22px}#since .nk{border-bottom:1px solid var(--line);margin-bottom:9px}.sv{display:flex;gap:10px;align-items:baseline}.sv b{font:300 17px/1.2 var(--serif);color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}.sv span{font:400 10.5px/1.5 var(--mono);color:#9a968c}.sv u{display:block;text-decoration:none;color:#c9c3b4}#sinceM{display:none}@media(max-height:800px){#since{display:none}}@media(max-width:900px){#since{display:none}#sinceM{display:block;flex-basis:100%;white-space:nowrap}#clock #eps{display:none!important}}#methodBtn{margin-left:16px}@media(max-width:900px){#methodBtn{margin-left:0}#src #ctxBtn{margin-top:0}}
 @media(max-width:900px){#ctl{display:block!important}#ctl .crl:nth-child(n+3){display:block}#src{width:auto!important;display:block!important}.nk{padding-bottom:4px}
 .nets .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px 10px;padding-top:7px}.nr{grid-template-columns:auto 1fr;gap:0 6px;padding:0;min-height:0}.nr .a{font-size:11px;line-height:1.2}.nr .b{line-height:1.1;text-align:left}.nr .c{grid-column:1/-1;line-height:1.3}
-.ok{margin-top:12px;padding-bottom:4px}.opn{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 10px;padding-top:6px}.opn .s .nm{font-size:11px;line-height:1.2}.opn .s .pc{line-height:1.1;margin-top:3px;text-align:left}.opn .s .pc em{display:block;line-height:1.3}#tip{left:12px;width:auto}#hub,.hub{display:none}#crl{display:none}}
+.ok{margin-top:12px;padding-bottom:4px}.opn{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 10px;padding-top:6px}.opn .s .nm{font-size:11px;line-height:1.2}.opn .s .pc{line-height:1.1;margin-top:3px;text-align:left}.opn .s .pc em{display:block;line-height:1.3}.opn .s .pc em .dk{display:none}#tip{left:12px;width:auto}#hub,.hub{display:none}#crl{display:none}}
 @media(min-width:901px) and (max-height:670px){.nr{min-height:23px;padding:1px 0}.opn .s{min-height:22px;padding:1px 0}.ok{margin-top:8px}.nk,.ok{padding-bottom:4px}.hbar{margin-bottom:12px}#src #ctxBtn,#src #methodBtn{margin-top:10px}}
 .brt.brf{min-width:0;margin:10px 0 6px}.brt.brf td,.brt.brf th{text-align:left;white-space:normal;vertical-align:top;padding:10px 14px 10px 0;line-height:1.5}.brf td:first-child{color:var(--ink)}.brf td:nth-child(2){white-space:nowrap!important}.brf small{display:block;color:var(--mute);font-size:10.5px}.brf td>span{display:block}.brf td>span:empty{display:none}
 @media(max-width:600px){.brf td:nth-child(2){white-space:normal!important}}
@@ -269,7 +271,7 @@ a{color:#ff8a5c;text-decoration-color:rgba(255,138,92,.35);text-underline-offset
 </div>
 
 <div class="hud" id="src">
- <div class="hbar"><div class="tools"><button id="shBtn" aria-label="Share"><svg viewBox="0 0 16 16"><path d="M8 10V2M5 5l3-3 3 3M3 9v5h10V9"/></svg><span>Share</span></button><button id="fsBtn" aria-label="Full screen" hidden><svg viewBox="0 0 16 16"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg><span>Full screen</span></button></div><div class="lang"><button data-l="en" aria-pressed="true">EN</button><button data-l="pt" aria-pressed="false">PT</button></div></div>
+ <div class="hbar"><div class="tools"><button id="shBtn" aria-label="Share"><svg viewBox="0 0 16 16"><path d="M8 10V2M5 5l3-3 3 3M3 9v5h10V9"/></svg><span>Share</span></button><button id="pzBtn" aria-label="Pause" aria-pressed="false"><svg viewBox="0 0 16 16"><path d="M5.5 3v10M10.5 3v10"/></svg><span>Pause</span></button><button id="fsBtn" aria-label="Full screen" hidden><svg viewBox="0 0 16 16"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg><span>Full screen</span></button></div><div class="lang"><button data-l="en" aria-pressed="true">EN</button><button data-l="pt" aria-pressed="false">PT</button></div></div>
 <div class="nets" id="nets"></div><div class="ok" id="openK"></div>
  <div class="opn"><div class="s" id="s-wiki"><div class="r1"><span class="nm">Wiki<span class="lg">pedia &amp; Wikidata</span></span><span class="st"><i></i><span class="stt" data-i18n="connecting">conectando</span></span></div>
   <div class="pc"></div><div class="bar"><b></b></div><div class="df" data-i18n="wikiDef">Edições de contas marcadas como bot, mais contas sem marca fazendo 10+ edições por minuto. Todas as 900+ wikis.</div></div>
@@ -291,7 +293,7 @@ a{color:#ff8a5c;text-decoration-color:rgba(255,138,92,.35);text-underline-offset
  <div id="since"></div>
 </div>
 
-<div id="tip" role="status"></div>
+<div id="tip" role="group"></div>
 <div class="hud" id="feed"><ul id="tick" aria-live="off"></ul><div id="session"></div></div>
 <div class="hud" id="foot">
  <div id="pulse"><canvas id="pc"></canvas><div class="lb"><span data-i18n="pulse">Fatia dos bots, segundo a segundo, desde que você abriu a página</span><span class="rt"><span id="pmax"></span><span class="soc"><a href="/data/" class="dl" data-i18n="dl">Dados</a><a href="https://www.tiktok.com/@deadinternettheory.live" target="_blank" rel="noopener me" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg></a><a href="https://www.instagram.com/deadinternettheory.live" target="_blank" rel="noopener me" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".9" fill="currentColor" stroke="none"/></svg></a></span></span></div></div>
@@ -588,7 +590,8 @@ document.getElementById('ctxBtn').onclick=()=>openOv('ctx');
 document.getElementById('close').onclick=()=>M.classList.remove('open');
 addEventListener('keydown',e=>{if(e.key==='Escape')M.classList.remove('open')});
 const fmt=n=>n.toLocaleString(lang==='pt'?'pt-BR':'en-US');
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const RMQ=matchMedia('(prefers-reduced-motion: reduce)');let reduce=RMQ.matches,paused=null;// paused: {at: Date, n: performance.now()}
+RMQ.addEventListener('change',()=>{reduce=RMQ.matches;U.fl.value=reduce?0:1});
 
 /* ---------- live state ---------- */
 const S={wiki:{status:'wait',ev:[]},sky:{status:'wait',ev:[]},gh:{status:'wait',ev:[]},nostr:{status:'wait',ev:[]},lemmy:{status:'wait',ev:[]},hf:{status:'wait',ev:[]},ai:{status:'wait',ev:[]}};
@@ -598,19 +601,26 @@ const SEC=600,start=Date.now();
 const secs=[];// per-second {n,m}
 function setStatus(k,s){S[k].status=s;const el=document.querySelector('#s-'+k+' .st');el.className='st '+(s==='on'?'on':s==='err'?'err':'');
  el.querySelector('.stt').textContent=t(s==='on'?'live':s==='err'?'err':s==='retry'?'retry':'connecting');
- const any=Object.values(S).some(x=>x.status==='on');const rec=document.getElementById('rec');rec.classList.toggle('off',!any);
- rec.lastElementChild.textContent=t(any?'live':'connecting');
+ recPaint();
  const allErr=K5.every(k=>S[k].status==='err');document.getElementById('blocked').style.display=allErr?'block':'none'}
-function record(src,isBot){const now=Date.now();S[src].ev.push(now,isBot?1:0);total++;if(isBot)totalM++;
+function recPaint(){const any=Object.values(S).some(x=>x.status==='on'),rec=document.getElementById('rec');rec.classList.toggle('off',!any&&!paused);rec.classList.toggle('held',!!paused);
+ rec.lastElementChild.textContent=paused?(lang==='pt'?'pausado':'paused'):t(any?'live':'connecting')}
+function record(src,isBot){const now=Date.now();{const q=Math.floor(now/1e4),B=S[src].bk||(S[src].bk=[]);let b=B[B.length-1];if(!b||b[0]!==q){b=[q,0,0];B.push(b);while(B[0][0]<q-60)B.shift()}b[1]++;if(isBot)b[2]++}
+ S[src].ev.push(now,isBot?1:0);total++;if(isBot)totalM++;
  const s=Math.floor((now-start)/1000);while(secs.length<=s)secs.push([0,0]);secs[s][0]++;if(isBot)secs[s][1]++}
 function windowStats(src,ms=60000){const a=S[src].ev,cut=Date.now()-ms;let i=0;while(i<a.length&&a[i]<cut)i+=2;if(i)a.splice(0,i);let n=a.length/2,m=0;for(let j=1;j<a.length;j+=2)m+=a[j];return[n,m]}
 
 // a share that would print as 0.0 is not shown: the last reading takes its place
-const liveShare=(n,m)=>n>0&&100*m/n>=.05;
+const shareOk=(n,m)=>100*m/n>=.05&&100*m/n<99.95;
+/* What a live source can honestly show now: the last 60 s when the sample is big enough, else the minutes since the page opened (up to 10).
+   null: too few events, so the last hourly reading takes its place. 20 events to enter a window, 15 to stay, so the row does not flicker. */
+function reading(k){const s=S[k],[n,m]=windowStats(k);if(n>=(s.w===60?15:20)&&shareOk(n,m)){s.w=60;return{n,m,min:0}}
+ const now=Date.now(),mins=Math.min(10,Math.ceil((now-start)/60000));let a=0,b=0;if(mins>1)for(const x of s.bk||[])if(x[0]*1e4>now-600000){a+=x[1];b+=x[2]}
+ if(a>=(s.w===600?15:20)&&shareOk(a,b)){s.w=600;return{n:a,m:b,min:mins}}s.w=0;return null}
 
 /* ticker */
 const TK=document.getElementById('tick');let tkLast=0;const tkSrc={};
-function tick(src,isBot,label){const now=performance.now();if(now-tkLast<260||now-(tkSrc[src]||0)<900)return;tkLast=now;tkSrc[src]=now;
+function tick(src,isBot,label){const now=performance.now();if(paused||now-tkLast<260||now-(tkSrc[src]||0)<900)return;tkLast=now;tkSrc[src]=now;
  const li=document.createElement('li');if(isBot)li.className='m';const d=new Date();
  li.innerHTML=`<span>${d.toTimeString().slice(0,8)}</span><span class="k">${src}</span><span><span class="w">${isBot?t('robot'):t('human')}</span> · ${label}</span>`;
  TK.appendChild(li);while(TK.children.length>9)TK.firstChild.remove()}
@@ -626,22 +636,25 @@ const SC=new THREE.Scene(),C=new THREE.PerspectiveCamera(42,1,.1,100),G=new THRE
 const HUB={wiki:new THREE.Vector3(-1.55,.95,-.2),sky:new THREE.Vector3(1.5,.75,-.6),gh:new THREE.Vector3(.1,-1.75,-.7),nostr:new THREE.Vector3(1.6,-1.15,.3),lemmy:new THREE.Vector3(-.1,1.65,-.9),hf:new THREE.Vector3(.1,.05,1.05),ai:new THREE.Vector3(-1.85,-.15,-.55),x:new THREE.Vector3(1.05,.62,.4),br:new THREE.Vector3(-1.75,-1.0,.3),ct:new THREE.Vector3(.3,.85,.35)};
 const HUBI={wiki:0,sky:1,gh:2,nostr:3,lemmy:4,hf:5,ai:6,ct:6};
 const MAXN=9000,MAXL=12000;
-const nPos=new Float32Array(MAXN*3).fill(999),nBirth=new Float32Array(MAXN).fill(-1e4),nKind=new Float32Array(MAXN),nHub=new Float32Array(MAXN),nSeed=new Float32Array(MAXN);
+const nPos=new Float32Array(MAXN*3).fill(999),nBirth=new Float32Array(MAXN).fill(-1e4),nKind=new Float32Array(MAXN),nHub=new Float32Array(MAXN),nGrp=new Float32Array(MAXN),nSeed=new Float32Array(MAXN);// nGrp: which row of the column a dot answers to (0-6 hubs, 10+ networks)
 for(let i=0;i<MAXN;i++)nSeed[i]=Math.random();
 const ng=new THREE.BufferGeometry();
 const A=(arr,n)=>{const a=new THREE.BufferAttribute(arr,n);a.setUsage(THREE.DynamicDrawUsage);return a};
-const aP=A(nPos,3),aB=A(nBirth,1),aK=A(nKind,1),aH=A(nHub,1);
-ng.setAttribute('position',aP);ng.setAttribute('birth',aB);ng.setAttribute('kind',aK);ng.setAttribute('hub',aH);ng.setAttribute('seed',new THREE.BufferAttribute(nSeed,1));
+const aP=A(nPos,3),aB=A(nBirth,1),aK=A(nKind,1),aH=A(nHub,1),aG=A(nGrp,1);
+ng.setAttribute('position',aP);ng.setAttribute('birth',aB);ng.setAttribute('kind',aK);ng.setAttribute('hub',aH);ng.setAttribute('grp',aG);ng.setAttribute('seed',new THREE.BufferAttribute(nSeed,1));
 ng.boundingSphere=new THREE.Sphere(new THREE.Vector3(),20);
-const U={t:{value:0},px:{value:1},hubs:{value:[HUB.wiki,HUB.sky,HUB.gh,HUB.nostr,HUB.lemmy,HUB.hf,HUB.ai]},tau:{value:38},fl:{value:reduce?0:1}};
+const U={t:{value:0},px:{value:1},hubs:{value:[HUB.wiki,HUB.sky,HUB.gh,HUB.nostr,HUB.lemmy,HUB.hf,HUB.ai]},tau:{value:38},fl:{value:reduce?0:1},fA:{value:new THREE.Vector2(-1,0)},fB:{value:new THREE.Vector2(-1,0)}};// fA: group in focus and its amount, fB: the one fading out
 const VS_COMMON=`uniform float t;uniform vec3 hubs[7];uniform float tau;
-vec3 drift(vec3 p,float h,float age){vec3 c=h<.5?hubs[0]:h<1.5?hubs[1]:h<2.5?hubs[2]:h<3.5?hubs[3]:h<4.5?hubs[4]:h<5.5?hubs[5]:hubs[6];vec3 d=p-c;float l=length(d)+1e-4;return p+d/l*age*.006+d*age*.0035;}`;
+vec3 drift(vec3 p,float h,float age){vec3 c=h<.5?hubs[0]:h<1.5?hubs[1]:h<2.5?hubs[2]:h<3.5?hubs[3]:h<4.5?hubs[4]:h<5.5?hubs[5]:hubs[6];vec3 d=p-c;float l=length(d)+1e-4;return p+d/l*age*.006+d*age*.0035;}
+uniform vec2 fA;uniform vec2 fB;
+float lit(float g){return step(abs(g-fA.x),.5)*fA.y+step(abs(g-fB.x),.5)*fB.y;}
+float focus(float g){return mix(1.,.14,min(1.,fA.y+fB.y))+lit(g)*1.02;}`;
 const nm=new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
- vertexShader:VS_COMMON+`uniform float px;uniform float fl;attribute float birth;attribute float kind;attribute float hub;attribute float seed;varying float vA;varying float vK;varying float vF;
+ vertexShader:VS_COMMON+`uniform float px;uniform float fl;attribute float birth;attribute float kind;attribute float hub;attribute float grp;attribute float seed;varying float vA;varying float vK;varying float vF;
  void main(){float age=max(0.,t-birth);vec3 p=drift(position,hub,age);
   vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;
-  float life=exp(-age/tau)*smoothstep(0.,.25,age);vF=exp(-age*2.2)*fl;
-  vA=life;vK=kind;float sz=(kind>1.5?9.:kind>.5?5.2:4.)*(1.+vF*2.2)*(.75+seed*.5);
+  float life=exp(-age/tau)*smoothstep(0.,.25,age);vF=exp(-age*2.2)*fl*(abs(grp-6.)<.5?0.:1.);// crawler dots come from a 7-day share, not from events: no flash
+  vA=life*focus(grp);vK=kind;float sz=(kind>1.5?9.:kind>.5?5.2:4.)*(1.+vF*2.2)*(.75+seed*.5)*(1.+.3*lit(grp));
   gl_PointSize=sz*px*(6./-mv.z);}`,
  fragmentShader:`varying float vA;varying float vK;varying float vF;
  void main(){vec2 q=gl_PointCoord-.5;float r=length(q);if(r>.5)discard;float core=smoothstep(.5,.0,r);core*=core;
@@ -650,15 +663,20 @@ const nm=new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,
   gl_FragColor=vec4(c*core*vA*(vK>.5?1.15:.8),1.);}`});
 G.add(new THREE.Points(ng,nm));
 /* links */
-const lPos=new Float32Array(MAXL*6).fill(999),lBirth=new Float32Array(MAXL*2).fill(-1e4),lKind=new Float32Array(MAXL*2),lHub=new Float32Array(MAXL*2);
-const lg=new THREE.BufferGeometry();const bP=A(lPos,3),bB=A(lBirth,1),bK=A(lKind,1),bH=A(lHub,1);
-lg.setAttribute('position',bP);lg.setAttribute('birth',bB);lg.setAttribute('kind',bK);lg.setAttribute('hub',bH);lg.boundingSphere=new THREE.Sphere(new THREE.Vector3(),20);
+const lPos=new Float32Array(MAXL*6).fill(999),lBirth=new Float32Array(MAXL*2).fill(-1e4),lKind=new Float32Array(MAXL*2),lHub=new Float32Array(MAXL*2),lFx=new Float32Array(MAXL*4),lEnd=new Float32Array(MAXL*2);// lFx: group of each end, pulse color (-1 none, 0 person, 1 bot, 2 same text again)
+for(let i=1;i<MAXL*2;i+=2)lEnd[i]=1;// 0 where the pulse leaves, 1 where it arrives
+const lg=new THREE.BufferGeometry();const bP=A(lPos,3),bB=A(lBirth,1),bK=A(lKind,1),bH=A(lHub,1),bF=A(lFx,2);
+lg.setAttribute('position',bP);lg.setAttribute('birth',bB);lg.setAttribute('kind',bK);lg.setAttribute('hub',bH);lg.setAttribute('fx',bF);lg.setAttribute('end',new THREE.BufferAttribute(lEnd,1));lg.boundingSphere=new THREE.Sphere(new THREE.Vector3(),20);
 const lm=new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
- vertexShader:VS_COMMON+`attribute float birth;attribute float kind;attribute float hub;varying float vA;varying float vK;
+ vertexShader:VS_COMMON+`attribute float birth;attribute float kind;attribute float hub;attribute vec2 fx;attribute float end;varying float vA;varying float vK;varying vec2 vP;varying float vT;varying float vG;
  void main(){float age=max(0.,t-birth);vec3 p=drift(position,hub,age);gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);
-  vA=exp(-age/(tau*.7))*smoothstep(0.,.4,age);vK=kind;}`,
- fragmentShader:`varying float vA;varying float vK;
- void main(){vec3 c=vK<.5?vec3(.62,.6,.56)*.42:vK<1.5?vec3(1.,.36,.12)*.55:vec3(1.,.42,.16)*.9;gl_FragColor=vec4(c*vA,1.);}`});
+  vG=focus(fx.x);vA=exp(-age/(tau*.7))*smoothstep(0.,.4,age)*vG;vK=kind;vP=vec2(end,fx.y);vT=age;}`,
+ fragmentShader:`uniform float fl;varying float vA;varying float vK;varying vec2 vP;varying float vT;varying float vG;
+ void main(){float w=vK<.5?1.-vK*2.2:1.;vec3 c=vK<.5?vec3(.62,.6,.56)*.42*w:vK<1.5?vec3(1.,.36,.12)*.55:vec3(1.,.42,.16)*.9;c*=vA;
+  // the synapse: a short band of light crosses the new link once, from the older dot to the new one
+  if(vP.y>-.5&&vT<1.1){float d=vT/.8-vP.x,b=d<0.?exp(-d*d*700.):exp(-d*8.);
+   vec3 q=vP.y<.5?vec3(1.,.93,.82)*.8:vP.y<1.5?vec3(1.,.42,.16)*1.1:vec3(1.,.55,.26)*1.5;c+=q*b*(1.-smoothstep(.8,1.1,vT))*vG*fl*(.4+.6*w);}
+  gl_FragColor=vec4(c,1.);}`});
 G.add(new THREE.LineSegments(lg,lm));
 /* hub somas */
 {const hg=new THREE.BufferGeometry();const hp=[];for(const k in HUB)hp.push(HUB[k].x,HUB[k].y,HUB[k].z);hg.setAttribute('position',new THREE.Float32BufferAttribute(hp,3));
@@ -681,23 +699,27 @@ function cluster(src,key){const id=src+'|'+key;let c=clusterCache.get(id);if(c)r
  if(clusterCache.size>4000)clusterCache.clear();return c}
 const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
 let nHead=0,lHead=0,tNow=0;
-function addLink(a,b,kind,hub){if(a<0||b<0)return;const o=lHead*6,p=lHead*2;
- for(let c=0;c<3;c++){lPos[o+c]=nPos[a*3+c];lPos[o+3+c]=nPos[b*3+c]}lBirth[p]=lBirth[p+1]=tNow;lKind[p]=lKind[p+1]=kind;lHub[p]=lHub[p+1]=hub;
- lHead=(lHead+1)%MAXL;dirtyL=true}
-let dirtyN=false,dirtyL=false;
+// pulse: only for links drawn by a real event
+function addLink(a,b,kind,hub,pulse=-1){if(a<0||b<0)return;const o=lHead*6,p=lHead*2;
+ for(let c=0;c<3;c++){lPos[o+c]=nPos[a*3+c];lPos[o+3+c]=nPos[b*3+c]}lBirth[p]=lBirth[p+1]=tNow;lKind[p]=lKind[p+1]=kind;lHub[p]=lHub[p+1]=hub;lFx[p*2]=nGrp[a];lFx[p*2+2]=nGrp[b];lFx[p*2+1]=lFx[p*2+3]=pulse;
+ lHead=(lHead+1)%MAXL;dirtyL++}
+let dirtyN=0,dirtyL=0;// slots written since the last frame: only those go to the GPU
+function upload(attrs,head,n,max,per){for(const a of attrs){const w=a.itemSize*per;if(n>=max||head<n){a.updateRange.offset=0;a.updateRange.count=-1}else{a.updateRange.offset=(head-n)*w;a.updateRange.count=n*w}a.needsUpdate=true}}
+const seen={};// group -> time of its last dot
 const actorNode=new Map();// actor -> [idx,birth]
 function alive(rec){return rec&&nBirth[rec[0]]===rec[1]&&tNow-rec[1]<90}
 function spawn(src,key,actor,isBot,linkTo){
+ if(paused)return null;
  const c=cluster(src,key),i=nHead,s=.11+(isBot?.03:0);
  nPos[i*3]=c.x+gauss()*s;nPos[i*3+1]=c.y+gauss()*s;nPos[i*3+2]=c.z+gauss()*s;
- nBirth[i]=tNow;nKind[i]=isBot===2?2:isBot?1:0;nHub[i]=HUBI[src];nHead=(nHead+1)%MAXN;dirtyN=true;
- const hub=HUBI[src];
- // dendrite to the cluster's previous neuron
- if(c.last>=0&&nBirth[c.last]===c.lastB&&Math.random()<.9)addLink(c.last,i,0,hub);
+ nBirth[i]=tNow;nKind[i]=isBot===2?2:isBot?1:0;nHub[i]=HUBI[src];nHead=(nHead+1)%MAXN;dirtyN++;
+ const hub=HUBI[src],g=nGrp[i]=src==='ct'?10+NETI[key]:hub,pu=src==='ai'?-1:isBot?1:0;seen[g]=tNow;
+ // dendrite to the cluster's previous neuron. Kind goes from 0 (quiet cluster) to .43 (busy one): the shader dims it, so a busy cluster does not burn into a white blob
+ if(c.last>=0&&nBirth[c.last]===c.lastB&&Math.random()<.9)addLink(c.last,i,.45*(1-Math.min(1,Math.max(.05,(tNow-c.lastB)/3))),hub,pu);
  c.last=i;c.lastB=tNow;
  // chain to this actor's previous neuron
- if(actor){const a=actorNode.get(actor);if(alive(a))addLink(a[0],i,isBot===1||isBot===true?1:0,hub);actorNode.set(actor,[i,tNow]);if(actorNode.size>20000)actorNode.clear()}
- if(linkTo&&alive(linkTo))addLink(linkTo[0],i,2,hub);
+ if(actor){const a=actorNode.get(actor);if(alive(a))addLink(a[0],i,isBot===1||isBot===true?1:0,hub,pu);actorNode.set(actor,[i,tNow]);if(actorNode.size>20000)actorNode.clear()}
+ if(linkTo&&alive(linkTo))addLink(linkTo[0],i,2,hub,2);
  return[i,tNow]}
 
 /* ---------- Wikimedia ---------- */
@@ -741,6 +763,7 @@ const CT=[
 ['Substack','36','of posts drawn at random','dos posts sorteados ao acaso','Oct 2026','out 2026','posts','posts','atineoSE, open method','https://github.com/atineoSE/substack-pangram-methodology'],
 ['Medium','33','of posts read by users','dos posts lidos por usuários','Oct 2026','out 2026','posts','posts','GPTZero','https://gptzero.me/news/scrolling-through-ghosts'],
 ['Spotify','40','of new songs in one week','das músicas novas em uma semana','Nov 2025','nov 2025','new songs','músicas novas','arXiv 2606.18052, preprint','https://arxiv.org/abs/2606.18052']];
+const NETI={};CT.forEach((r,i)=>NETI[r[0]]=i);
 /* networks with their own page, built by scripts/pages.mjs */
 const NETPG={LinkedIn:'linkedin',Reddit:'reddit',X:'x',Medium:'medium',Substack:'substack'},netPg=k=>NETPG[k]?`/how-much-of-${NETPG[k]}-is-ai/`:null;
 const NETD={Instagram:/(^|\.)instagram\.com$/,YouTube:/(^|\.)(youtube\.com|youtu\.be)$/,TikTok:/(^|\.)tiktok\.com$/,X:/(^|\.)(x\.com|twitter\.com)$/,LinkedIn:/(^|\.)(linkedin\.com|lnkd\.in)$/,Reddit:/(^|\.)(reddit\.com|redd\.it)$/,Substack:/(^|\.)substack\.com$/,Medium:/(^|\.)medium\.com$/,Spotify:/(^|\.)(spotify\.com|spotify\.link)$/};
@@ -753,7 +776,7 @@ function ctRows(){const pt=lang==='pt',R=CT.map(r=>({k:r[0],name:r[0],v:r[1]+'%'
  if(aw&&aw.latest&&aw.latest.est>=1){const L=aw.latest;R.push({k:'News',name:pt?'Notícias':'News',v:'≥'+num(L.est)+'%',what:pt?`de ${L.n} notícias novas em inglês, amostra nossa`:`of ${L.n} fresh English news articles, our sample`,src:pt?'medição própria':'our measurement',when:agDate(L.date,pt),url:'/data/aiweb.json'})}
  return R}
 let ctLabels=[];
-function renderCt(){const box=$('#ctl');if(!box)return;const R=ctRows().filter(r=>CTPOS[r.k]);
+function renderCt(){const box=$('#ctl');if(!box||paused)return;const R=ctRows().filter(r=>CTPOS[r.k]);
  if(ctLabels.length!==R.length){box.innerHTML='';ctLabels=R.map(r=>{const el=document.createElement('div');el.className='crl brl ctl';box.appendChild(el);return{k:r.k,el,sh:r.sh}})}
  R.forEach((r,i)=>{const L=ctLabels[i];L.k=r.k;L.sh=r.sh;L.el.innerHTML=`${esc(r.name)}<em>${r.v}</em>`;L.el.title=`${r.v} ${r.what} · ${r.src}, ${r.when}`});
  const sp=$('#h-ct span');if(sp)sp.textContent=lang==='pt'?'fatia do conteúdo novo, por plataforma':'share of new content, by platform'}
@@ -761,7 +784,7 @@ setInterval(renderCt,2000);
 // place in Cloudflare Radar's generative AI ranking, 20 Dec 2026: shown while a brand has no mention in the last 10 min
 const RK={'ChatGPT':1,'Claude':2,'DeepSeek':3,'Grok':4,'Perplexity':5,'Copilot':7,'Meta AI · Muse':9,'Suno · Udio':12,'Gemini':13,'ElevenLabs':17};
 let brLabels=[];
-function renderBrands(){const box=$('#brl');if(!box)return;if(!brLabels.length){brLabels=[...BRLIVE].map(n=>{const el=document.createElement('div');el.className='crl brl';box.appendChild(el);return{name:n,el}})}
+function renderBrands(){const box=$('#brl');if(!box||paused)return;if(!brLabels.length){brLabels=[...BRLIVE].map(n=>{const el=document.createElement('div');el.className='crl brl';box.appendChild(el);return{name:n,el}})}
  for(const b of brLabels){const c=brCount(b.name);b.el.innerHTML=`${esc(b.name)}${c?`<em>${c}</em>`:RK[b.name]?`<em>${lang==='pt'?'nº ':'#'}${RK[b.name]}</em>`:''}`}
  const p=aiTalk(),sp=$('#h-br span');if(sp)sp.textContent=lang==='pt'?`menções no Bluesky, 10 min${p!=null?` · ${num(p)}% dos posts falam de IA`:''}`:`Bluesky mentions, 10 min${p!=null?` · ${num(p)}% of posts are about AI`:''}`}
 setInterval(renderBrands,2000);
@@ -961,7 +984,7 @@ let thI=0;function thClaims(){const pt=lang==='pt',f=v=>num(v),C=[];
  if(so){const P=so.peak,L=so.latest;C.push([pt?'"As pessoas pararam de escrever em público."':'"People stopped writing in public."',pt?'verdade aqui':'true here',true,pt?`As perguntas novas no Stack Overflow caíram ${f(100*(1-L.n/P.n))}% desde o pico.`:`New questions on Stack Overflow fell ${f(100*(1-L.n/P.n))}% from the peak.`,'Stack Exchange'])}
   if(af&&af.models.total){const bp=100*af.models.built/af.models.total;C.push([pt?'"A IA já está se alimentando de IA."':'"AI is now feeding on AI."',pt?'já acontece':'already happening',true,pt?`${num(bp)}% dos modelos de IA publicados no Hugging Face nos últimos 7 dias foram feitos a partir de outro modelo.`:`${num(bp)}% of AI models published on Hugging Face in the last 7 days were built from another model.`,'Hugging Face Hub'])}
  return C}
-function renderTheory(step){const C=thClaims(),el=$('#theory');if(!C.length)return;el.hidden=false;if(step)thI=(thI+1)%C.length;thI%=C.length;
+function renderTheory(step){if(paused&&step)return;const C=thClaims(),el=$('#theory');if(!C.length)return;el.hidden=false;if(step)thI=(thI+1)%C.length;thI%=C.length;
  const [q,v,yes,ev,src]=C[thI],w=$('#thW');const paint=()=>{w.innerHTML=`<q>${q}</q><span class="vd${yes?'':' no'}">${v}</span><p>${ev}<small>${src}</small></p>`;w.classList.remove('out')};
  if(step&&!matchMedia('(prefers-reduced-motion: reduce)').matches){w.classList.add('out');setTimeout(paint,450)}else paint();
  $('#thD').innerHTML=C.map((_,i)=>`<b class="${i===thI?'on':''}"></b>`).join('')}
@@ -969,6 +992,7 @@ setInterval(()=>renderTheory(true),8000);
 function renderAg(){if(!ag)return;$('#ghAg').textContent=t('agSub')(num(ag.latest.pc),agDate(ag.latest.d,lang==='pt'))}
 function xYear(y){const a=xn.months.filter(m=>m.m.startsWith(y)).reduce((s,m)=>[s[0]+m.n,s[1]+m.ai],[0,0]);return a[0]?100*a[1]/a[0]:null}
 function renderX(){if(!xn)return;const b24=xYear('2024'),mult=b24?xn.last30.pc/b24:null;if(!mult)return;$('#h-x span').textContent=t('xSub')(num(xn.last30.pc),num(mult))}
+const low=v=>v<.05?'<'+num(.1):num(v);// a share that would print as 0.0
 const num=(v,d=1)=>Number(v).toFixed(d).replace('.',lang==='pt'?',':'.');
 function renderWeb(){const b=radar&&radar.blocks;if(!b||!b.traffic_world_1d)return;const el=$('#web');
  el.innerHTML=t('web')(num(b.traffic_world_1d.data.bot),b.traffic_br_1d?num(b.traffic_br_1d.data.bot):null);el.style.display='block'}
@@ -985,12 +1009,12 @@ function renderAI(){const b=radar&&radar.blocks;if(!b||!b.ai_bots_7d)return;cons
 }
 function pickCrawler(){const tot=crawlers.reduce((a,c)=>a+c.sh,0);let r=Math.random()*tot;for(const c of crawlers){if((r-=c.sh)<=0)return c}return crawlers[0]}
 
-setInterval(()=>{if(!crawlers.length||document.hidden)return;const c=pickCrawler();const n=spawn('ai',c.name,null,1);
+setInterval(()=>{if(!crawlers.length||document.hidden||paused)return;const c=pickCrawler();const n=spawn('ai',c.name,null,1);
  if(Math.random()<(innerWidth<=900?.12:.35))for(let k=0;k<12;k++){const j=((n[0]-1-Math.floor(Math.random()*900))%MAXN+MAXN)%MAXN;if(nHub[j]!==6&&nHub[j]!==5&&tNow-nBirth[j]<25){addLink(n[0],j,1,6);break}}},reduce?900:260);
 function bars(obj,fmtV,max){const e=Object.entries(obj).filter(([k,v])=>k!=='other'&&v>=.05).sort((a,b)=>b[1]-a[1]).slice(0,10);const top=max||Math.max(...e.map(x=>x[1]));
  return '<div class="bars">'+e.map(([k,v])=>`<div class="row"><span>${esc(k)}</span><i><b style="width:${(100*v/top).toFixed(1)}%"></b></i><span>${fmtV(v)}</span></div>`).join('')+'</div>'}
 function renderXctx(pt){const c=$('#ctxX');if(!c||!xn)return;const ms=xn.months.filter(m=>m.m>='2023-01'&&m.n>=1000);const mx=Math.max(...ms.map(m=>m.pc));
- const W=640,H=120,bw=W/ms.length;const bars=ms.map((m,i)=>`<rect x="${(i*bw+1).toFixed(1)}" y="${(H-H*m.pc/mx).toFixed(1)}" width="${(bw-2).toFixed(1)}" height="${(H*m.pc/mx).toFixed(1)}" fill="#ff5a1f" opacity="${m===ms.at(-1)?1:.6}"><title>${m.m}: ${num(m.pc)}%</title></rect>`).join('');
+ const W=640,H=120,bw=W/ms.length;const bars=ms.map((m,i)=>`<rect x="${(i*bw+1).toFixed(1)}" y="${(H-H*m.pc/mx).toFixed(1)}" width="${(bw-2).toFixed(1)}" height="${(H*m.pc/mx).toFixed(1)}" fill="#ff5a1f" opacity="${m===ms.at(-1)?1:.6}"><title>${mth(m.m,pt)}: ${low(m.pc)}%</title></rect>`).join('');
  c.innerHTML=`<h3>${pt?'X: o que os checadores da própria rede pegam':'X: what its own fact-checkers catch'}</h3><p>${pt?'O X cobra para ler posts, então não aparece na rede ao vivo. Mas publica todo dia, de graça, todas as Notas da Comunidade. Contamos quantas notas sobre posts enganosos dizem que o conteúdo foi feito por IA (deepfake, imagem gerada, "AI-generated"). Mede o que a multidão pegou, não toda a IA do X.':'X charges to read posts, so it is not live in the network. But it publishes every Community Note for free, daily. We count how many notes on misleading posts say the content was made by AI (deepfake, generated image, "AI-generated"). This measures what the crowd caught, not all AI on X.'}</p>
  <svg viewBox="0 0 ${W} ${H+18}" style="width:100%;height:auto;display:block">${bars}<text x="0" y="${H+14}" fill="#8a877f" font-size="11" font-family="monospace">${mth(ms[0].m,pt)}</text><text x="${W}" y="${H+14}" fill="#8a877f" font-size="11" font-family="monospace" text-anchor="end">${mth(ms.at(-1).m,pt)} · ${num(ms.at(-1).pc)}%</text></svg>
  <p><em>${pt?'Fonte: download público diário das Notas da Comunidade do X. Regra de palavras aberta no repositório. Atualizado em':'Source: X Community Notes public daily download. Open keyword rule in the repository. Updated'} ${new Date(xn.generated).toLocaleDateString(pt?'pt-BR':'en-US',{dateStyle:'medium'})}.</em></p>`}
@@ -1001,7 +1025,7 @@ function renderAwctx(pt){const c=$('#ctxAw');if(!c||!aw)return;const L=aw.latest
  ${ds.length>1?`<svg viewBox="0 0 ${W} ${H+18}" style="width:100%;height:auto;display:block">${bars}<text x="0" y="${H+14}" fill="#8a877f" font-size="11" font-family="monospace">${agDate(ds[0].date,pt)}</text><text x="${W}" y="${H+14}" fill="#8a877f" font-size="11" font-family="monospace" text-anchor="end">${agDate(L.date,pt)} · ≥${num(L.est)}%</text></svg>`:''}
  <p><em>${pt?`Como medimos: o detector (tabularisai/ai-text-detection, licença MIT) marca por engano ${num(M.fpr*100)}% de notícias humanas escritas antes do ChatGPT e pega ${num(M.tpr*100)}% das notícias escritas por modelos de IA de 2024. A correção de Rogan-Gladen tira esse erro do número bruto (${num(L.raw)}% marcados). Só textos com ${M.min_words}+ palavras: em posts curtos de rede social nenhum detector aberto é confiável, então não publicamos esse número. Nenhum site é apontado individualmente.`:`How we measure: the detector (tabularisai/ai-text-detection, MIT license) wrongly flags ${num(M.fpr*100)}% of human news written before ChatGPT and catches ${num(M.tpr*100)}% of news written by 2024 AI models. A Rogan-Gladen correction removes that error from the raw rate (${num(L.raw)}% flagged). Only texts of ${M.min_words}+ words: on short social posts no open detector is reliable, so we do not publish that number. No site is singled out.`}</em></p>`}
 function renderAgctx(pt){const c=$('#ctxAg');if(!c||!ag)return;const ms=ag.days.filter(x=>x.d.endsWith('-15'));const L=ag.latest;if(!ms.length||ms.at(-1).d<L.d)ms.push(L);const mx=Math.max(...ms.map(m=>m.pc),1);
- const W=640,H=120,bw=W/ms.length;const bars=ms.map((m,i)=>`<rect x="${(i*bw+1).toFixed(1)}" y="${(H-H*m.pc/mx).toFixed(1)}" width="${(bw-2).toFixed(1)}" height="${Math.max(1,H*m.pc/mx).toFixed(1)}" fill="#ff5a1f" opacity="${m===ms.at(-1)?1:.6}"><title>${m.d}: ${num(m.pc)}%</title></rect>`).join('');
+ const W=640,H=120,bw=W/ms.length;const bars=ms.map((m,i)=>`<rect x="${(i*bw+1).toFixed(1)}" y="${(H-H*m.pc/mx).toFixed(1)}" width="${(bw-2).toFixed(1)}" height="${Math.max(1,H*m.pc/mx).toFixed(1)}" fill="#ff5a1f" opacity="${m===ms.at(-1)?1:.6}"><title>${agDate(m.d,pt)} ${m.d.slice(0,4)}: ${low(m.pc)}%</title></rect>`).join('');
  const Y=ag.yearAgo,f=n=>Number(n).toLocaleString(pt?'pt-BR':'en-US');const grow=Y?num(L.total/Y.total):null;
  c.innerHTML=`<h3>${pt?'GitHub: código escrito por agentes de IA':'GitHub: code written by AI agents'}</h3><p>${pt?`Em ${agDate(L.d,1)}, ${f(L.total)} pull requests foram abertos no GitHub público. <b>${num(L.pc)}%</b> vieram de agentes de IA (Claude, Codex, Cursor, Copilot, Devin, Gemini, Jules, Factory), reconhecidos pelo branch que cada um cria.${Y?` Um ano antes eram ${f(Y.total)} PRs por dia, ${num(Y.pc)}% de agentes. O volume cresceu ${grow}×.`:''} É um piso: agentes rodando no computador de alguém nem sempre usam esses nomes.`:`On ${agDate(L.d,0)}, ${f(L.total)} pull requests were opened on public GitHub. <b>${num(L.pc)}%</b> came from AI coding agents (Claude, Codex, Cursor, Copilot, Devin, Gemini, Jules, Factory), recognized by the branch each one creates.${Y?` A year earlier it was ${f(Y.total)} PRs a day, ${num(Y.pc)}% from agents. Volume grew ${grow}×.`:''} This is a floor: agents run on someone's laptop often don't use these names.`}</p>
  <svg viewBox="0 0 ${W} ${H+18}" style="width:100%;height:auto;display:block">${bars}<text x="0" y="${H+14}" fill="#8a877f" font-size="11" font-family="monospace">${mth(ms[0].d,pt)}</text><text x="${W}" y="${H+14}" fill="#8a877f" font-size="11" font-family="monospace" text-anchor="end">${agDate(L.d,pt)} · ${num(L.pc)}%</text></svg>
@@ -1103,9 +1127,9 @@ function renderLabctx(pt){const c=$('#ctxLab');if(!c||!lb)return;const I=lbPick(
  <ul class="facts">${I.map(i=>`<li><b>${esc(i.co)}, ${dt(i.d)} · ${LBT[i.topic][pt?1:0]}.</b> <a lang="en" href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a>${i.q?`<br><span lang="en">“${esc(i.q.replace(/^[“"]|[”"]$/g,''))}”</span>`:''}</li>`).join('')}</ul>`;buildToc()}
 /* podcasts, Steam and Hacker News (scripts/signals.mjs): every number carries its own date */
 function renderSgctx(pt){const c=$('#ctxSg');if(!c||!sg)return;const a=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`,f=n=>Number(n).toLocaleString(pt?'pt-BR':'en-US');let h='';
- const S=sg.steam&&sg.steam.latest,P=sg.podcasts&&sg.podcasts.latest,H=sg.hn;
+ const S=sg.steam&&[sg.steam.latest,...(sg.steam.days||[]).slice().reverse()].find(r=>r&&r.n>=200&&r.n<=r.of&&r.pc<=100),P=sg.podcasts&&sg.podcasts.latest,H=sg.hn;
  if(S)h+=`<h3>${pt?'Jogos novos: a IA declarada':'New games: AI, declared'}</h3><p>${pt?`<b>${num(S.pc)}%</b> dos jogos lançados na Steam nos sete dias até ${agDate(S.d,1)} declaram usar conteúdo feito por IA. Em novembro de 2025 eram 24%. Aqui não há detector: é o próprio estúdio que conta, na página do jogo. Declarar IA não quer dizer que o jogo inteiro foi feito por ela.`:`<b>${num(S.pc)}%</b> of the games released on Steam in the seven days to ${agDate(S.d,0)} say they use AI-made content. In November 2025 it was 24%. There is no detector here: the studio itself says so on the game's page. Using AI does not mean the whole game was made by it.`}</p>
- <p><em>${pt?`Fonte: páginas oficiais da Steam, ${f(S.n)} de ${f(S.of)} lançamentos lidos. Novembro de 2025: ${a('https://gameschart.com/guides/steam-ai-games-next-fest-filter/','SteamDB, via GamesChart')}.`:`Source: official Steam store pages, ${f(S.n)} of ${f(S.of)} releases read. November 2025: ${a('https://gameschart.com/guides/steam-ai-games-next-fest-filter/','SteamDB, via GamesChart')}.`}</em></p>`;
+ <p><em>${pt?`Contamos os jogos que declaram IA em ${f(S.n)} páginas oficiais da Steam, lidas entre os ${f(S.of)} lançamentos desses sete dias. Novembro de 2025: ${a('https://gameschart.com/guides/steam-ai-games-next-fest-filter/','SteamDB, via GamesChart')}.`:`We counted the games that declare AI on ${f(S.n)} official Steam store pages, read among the ${f(S.of)} releases of those seven days. November 2025: ${a('https://gameschart.com/guides/steam-ai-games-next-fest-filter/','SteamDB, via GamesChart')}.`}</em></p>`;
  if(P)h+=`<h3>${pt?'Podcasts novos: quantos são de verdade?':'New podcasts: how many are real?'}</h3><p>${pt?`<b>${num(P.flagged)}%</b> dos ${f(P.n)} podcasts criados em um dia, até ${agDate(P.d,1)}, caíram no filtro de spam, IA ou propaganda. Os com sinais de IA são ${num(P.ai)}%. Em abril de 2026, eram 39%, quando uma única empresa publicava milhares de programas.`:`<b>${num(P.flagged)}%</b> of the ${f(P.n)} podcasts created in one day, up to ${agDate(P.d,0)}, were flagged as spam, AI or promotion. Those with signs of AI are ${num(P.ai)}%. In April 2026 that was 39%, when a single company was publishing thousands of shows.`}</p>
  <p><em>${pt?`Fonte: ${a('https://public.podcastindex.org/24hourFeedReport.html','Podcast Index')}, que separa por palavras no título e na descrição. IA sem aviso passa. Abril: ${a('https://futurism.com/artificial-intelligence/half-ai-podcasts-slop','Bloomberg, via Futurism')}.`:`Source: ${a('https://public.podcastindex.org/24hourFeedReport.html','Podcast Index')}, which sorts by words in the title and description. Undisclosed AI slips through. April: ${a('https://futurism.com/artificial-intelligence/half-ai-podcasts-slop','Bloomberg, via Futurism')}.`}</em></p>`;
  if(H&&H.latest&&H.months.length>24){const M=H.months.filter(m=>m.m<=H.latest.m),L=H.latest,B=M.find(m=>m.m===(+L.m.slice(0,4)-3)+L.m.slice(4))||M[0],W=640,Y=110,bw=W/M.length,mx=Math.max(...M.map(m=>m.removed));
@@ -1156,10 +1180,10 @@ let shown=null,eqLive=false;
 /* anti-distortion: a network whose live share jumps far from its own 24 h median (hourly samples) is left out of the headline */
 function anom(k,n,m){if(!HIST||!HIST.points||n<30)return false;const now=Date.now(),v=HIST.points.filter(p=>now-Date.parse(p.t)<24*3600e3&&p.net&&p.net[k]&&p.net[k].ok&&!p.net[k].spike).map(p=>p.net[k].pc).sort((a,b)=>a-b);if(v.length<3)return false;
  const b=v[v.length>>1],p=100*m/n,q=Math.min(.99,Math.max(.01,b/100)),z=Math.abs(p/100-q)/Math.sqrt(q*(1-q)/n);return Math.abs(p-b)>Math.max(20,.6*b)&&z>4}
-function renderStats(){
+function renderStats(){if(paused)return;
  let N=0,Mm=0;
  for(const k of K5){const[n,m]=windowStats(k);N+=n;Mm+=m;const el=$('#s-'+k);
-  if(liveShare(n,m)){el.querySelector('.pc').innerHTML=`${(100*m/n).toFixed(1).replace('.',lang==='pt'?',':'.')}<small>%  ${t('ofN')(fmt(n))}</small>`;el.querySelector('.bar b').style.width=(100*m/n)+'%'}
+  const q=reading(k);if(q)rowPaint(el,100*q.m/q.n,lang==='pt'?'agora · ':'live · ',q.min?q.min+' min':'60 s');
   if(k==='sky'&&S.sky.status==='on')el.querySelector('.stt').textContent=skyWarm?t('live'):(lang==='pt'?'lendo últimos 10 min':'reading last 10 min');
   const hubEl=$('#h-'+k+' span');hubEl.textContent=n?t({wiki:'hubW',sky:'hubS',gh:'hubG',nostr:'hubN',lemmy:'hubL'}[k])(fmt(n)):''}
  if(hfRate){const el=$('#s-hf');el.querySelector('.pc').innerHTML=`${fmt(Math.round(hfRate))}<small>${t('hfRate')()}</small>`;$('#h-hf span').textContent=t('hubH')(fmt(Math.round(hfRate)))}
@@ -1170,10 +1194,12 @@ function renderStats(){
  $('#eps').textContent=t('eps')(fmt(Math.round(r/5)));
  $('#session').textContent=total?t('sess')(fmt(total),fmt(totalM)):'';
 }
+// one row of the open networks: share, then the window it covers or the hour it was read
+function rowPaint(el,v,pre,w){el.querySelector('.pc').innerHTML=num(v)+'<i>%</i><em><span class="dk">'+pre+'</span>'+w+'</em>';el.querySelector('.bar b').style.width=v+'%'}
 setInterval(renderStats,1000);
-setInterval(()=>{const d=new Date();$('#now').textContent=d.toLocaleString(lang==='pt'?'pt-BR':'en-US',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'})},250);
+setInterval(()=>{const d=paused?paused.at:new Date();$('#now').textContent=d.toLocaleString(lang==='pt'?'pt-BR':'en-US',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'})},250);
 const PC=$('#pc'),px=PC.getContext('2d');
-function drawPulse(){const w=PC.clientWidth,h=PC.clientHeight,dpr=Math.min(2,devicePixelRatio);if(PC.width!==w*dpr){PC.width=w*dpr;PC.height=h*dpr}
+function drawPulse(){if(paused)return;const w=PC.clientWidth,h=PC.clientHeight,dpr=Math.min(2,devicePixelRatio);if(PC.width!==w*dpr){PC.width=w*dpr;PC.height=h*dpr}
  px.setTransform(dpr,0,0,dpr,0,0);px.clearRect(0,0,w,h);
  const s=Math.floor((Date.now()-start)/1000),n=Math.min(SEC,s),step=w/Math.min(SEC,Math.max(120,s));
  px.strokeStyle='#1c1d20';px.lineWidth=1;px.beginPath();px.moveTo(0,h*.5+.5);px.lineTo(w,h*.5+.5);px.stroke();
@@ -1188,9 +1214,9 @@ setInterval(drawPulse,1000);
 
 /* ---------- camera ---------- */
 let rx=.22,ry=0,vx=0,vy=0,hist=[],dist=7.2,tdist=5.7,drag=false,lx=0,ly=0,pinch=0,idle=9;
-const pts=new Map();
-cvs.addEventListener('pointerdown',e=>{cvs.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);drag=true;lx=e.clientX;ly=e.clientY;vx=vy=0;hist=[[e.timeStamp,e.clientX,e.clientY]];cvs.classList.add('drag');idle=0});
-cvs.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);
+const pts=new Map();let dragged=false,sx=0,sy=0;// a drag that ends over the network must not count as a tap outside
+cvs.addEventListener('pointerdown',e=>{cvs.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);drag=true;lx=e.clientX;ly=e.clientY;vx=vy=0;if(pts.size===1){dragged=false;sx=e.clientX;sy=e.clientY}else dragged=true;hist=[[e.timeStamp,e.clientX,e.clientY]];cvs.classList.add('drag');idle=0});
+cvs.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);if(Math.hypot(e.clientX-sx,e.clientY-sy)>6)dragged=true;
  if(pts.size===2){const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch){userZoom=true;tdist=Math.min(11,Math.max(2.4,tdist*pinch/d))}pinch=d;return}
  if(!drag)return;const dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;
  ry+=dx*.005;const over=rx-Math.max(-1.1,Math.min(1.1,rx));rx+=dy*.005/(1+Math.abs(over)*6);
@@ -1228,11 +1254,11 @@ function storyCanvas(){const W=1080,H=1920,c=document.createElement('canvas');c.
  gr=x.createLinearGradient(0,1560,0,1800);gr.addColorStop(0,'rgba(6,7,9,0)');gr.addColorStop(1,'#060709');x.fillStyle=gr;x.fillRect(0,1560,W,360);
  const pt=lang==='pt',M='"JetBrains Mono",monospace',S='"Newsreader",Georgia,serif';
  x.fillStyle='#ff5a1f';x.font=`500 30px ${M}`;x.fillText(pt?'TEORIA DA INTERNET MORTA · AO VIVO':'DEAD INTERNET THEORY · LIVE',80,150);
- x.fillStyle='#8a877f';x.font=`400 26px ${M}`;x.fillText(new Date().toLocaleString(pt?'pt-BR':'en-US',{dateStyle:'medium',timeStyle:'short'}),80,200);
+ x.fillStyle='#8a877f';x.font=`400 26px ${M}`;x.fillText((paused?paused.at:new Date()).toLocaleString(pt?'pt-BR':'en-US',{dateStyle:'medium',timeStyle:'short'}),80,200);
  x.fillStyle='#eae5d9';x.font=`300 92px ${S}`;x.fillText(pt?'Quão morta está':'Is the internet',80,330);x.fillStyle='#8a877f';x.font=`italic 300 92px ${S}`;if(pt)x.fillText('a internet, agora?',80,430);else{x.fillText('dead',80,430);const dw=x.measureText('dead ').width;x.fillStyle='#eae5d9';x.font=`300 92px ${S}`;x.fillText('right now?',80+dw,430)}
  x.fillStyle='#8a877f';x.font=`400 30px ${M}`;x.fillText(pt?'PELO MENOS':'AT LEAST',80,540);
  x.fillStyle='#ff5a1f';x.font=`300 250px ${S}`;const v=curPc();x.fillText(v,70,760);const vw=x.measureText(v).width;x.fillStyle='#8a877f';x.font=`300 110px ${S}`;x.fillText('%',90+vw,760);
- x.fillStyle='#cfc9bc';x.font=`400 40px ${S}`;const L=pt?['da atividade pública '+(eqLive?'nos últimos 60 s':'na última hora medida'),'veio de bots.']:['of public activity in the last '+(eqLive?'60 s':'hour measured'),'came from bots.'];L.forEach((l,i)=>x.fillText(l,80,840+i*52));
+ x.fillStyle='#cfc9bc';x.font=`400 40px ${S}`;const L=pt?['da atividade pública '+(eqLive||!pastAt?'nos últimos 60 s':'na leitura de '+pastAt),'veio de bots.']:['of public activity '+(eqLive||!pastAt?'in the last 60 s':'in the reading of '+pastAt),'came from bots.'];L.forEach((l,i)=>x.fillText(l,80,840+i*52));
  x.fillStyle='#eae5d9';x.font=`300 64px ${S}`;x.fillText('deadinternettheory.live',80,1820);
  return c}
 async function storyBlob(){await document.fonts.ready;return await new Promise(r=>storyCanvas().toBlob(r,'image/png'))}
@@ -1249,30 +1275,43 @@ document.addEventListener('click',e=>{if(!e.target.closest('#shp,#shBtn'))$('#sh
 addEventListener('keydown',e=>{if(e.key==='Escape')$('#shp').classList.remove('on');if((e.key==='f'||e.key==='F')&&!e.target.closest('input,textarea')&&document.fullscreenEnabled)toggleFs()});
 function toggleFs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>{})}
 if(document.fullscreenEnabled){$('#fsBtn').hidden=false;$('#fsBtn').onclick=toggleFs}
-function fsLabel(){const on=!!document.fullscreenElement;$('#fsBtn span').textContent=st(on?'fsx':'fs');$('#fsBtn').setAttribute('aria-label',st(on?'fsx':'fs'));$('#shBtn span').textContent=st('share');$('#shBtn').setAttribute('aria-label',st('share'))}
-document.addEventListener('fullscreenchange',()=>{fsLabel();setTimeout(()=>{size();fitLeft()},120)});document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',fsLabel));fsLabel();
+/* pause: the network, the numbers and the clock stop together, so what is shared is what is on screen. Data keeps being counted behind it. */
+function setPause(on){if(on===!!paused)return;if(on)paused={at:new Date(),n:performance.now()};else{t0+=performance.now()-paused.n;paused=null}
+ recPaint();fsLabel();if(!on){renderStats();noEmpty()}}
+$('#pzBtn').onclick=()=>setPause(!paused);
+addEventListener('keydown',e=>{if((e.key==='p'||e.key==='P')&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest('input,textarea'))setPause(!paused)});
+function fsLabel(){{const b=$('#pzBtn'),l=lang==='pt'?(paused?'Continuar':'Pausar'):paused?'Resume':'Pause';b.setAttribute('aria-pressed',!!paused);b.setAttribute('aria-label',l);b.title=l;b.lastElementChild.textContent=l;b.querySelector('path').setAttribute('d',paused?'M5 3l8 5-8 5z':'M5.5 3v10M10.5 3v10')}
+ const on=!!document.fullscreenElement;$('#fsBtn span').textContent=st(on?'fsx':'fs');$('#fsBtn').setAttribute('aria-label',st(on?'fsx':'fs'));$('#shBtn span').textContent=st('share');$('#shBtn').setAttribute('aria-label',st('share'))}
+document.addEventListener('fullscreenchange',()=>{fsLabel();setTimeout(()=>{size();fitLeft()},120)});document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{hideTip(0,1);setPause(false);fsLabel()}));fsLabel();
 
 new MutationObserver(()=>requestAnimationFrame(fitLeft)).observe($('#head'),{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
 {const ro=new ResizeObserver(size);ro.observe(document.body);ro.observe($('#head'));ro.observe($('#src'));}size();
 const hubEls={wiki:$('#h-wiki'),sky:$('#h-sky'),gh:$('#h-gh'),nostr:$('#h-nostr'),lemmy:$('#h-lemmy'),hf:$('#h-hf'),ai:$('#h-ai'),x:$('#h-x'),br:$('#h-br'),ct:$('#h-ct')},tmp=new THREE.Vector3();
-let last=performance.now(),t0=last;
+let last=performance.now(),t0=last,focG=-1,litG=-1;
+function hubAt(k,HR){tmp.copy(HUB[k]);tmp.y+=.95;tmp.applyMatrix4(G.matrixWorld).project(C);const el=hubEls[k];
+  const hx=Math.min(innerWidth-(el.offsetWidth||60)-8,Math.max(8,(tmp.x*.5+.5)*innerWidth-30)),hy=(-tmp.y*.5+.5)*innerHeight;
+  el.style.transform=`translate(${hx}px,${hy}px)`;el.style.opacity=tmp.z<1&&hy>BAND[0]&&hy<BAND[1]-12&&(k!=='ai'||crawlers.length)&&(k!=='x'||xn)&&(k!=='br'||brSeen)&&k!=='ct'&&!hitO(hx,hy,el.offsetWidth,el.offsetHeight)&&!HR.some(r=>hx<r[2]+8&&hx+el.offsetWidth>r[0]-8&&hy<r[3]+4&&hy+el.offsetHeight>r[1]-4)?1:0;if(el.style.opacity==='1')HR.push([hx,hy,hx+el.offsetWidth,hy+el.offsetHeight])}
 function frame(now){
- const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=Math.max(last,now);tNow=(now-t0)/1000;U.t.value=tNow;
+ const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=Math.max(last,now);if(!paused)tNow=Math.fround((now-t0)/1000);/* births live in a Float32Array: without fround, birth===tNow fails and almost no link is drawn */U.t.value=tNow;
  if(!drag){ry+=vy*dt;rx+=vx*dt;const k=Math.exp(-dt*3.2);vx*=k;vy*=k;
   const c=Math.max(-1.1,Math.min(1.1,rx));if(c!==rx){rx+=(c-rx)*(1-Math.exp(-dt*12));vx*=Math.exp(-dt*10)}
   if(tdist>11){tdist+=(11-tdist)*(1-Math.exp(-dt*10))}if(tdist<2.4){tdist+=(2.4-tdist)*(1-Math.exp(-dt*10))}
-  idle+=dt;if(!reduce&&idle>1.5)ry+=dt*Math.min(1,(idle-1.5)/2)*.07}
+  idle+=dt;if(focG>=0||paused)idle=Math.min(idle,1.5);if(!reduce&&idle>1.5)ry+=dt*Math.min(1,(idle-1.5)/2)*.07}
  dist+=(tdist-dist)*(1-Math.exp(-dt*6));
  G.rotation.set(rx,ry,0);C.position.set(0,0,dist);C.lookAt(0,0,0);
- if(dirtyN){aP.needsUpdate=aB.needsUpdate=aK.needsUpdate=aH.needsUpdate=true;dirtyN=false}
- if(dirtyL){bP.needsUpdate=bB.needsUpdate=bK.needsUpdate=bH.needsUpdate=true;dirtyL=false}
+ if(dirtyN){upload([aP,aB,aK,aH,aG],nHead,dirtyN,MAXN,1);dirtyN=0}
+ if(dirtyL){upload([bP,bB,bK,bH,bF],lHead,dirtyL,MAXL,2);dirtyL=0}
+ // a source with no dot on screen is not lit: its evidence opens, the network stays as it is
+ {const w=focG>=0&&tNow-(seen[focG]??-1e4)<70?focG:-1,a=U.fA.value,b=U.fB.value,k=reduce?1:1-Math.exp(-dt*9);
+  if(w>=0&&w!==a.x){const o=b.x===w?b.y:0;b.copy(a);a.set(w,o)}a.y+=((w>=0?1:0)-a.y)*k;b.y-=b.y*k;
+  if(w!==litG){litG=w;document.body.classList.toggle('foc',w>=0);for(const h in hubEls)hubEls[h].classList.toggle('lit',w>=0&&w<10&&HUBI[h]===w&&h!=='ct')}
+  for(const c of ctLabels)c.el.classList.toggle('lit',w>=10&&NETI[c.k]===w-10)}
  R.render(SC,C);
  G.updateMatrixWorld();
- const HR=[];for(const c of ctLabels){const q=cluster('ct',c.k);tmp.set(q.x,q.y+.08,q.z).applyMatrix4(G.matrixWorld).project(C);
+ const HR=[];if(litG>=0&&litG<10)for(const k in HUB)if(HUBI[k]===litG&&k!=='ct')hubAt(k,HR);// the label in focus takes its place first
+ for(const c of litG>=10?[...ctLabels].sort((a,b)=>(NETI[b.k]===litG-10)-(NETI[a.k]===litG-10)):ctLabels){const q=cluster('ct',c.k);tmp.set(q.x,q.y+.08,q.z).applyMatrix4(G.matrixWorld).project(C);
   const cy=(-tmp.y*.5+.5)*innerHeight,cx=(tmp.x*.5+.5)*innerWidth+6;c.el.style.transform=`translate(${cx}px,${cy-8}px)`;const ok=tmp.z<1&&cy>BAND[0]&&cy<BAND[1]-12&&!hitO(cx,cy-8,c.el.offsetWidth,c.el.offsetHeight)&&!HR.some(r=>cx<r[2]+6&&cx+c.el.offsetWidth>r[0]-6&&cy-8<r[3]+2&&cy-8+c.el.offsetHeight>r[1]-2);c.el.style.visibility=ok?'visible':'hidden';if(ok)HR.push([cx,cy-8,cx+c.el.offsetWidth,cy-8+c.el.offsetHeight])}
- for(const k in HUB){tmp.copy(HUB[k]);tmp.y+=.95;tmp.applyMatrix4(G.matrixWorld).project(C);const el=hubEls[k];
-  const hx=Math.min(innerWidth-(el.offsetWidth||60)-8,Math.max(8,(tmp.x*.5+.5)*innerWidth-30)),hy=(-tmp.y*.5+.5)*innerHeight;
-  el.style.transform=`translate(${hx}px,${hy}px)`;el.style.opacity=tmp.z<1&&hy>BAND[0]&&hy<BAND[1]-12&&(k!=='ai'||crawlers.length)&&(k!=='x'||xn)&&(k!=='br'||brSeen)&&k!=='ct'&&!hitO(hx,hy,el.offsetWidth,el.offsetHeight)&&!HR.some(r=>hx<r[2]+8&&hx+el.offsetWidth>r[0]-8&&hy<r[3]+4&&hy+el.offsetHeight>r[1]-4)?1:0;if(el.style.opacity==='1')HR.push([hx,hy,hx+el.offsetWidth,hy+el.offsetHeight])}
+ for(const k in HUB)if(!(litG>=0&&litG<10&&HUBI[k]===litG&&k!=='ct'))hubAt(k,HR);
  for(const c of crawlers){const q=cluster('ai',c.name);tmp.set(q.x,q.y+.08,q.z).applyMatrix4(G.matrixWorld).project(C);
   c.el.style.transform=`translate(${(tmp.x*.5+.5)*innerWidth+6}px,${(-tmp.y*.5+.5)*innerHeight-8}px)`;const cy=(-tmp.y*.5+.5)*innerHeight,cx=(tmp.x*.5+.5)*innerWidth+6;c.el.style.opacity=tmp.z<1&&cy>BAND[0]&&cy<BAND[1]-12&&!hitO(cx,cy-8,c.el.offsetWidth,c.el.offsetHeight)&&!HR.some(r=>cx<r[2]+6&&cx+c.el.offsetWidth>r[0]-6&&cy-8<r[3]+2&&cy-8+c.el.offsetHeight>r[1]-2)?.95:0;if(c.el.style.opacity==='0.95')HR.push([cx,cy-8,cx+c.el.offsetWidth,cy-8+c.el.offsetHeight])}
  for(const c of (brSeen?brLabels:[])){const q=cluster('sky','br:'+c.name);tmp.set(q.x,q.y+.08,q.z).applyMatrix4(G.matrixWorld).project(C);
@@ -1288,36 +1327,76 @@ connectWiki();connectSky();pollGh();NR.forEach(connectNostr);pollLemmy();pollHf(
 function renderNets(){const pt=lang==='pt';
  $('#nets').innerHTML=`<div class="nk">${pt?'Feito por IA':'Made by AI'}</div><div class="g">`+CT.map((r,i)=>`<div class="nr" data-ct="${i}" role="button" tabindex="0"><span class="a">${r[0]}</span><span class="b">${r[1]}<i>%</i></span><span class="c">${r[pt?7:6]}</span></div>`).join('')+'</div>';
  $('#openK').textContent=pt?'Bots agora':'Bots now';for(const k of K5){const e=$('#s-'+k);e.dataset.k=k;e.tabIndex=0;e.setAttribute('role','button')}}
-/* what was measured, by whom and when: on hover, tap or keyboard, beside the column (above it on phones) */
-const tip=$('#tip');let tipEl=null,tipT=0;
-function showTip(el){clearTimeout(tipT);tipEl=el;const pt=lang==='pt',r=CT[el.dataset.ct];
- tip.innerHTML=r?`<b>${r[0]}: ${r[1]}%</b> ${r[pt?3:2]}. <a href="${r[9]}" target="_blank" rel="noopener">${r[8]}</a>, ${r[pt?5:4]}.${netPg(r[0])?` <a href="${netPg(r[0])}">${pt?'Ver os estudos':'All the studies'}</a>`:''}`:`<b>${el.querySelector('.nm').firstChild.textContent}</b> ${el.querySelector('.df').textContent}`+(el.classList.contains('last')?` ${pt?'Leitura de':'Read at'} ${el.querySelector('.pc em')?.textContent||''}.`:'');
- tip.classList.add('on');const q=el.getBoundingClientRect(),m=innerWidth<=900;
- tip.style.right=m?'12px':innerWidth-$('#src').getBoundingClientRect().left+16+'px';tip.style.top=m?'auto':Math.min(q.top-6,innerHeight-tip.offsetHeight-12)+'px';tip.style.bottom=m?innerHeight-$('#src').getBoundingClientRect().top+8+'px':'auto'}
-function hideTip(d){clearTimeout(tipT);tipT=setTimeout(()=>{tip.classList.remove('on');tipEl=null},d)}
-{const S=$('#src'),row=e=>e.target.closest('.nr,.opn .s');
+/* evidence per source: [sample EN, sample PT, limit EN, limit PT, period EN, period PT]. Checked at the sources on 23 Dec 2026 */
+const GZL=['Posts seen by people who use the GPTZero extension, not a random draw. GPTZero sells this detector.','Posts vistos por quem usa a extensão do GPTZero, não um sorteio. O GPTZero vende esse detector.','Jun to Oct 2026','jun a out 2026'],ONE=['One new account, watched once. Your feed learns from you, so yours will differ.','Uma conta nova, vista uma vez. O feed aprende com você, então o seu será diferente.'];
+const EV={
+Instagram:['part of 10,722 posts from 4 networks','parte de 10.722 posts de 4 redes','15 hot topics, not all of Instagram. Counts posts with a label, so unlabeled AI is left out.','15 temas quentes, não o Instagram todo. Conta posts com selo, então IA sem selo fica de fora.'],
+YouTube:['first 500 Shorts','primeiros 500 Shorts',...ONE],
+TikTok:['294 of the first 500 videos','294 dos primeiros 500 vídeos',...ONE],
+X:['2.2 million posts','2,2 milhões de posts',...GZL],LinkedIn:['5.5 million posts','5,5 milhões de posts',...GZL],Reddit:['5.8 million posts','5,8 milhões de posts',...GZL],
+Substack:['1,895 free posts','1.895 posts gratuitos','Includes text written with heavy AI help. GPTZero, which counts only text written by AI, finds 16% in the posts its users see.','Inclui texto com muita ajuda de IA. O GPTZero, que conta só texto escrito por IA, acha 16% nos posts que seus usuários veem.','Jul to Oct 2026','jul a out 2026'],
+Medium:['33,000 posts','33 mil posts',...GZL],
+Spotify:['500,714 songs, 202,046 by AI','500.714 músicas, 202.046 de IA','Releases, not plays: the study says 93% of AI music gets few plays or none.','Lançamentos, não audições: o estudo diz que 93% da música de IA tem poucas audições ou nenhuma.','one week, early Nov 2025','uma semana, início de nov 2025']};
+/* live sources: [unit EN, unit PT, source, url, limit EN, limit PT] */
+const LV={
+wiki:['edits','edições','Wikimedia EventStreams','https://stream.wikimedia.org/','Counts edits, not readers. Useful maintenance bots are included.','Conta edições, não leitores. Inclui bots úteis, de manutenção.'],
+sky:['posts','posts','Bluesky Jetstream','https://github.com/bluesky-social/jetstream','Says nothing about AI. A very active person can be caught, and a slow bot can escape.','Não mede IA. Uma pessoa muito ativa pode entrar na conta, e um bot lento pode escapar.'],
+gh:['events','eventos','GitHub Events API','https://docs.github.com/en/rest/activity/events','A sample of public events. Only bots and AI agents that identify themselves are counted.','Amostra dos eventos públicos. Só conta bots e agentes de IA que se identificam.'],
+nostr:['notes','notas','Primal, Damus, nos.lol','https://github.com/nostr-protocol/nostr','Three public relays, not the whole network.','Três relays públicos, não a rede toda.'],
+lemmy:['posts and comments','posts e comentários','lemmy.world','https://lemmy.world/','Only bots that declare themselves, on one server and what it receives from others.','Só bots que se declaram, em um servidor e no que ele recebe dos outros.']};
+let dy=null,dyAsk=false;async function loadDy(){if(dyAsk)return;dyAsk=true;try{const r=await fetch('/data/daily.json');if(r.ok){const d=await r.json();dy=(d.days||[]).filter(x=>x.medium&&x.medium.est>=.05).at(-1)||null;tipLive()}}catch(e){}}
+/* what was measured, by whom, when and what it leaves out: on hover, tap or keyboard, beside the column (over it on phones). The same row lights its cluster */
+const tip=$('#tip');let tipEl=null,tipT=0,pin=null;
+// the parts that change while the panel is open
+function tipVals(){const pt=lang==='pt',r=CT[tipEl.dataset.ct];
+ if(r){const n=netN(r[0]),d=r[0]==='Medium'&&dy;return{map:n?(pt?`${fmt(n)} ${n>1?'links':'link'} para cá no Bluesky em 10 min. Cada ponto é um link, não um post de IA.`:`${fmt(n)} ${n>1?'links':'link'} to it on Bluesky in 10 min. Each dot is a link, not an AI post.`):'',
+  own:d?(pt?`${num(d.medium.est)}%, estimativa sobre ${fmt(d.medium.n)} posts novos em 7 dias até ${agDate(d.d,1)}. Outro detector, aberto, e outra amostra.`.replace('..','.'):`${num(d.medium.est)}%, estimated from ${fmt(d.medium.n)} new posts in 7 days to ${agDate(d.d,0)}. A different, open detector and a different sample.`):''}}
+ const k=tipEl.dataset.k,q=reading(k),p=S[k].past,L=LV[k][pt?1:0];
+ return q?{v:num(100*q.m/q.n)+'%',when:pt?`ao vivo, últimos ${q.min?q.min+' min':'60 s'}`:`live, last ${q.min?q.min+' min':'60 s'}`,n:`${fmt(q.n)} ${L}`,odd:tipEl.classList.contains('anom')?(pt?'Longe da mediana das últimas 24 h. Não entra no número principal.':'Far from its 24 h median. Left out of the main number.'):''}
+ :p?{v:num(p.net[k].pc)+'%',when:pt?`última leitura válida, ${readAt(p.t)}`:`last valid reading, ${readAt(p.t)}`,n:p.net[k].n?`${fmt(p.net[k].n)} ${L}, ${p.win||5} min`:'',odd:''}:{}}
+function tipLive(){if(!tipEl||paused)return;const V=tipVals();for(const k of ['v','when','n','map','own','odd']){const e=tip.querySelector(`[data-f=${k}]`);if(!e)continue;const x=V[k]||'';if(e.textContent!==x)e.textContent=x;if(k!=='v'){e.hidden=e.previousElementSibling.hidden=!x}}tipPlace()}
+setInterval(tipLive,1000);
+function tipPlace(){const q=tipEl.getBoundingClientRect(),m=innerWidth<=900;
+ tip.style.right=m?'12px':innerWidth-$('#src').getBoundingClientRect().left+16+'px';tip.style.top=m?'auto':Math.max(12,Math.min(q.top-6,innerHeight-tip.offsetHeight-12))+'px';tip.style.bottom=m?Math.max(8,innerHeight-$('#src').getBoundingClientRect().bottom)+'px':'auto'}// phones: over the list, so the lit cluster stays in view
+function showTip(el){clearTimeout(tipT);if(tipEl&&tipEl!==el)tipEl.removeAttribute('aria-describedby');const same=tipEl===el;tipEl=el;el.setAttribute('aria-describedby','tip');
+ focG=el.dataset.k?HUBI[el.dataset.k]:10+(+el.dataset.ct);if(same&&tip.classList.contains('on'))return;
+ const pt=lang==='pt',r=CT[el.dataset.ct],i=pt?1:0,dl=(...R)=>'<dl>'+R.map(([k,f,v])=>`<dt>${k}</dt><dd${f?` data-f="${f}"`:''}>${v||''}</dd>`).join('')+'</dl>',a=(u,x)=>`<a href="${u}" target="_blank" rel="noopener">${x}</a>`;
+ const W=pt?['Quando','Amostra','Fonte','Limite','Na rede','Medição nossa','Agora']:['When','Sample','Source','Limit','On the map','Our sample','Now'];
+ if(r){const e=EV[r[0]];if(r[0]==='Medium')loadDy();
+  tip.innerHTML=`<b>${r[0]}: ${r[1]}%</b> ${r[pt?3:2]}. ${pt?'Estudo publicado, não é ao vivo.':'Published study, not live.'}`+dl([W[0],'',e[4+i]||r[pt?5:4]],[W[1],'',e[i]],[W[2],'',a(r[9],r[8])+(netPg(r[0])?`, <a href="${netPg(r[0])}">${pt?'todos os estudos':'all the studies'}</a>`:'')],[W[3],'',e[2+i]],...(r[0]==='Medium'?[[W[5],'own']]:[]),[W[4],'map'])}
+ else{const L=LV[el.dataset.k];tip.innerHTML=`<b>${el.querySelector('.nm').textContent}: <span data-f="v"></span></b> ${pt?'de bots':'bots'}. ${el.querySelector('.df').textContent}`+dl([W[0],'when'],[W[1],'n'],[W[2],'',a(L[3],L[2])],[W[3],'',L[4+i]],[W[6],'odd'])}
+ {const V=tipVals();for(const e of tip.querySelectorAll('[data-f]')){const x=V[e.dataset.f]||'';e.textContent=x;if(e.dataset.f!=='v')e.hidden=e.previousElementSibling.hidden=!x}}
+ tip.insertAdjacentHTML('afterbegin',`<button class="tx" aria-label="${pt?'Fechar':'Close'}">×</button>`);tip.classList.add('on');tipPlace()}
+// a tapped or clicked row stays open while the network is dragged; hover alone closes, or goes back to the row that was clicked
+function hideTip(d,all){clearTimeout(tipT);if(all)pin=null;const go=()=>{if(pin)return showTip(pin);tip.classList.remove('on');if(tipEl)tipEl.removeAttribute('aria-describedby');tipEl=null;focG=-1};d?tipT=setTimeout(go,d):go()}
+{const S=$('#src'),row=e=>e.target.closest('.nr,.opn .s'),inside=n=>n&&n.closest&&(n.closest('#tip')||n.closest('.nr,.opn .s'));
 S.addEventListener('pointerover',e=>{if(e.pointerType==='mouse'){const x=row(e);x?showTip(x):hideTip(200)}});S.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hideTip(200)});
 tip.addEventListener('pointerenter',()=>clearTimeout(tipT));tip.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hideTip(200)});
-document.addEventListener('click',e=>{const x=e.target.closest&&row(e);if(x)x===tipEl&&innerWidth<=900?hideTip(0):showTip(x);else if(!e.target.closest('#tip'))hideTip(0)});
-S.addEventListener('keydown',e=>{const x=row(e);if(x&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showTip(x)}});addEventListener('keydown',e=>{if(e.key==='Escape')hideTip(0)})}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.tx'))return hideTip(0,1);const x=e.target.closest&&row(e);if(x){if(pin===x)hideTip(0,1);else{pin=x;showTip(x)}}else if(!(e.target===cvs&&dragged)&&!e.target.closest('#tip,#pzBtn,#shBtn,#shp,#fsBtn'))hideTip(0,1)});
+S.addEventListener('focusin',e=>{const x=row(e);if(x&&x.matches(':focus-visible'))showTip(x)});
+for(const b of [S,tip])b.addEventListener('focusout',e=>{if(!inside(e.relatedTarget)&&tipEl)hideTip(150)});
+// Enter goes into the evidence, to its links; Escape comes back to the row and closes
+S.addEventListener('keydown',e=>{const x=row(e);if(x&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pin=x;showTip(x);const l=tip.querySelector('a');if(l)l.focus()}});
+addEventListener('keydown',e=>{if(e.key!=='Escape'||!tipEl)return;const el=tipEl;if(tip.contains(document.activeElement))el.focus();hideTip(0,1)})}
 // hour of a past reading; past 20 h the day says more than the hour
 const readAt=t=>{const pt=lang==='pt',d=new Date(t);return Date.now()-d<20*3600e3?d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):d.toLocaleDateString(pt?'pt-BR':'en-US',{day:'numeric',month:'short'}).replace('.','').replace(' de ',' ')};
 // shipped with the page, used only if data/history.json does not load
 const HIST0={points:[{t:'2026-12-21T22:02:15Z',eq:39.2,net:{wiki:{ok:true,pc:69.58},sky:{ok:true,pc:6.43},gh:{ok:true,pc:26.8},nostr:{ok:true,pc:80.68},lemmy:{ok:true,pc:12.5}}}]};
 // a silent stream, or one whose share rounds to zero, shows its last hourly reading and when it was taken, never a zero or a dash
-function noEmpty(){const pt=lang==='pt',H=HIST&&HIST.points?HIST:Date.now()-start>2000?HIST0:null;if(!H)return;
+let pastAt='';
+function noEmpty(){if(paused)return;const pt=lang==='pt',H=HIST&&HIST.points?HIST:Date.now()-start>2000?HIST0:null;if(!H)return;
  const P=[...H.points].reverse(),F=v=>Number(v).toFixed(1).replace('.',pt?',':'.');
- for(const k of K5){const live=liveShare(...windowStats(k)),el=$('#s-'+k),past=q=>q.net&&q.net[k]&&q.net[k].ok&&!q.net[k].spike&&q.net[k].pc>=.05,p=live?null:P.find(past)||HIST0.points.find(past);el.classList.toggle('last',!live);
-  if(p){el.querySelector('.pc').innerHTML=F(p.net[k].pc)+'<i>%</i><em>'+readAt(p.t)+'</em>';el.querySelector('.bar b').style.width=Number(p.net[k].pc)+'%'}}
+ for(const k of K5){const live=!!reading(k),el=$('#s-'+k),past=q=>q.net&&q.net[k]&&q.net[k].ok&&!q.net[k].spike&&q.net[k].pc>=.05&&q.net[k].pc<99.95&&!(q.net[k].n<20),p=live?null:P.find(past)||HIST0.points.find(past);el.classList.toggle('last',!live);
+  if(p){S[k].past=p;rowPaint(el,p.net[k].pc,pt?'lido ':'read ',readAt(p.t))}}
  const al=$('#big .al'),d=$('#big p'),p=eqLive?null:P.find(p=>p.eq>=.05);
- if(p){$('#all').innerHTML=F(p.eq)+'<small>%</small>';al.textContent=t('atLeast')+(pt?', leitura de ':', read at ')+readAt(p.t);if(!d.dataset.past){d.dataset.past=1;d.textContent=pt?'da atividade pública veio de bots, na última hora medida.':'of public activity came from bots, in the last hour measured.'}}
+ pastAt=p?readAt(p.t):'';if(p){$('#all').innerHTML=F(p.eq)+'<small>%</small>';al.textContent=t('atLeast')+(pt?', leitura de ':', read at ')+readAt(p.t);if(!d.dataset.past){d.dataset.past=1;d.textContent=pt?'da atividade pública veio de bots, na última hora medida.':'of public activity came from bots, in the last hour measured.'}}
  else{al.textContent=t('atLeast');if(d.dataset.past){delete d.dataset.past;d.innerHTML=t('allDef')}}
  const e=$('#eps');e.style.display=e.textContent.startsWith('0 ')?'none':'';$('#brl').style.display=brSeen?'':'none'}
 setInterval(noEmpty,500);
 /* company totals turned into a pace, always marked as an estimate. Per second:
    TikTok 1.3B (19 Nov 2025) to 3B (10 Jul 2026) labeled videos; OpenAI 4B images a week; Deezer 90,000 AI tracks a day */
 const RATE=[[84,'vídeos ganharam selo de IA no TikTok','videos got an AI label on TikTok','TikTok, jul 2026','TikTok, Jul 2026','vídeos de IA no TikTok','AI videos on TikTok'],[6614,'imagens criadas com a OpenAI','images made with OpenAI','OpenAI, nov 2026','OpenAI, Nov 2026','imagens feitas na OpenAI','images made at OpenAI'],[1.04,'músicas de IA enviadas ao Deezer','AI songs sent to Deezer','Deezer, out 2026','Deezer, Oct 2026','músicas de IA no Deezer','AI songs on Deezer']];
-function since(){const s=(Date.now()-start)/1000;if(s<2)return;const pt=lang==='pt',x=RATE[Math.floor(s/9)%RATE.length],n='≈'+fmt(Math.round(x[0]*s));
+function since(){if(paused)return;const s=(Date.now()-start)/1000;if(s<2)return;const pt=lang==='pt',x=RATE[Math.floor(s/9)%RATE.length],n='≈'+fmt(Math.round(x[0]*s));
  $('#since').innerHTML=`<div class="nk">${pt?'Desde que você chegou':'Since you arrived'}</div><div class="sv"><b>${n}</b><span title="${pt?'estimativa':'estimate'}, ${x[pt?3:4]}">${x[pt?5:6]}</span></div>`;
  $('#sinceM').textContent=n+' '+(pt?x[5]+' com você aqui':x[6]+' since you came')}
 setInterval(since,250);
