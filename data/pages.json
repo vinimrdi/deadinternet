@@ -1,14 +1,14 @@
 {
  "/": {
-  "hash": "6d861fc7984e7507",
-  "lastmod": "2026-12-23"
+  "hash": "f73ac9559b736d91",
+  "lastmod": "2026-12-25"
  },
  "/pt/": {
   "hash": "a7f45b33223087e9",
   "lastmod": "2026-12-23"
  },
  "/how-much-of-the-internet-is-ai/": {
-  "hash": "2998c489dc0cec43",
+  "hash": "c4357ec211b2e467",
   "lastmod": "2026-12-25"
  },
  "/how-much-of-linkedin-is-ai/": {
@@ -20,8 +20,8 @@
   "lastmod": "2026-12-23"
  },
  "/how-much-of-x-is-ai/": {
-  "hash": "afd322a9c57876ee",
-  "lastmod": "2026-12-24"
+  "hash": "13f3aca149919699",
+  "lastmod": "2026-12-25"
  },
  "/how-much-of-medium-is-ai/": {
   "hash": "b5dcb3e5b38729dd",
@@ -36,11 +36,11 @@
   "lastmod": "2026-12-22"
  },
  "/bot-traffic/": {
-  "hash": "de441d0e01abfbab",
+  "hash": "78fb63a8aebab98b",
   "lastmod": "2026-12-25"
  },
  "/data/": {
-  "hash": "3f53741e632231c4",
+  "hash": "495dffeeb613c6a4",
   "lastmod": "2026-12-25"
  }
 }
