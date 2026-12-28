@@ -174,19 +174,27 @@ function files() {
   return { name: 'files', dur: 45, marks: [9, 16, 23, 31, 38], cfg: { dur: 45, tag: `DEAD INTERNET FILES · #${num}`, title: e.title, titleSize: 70, chips: CHIPS, pOff: (N + 4) % 9, cards: timeline(e.cards.map(({ cap, ...c }) => c), 45) }, caption };
 }
 
-/* ---------- sound: our own track "Dead Signal" (reels/audio, made by reels-track.py) + one thump per scene ---------- */
-const TRACK = path.join(ROOT, 'reels', 'audio', 'dead-signal.flac');
-function hits(file, dur, marks) {
+/* ---------- sound: low drone, soft ticks, one thump per scene (own synthesis) ---------- */
+function wav(file, dur, marks) {
   const sr = 44100, n = Math.floor(sr * dur), x = new Float32Array(n);
-  for (const m of marks) { const i = Math.floor(m * sr), L = Math.min(Math.floor(.6 * sr), n - i); for (let j = 0; j < L; j++) { const a = j / sr; x[i + j] += Math.sin(2 * Math.PI * (48 + 40 * Math.exp(-a / .05)) * a) * Math.exp(-a / .18) * .3 + Math.sin(2 * Math.PI * 880 * a) * Math.exp(-a / .25) * .05; } }
-  const buf = Buffer.alloc(44 + n * 2);
-  buf.write('RIFF', 0); buf.writeUInt32LE(36 + n * 2, 4); buf.write('WAVEfmt ', 8); buf.writeUInt32LE(16, 16); buf.writeUInt16LE(1, 20); buf.writeUInt16LE(1, 22);
-  buf.writeUInt32LE(sr, 24); buf.writeUInt32LE(sr * 2, 28); buf.writeUInt16LE(2, 32); buf.writeUInt16LE(16, 34); buf.write('data', 36); buf.writeUInt32LE(n * 2, 40);
-  for (let i = 0; i < n; i++) buf.writeInt16LE(Math.round(x[i] * 32767), 44 + i * 2);
+  let seed = 3; const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+  let lp = 0;
+  for (let i = 0; i < n; i++) {
+    const t = i / sr, lfo = .5 + .5 * Math.sin(2 * Math.PI * t / 7);
+    const d = Math.sin(2 * Math.PI * 55 * t) * .5 + Math.sin(2 * Math.PI * 82.41 * t + .3) * .25 * lfo + Math.sin(2 * Math.PI * 110.2 * t) * .12 + Math.sin(2 * Math.PI * 164.8 * t) * .05 * (1 - lfo);
+    lp += ((rnd() * 2 - 1) - lp) * .004;
+    x[i] = d * .22 + lp * 1.2 * (.4 + .6 * lfo);
+  }
+  for (let tt = 0; ;) { tt += .18 + rnd() * .52; const i = Math.floor(tt * sr), L = Math.floor(.03 * sr); if (i + L >= n) break; const f = [1800, 2400, 3100][Math.floor(rnd() * 3)], amp = .03 + rnd() * .04; for (let j = 0; j < L; j++) x[i + j] += Math.sin(2 * Math.PI * f * j / sr) * Math.exp(-j / (.004 * sr)) * amp; }
+  for (const m of marks) { const i = Math.floor(m * sr); let L = Math.floor(.6 * sr); if (i + L >= n) L = n - i - 1; for (let j = 0; j < L; j++) { const a = j / sr; x[i + j] += Math.sin(2 * Math.PI * (48 + 40 * Math.exp(-a / .05)) * a) * Math.exp(-a / .18) * .5 + Math.sin(2 * Math.PI * 880 * a) * Math.exp(-a / .25) * .04; } }
+  const fade = Math.floor(.3 * sr); for (let j = 0; j < fade; j++) { x[j] *= j / fade; x[n - 1 - j] *= j / fade; }
+  let mx = 0; for (const v of x) mx = Math.max(mx, Math.abs(v));
+  const buf = Buffer.alloc(44 + n * 4);
+  buf.write('RIFF', 0); buf.writeUInt32LE(36 + n * 4, 4); buf.write('WAVEfmt ', 8); buf.writeUInt32LE(16, 16); buf.writeUInt16LE(1, 20); buf.writeUInt16LE(2, 22);
+  buf.writeUInt32LE(sr, 24); buf.writeUInt32LE(sr * 4, 28); buf.writeUInt16LE(4, 32); buf.writeUInt16LE(16, 34); buf.write('data', 36); buf.writeUInt32LE(n * 4, 40);
+  for (let i = 0; i < n; i++) { const v = x[i] / mx * .7; buf.writeInt16LE(Math.round(v * 32767), 44 + i * 4); buf.writeInt16LE(Math.round(v * .98 * 32767), 46 + i * 4); }
   fs.writeFileSync(file, buf);
 }
-// Every video starts at the first second of the track, so all of them carry the same recording.
-const MIX = dur => `[1:a]atrim=0:${dur},afade=t=out:st=${dur - .4}:d=0.4[m];[2:a]aformat=channel_layouts=stereo[h];[m][h]amix=inputs=2:normalize=0,alimiter=limit=0.72:level=0[a]`;
 
 /* ---------- render ---------- */
 const TYPES = { '.html': 'text/html', '.ttf': 'font/ttf', '.js': 'text/javascript' };
@@ -221,8 +229,8 @@ for (const job of [daily(), files()]) {
   }
   if (errs.length) throw new Error(`${job.name}: ${errs.join(' | ')}`);
   await page.close();
-  hits(path.join(tmp, 'a.wav'), job.dur, job.marks);
-  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(tmp, 'f%05d.jpg'), '-i', TRACK, '-i', path.join(tmp, 'a.wav'), '-filter_complex', MIX(job.dur), '-map', '0:v', '-map', '[a]', '-c:v', 'libx264', '-crf', '19', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', path.join(OUT, base + '.mp4')]);
+  wav(path.join(tmp, 'a.wav'), job.dur, job.marks);
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(tmp, 'f%05d.jpg'), '-i', path.join(tmp, 'a.wav'), '-c:v', 'libx264', '-crf', '19', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', path.join(OUT, base + '.mp4')]);
   fs.copyFileSync(path.join(tmp, 'f00000.jpg'), path.join(OUT, base + '-cover.jpg'));
   fs.writeFileSync(path.join(OUT, base + '.txt'), job.caption + '\n');
   fs.rmSync(tmp, { recursive: true, force: true });
