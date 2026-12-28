@@ -22,6 +22,9 @@ const fmt = n => n.toLocaleString('en-US');
 
 /* ---------- live numbers from our own robots (skipped when missing or stale) ---------- */
 const LIVE = {};
+// Videos go out days after they are made, so every measurement carries its real date, never "today".
+const day = iso => new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+const DAY = iso => day(iso).toUpperCase();
 const fresh = (iso, h) => iso && (now - Date.parse(iso)) < h * 3600e3;
 {
   const x = read('xnotes.json');
@@ -29,27 +32,28 @@ const fresh = (iso, h) => iso && (now - Date.parse(iso)) < h * 3600e3;
     const y24 = x.months.filter(m => m.m.startsWith('2024'));
     const base = y24.reduce((a, m) => a + m.ai, 0) / y24.reduce((a, m) => a + m.n, 0) * 100;
     const r = x.last30.pc / base;
-    if (r > 1.2) LIVE.x = { k: 'num', pre0: 'X · LAST 30 DAYS', v: +r.toFixed(1), dec: 1, unit: '×', text: 'more Community Notes flag AI fakes than in 2024.', src: 'OUR DAILY CHECK · PUBLIC NOTES DATA', cap: `X: Community Notes flagging AI fakes are at ${r.toFixed(1)}x the 2024 rate (our daily check of X's public notes data).` };
+    const end = x.days?.at(-1)?.d || x.generated; // last day the notes data covers
+    if (r > 1.2) LIVE.x = { k: 'num', pre0: `X · 30 DAYS TO ${DAY(end)}`, v: +r.toFixed(1), dec: 1, unit: '×', text: 'more Community Notes flag AI fakes than in 2024.', src: 'OUR DAILY CHECK · PUBLIC NOTES DATA', cap: `X: Community Notes flagging AI fakes are at ${r.toFixed(1)}x the 2024 rate (our check of X's public notes data, 30 days to ${day(end)}).` };
   }
   const w = read('aiweb.json');
   if (w && w.latest && fresh(w.updated, 48)) {
     const L = w.latest;
-    LIVE.news = { k: 'num', pre0: 'NEWS · TODAY', pre: '~', v: Math.round(L.est), text: 'of fresh English news articles were written by AI.', src: `${L.n} ARTICLES · ${L.domains} SITES · OPEN DETECTOR`, cap: `News: about ${Math.round(L.est)}% of ${L.n} fresh English articles we checked today were written by AI (open detector, corrected for false alarms).` };
+    LIVE.news = { k: 'num', pre0: `NEWS · ${DAY(L.date)}`, pre: '~', v: Math.round(L.est), text: 'of fresh English news articles were written by AI.', src: `${L.n} ARTICLES · ${L.domains} SITES · OPEN DETECTOR`, cap: `News: about ${Math.round(L.est)}% of ${L.n} fresh English articles we checked on ${day(L.date)} were written by AI (open detector, corrected for false alarms).` };
   }
   const f = read('aifeed.json');
   if (f && f.models && fresh(f.generated, 72)) {
     const pc = Math.round(f.models.built / f.models.total * 100);
-    LIVE.hf = { k: 'num', pre0: 'AI FEEDING AI · 7 DAYS', v: pc, text: 'of new AI models were built from another AI model.', src: `HUGGING FACE · ${fmt(f.models.total)} NEW MODELS`, cap: `AI feeding AI: ${pc}% of the ${fmt(f.models.total)} new AI models on Hugging Face this week were built from another AI model.` };
+    LIVE.hf = { k: 'num', pre0: `AI FEEDING AI · 7 DAYS TO ${DAY(f.generated)}`, v: pc, text: 'of new AI models were built from another AI model.', src: `HUGGING FACE · ${fmt(f.models.total)} NEW MODELS`, cap: `AI feeding AI: ${pc}% of the ${fmt(f.models.total)} new AI models on Hugging Face in the 7 days to ${day(f.generated)} were built from another AI model.` };
   }
   const gh = read('ghagents.json');
   if (gh && gh.latest && fresh(gh.generated, 72)) {
     const pc = gh.latest.pc;
-    LIVE.gh = { k: 'num', pre0: 'GITHUB · YESTERDAY', v: +pc.toFixed(1), dec: 1, text: 'of new pull requests were opened by AI coding agents.', src: `${fmt(gh.latest.total)} PULL REQUESTS · A FLOOR`, cap: `GitHub: ${pc.toFixed(1)}% of yesterday's ${fmt(gh.latest.total)} new pull requests came from AI coding agents. A year ago: ${gh.yearAgo ? gh.yearAgo.pc.toFixed(1) : '?'}%.` };
+    LIVE.gh = { k: 'num', pre0: `GITHUB · ${DAY(gh.latest.d)}`, v: +pc.toFixed(1), dec: 1, text: 'of new pull requests were opened by AI coding agents.', src: `${fmt(gh.latest.total)} PULL REQUESTS · A FLOOR`, cap: `GitHub: ${pc.toFixed(1)}% of the ${fmt(gh.latest.total)} new pull requests opened on ${day(gh.latest.d)} came from AI coding agents. About a year earlier: ${gh.yearAgo ? gh.yearAgo.pc.toFixed(1) : '?'}%.` };
   }
   const st = read('signals.json')?.steam;
   const L = [st?.latest, ...(st?.days || []).slice().reverse()].find(r => r && r.n >= 200 && r.n <= r.of);
   if (L && fresh(L.d + 'T12:00:00Z', 96)) {
-    LIVE.steam = { k: 'num', pre0: 'STEAM · LAST 7 DAYS', v: +L.pc.toFixed(1), dec: 1, text: 'of new games say on their store page that they use AI.', src: `${fmt(L.n)} STORE PAGES · OUR DAILY CHECK`, cap: `Steam: ${L.pc.toFixed(1)}% of the games released in the 7 days to ${L.d} say on their store page that they use AI content (we read ${fmt(L.n)} of ${fmt(L.of)} pages).` };
+    LIVE.steam = { k: 'num', pre0: `STEAM · 7 DAYS TO ${DAY(L.d)}`, v: +L.pc.toFixed(1), dec: 1, text: 'of new games say on their store page that they use AI.', src: `${fmt(L.n)} STORE PAGES · OUR DAILY CHECK`, cap: `Steam: ${L.pc.toFixed(1)}% of the games released in the 7 days to ${day(L.d)} say on their store page that they use AI content (we read ${fmt(L.n)} of ${fmt(L.of)} pages).` };
   }
   const so = read('stackoverflow.json');
   if (so) LIVE.so = so;

@@ -41,6 +41,7 @@ Todo Reel gerado pelo robô segue estas regras. Elas estão no código do gerado
 
 ## 7. Honestidade
 - Todo número tem fonte e data na tela.
+- Medição nossa sai com a data real (ex.: Dec 28), na tela e na legenda. Nunca "today", "yesterday" ou "this week": o vídeo é publicado dias depois de gerado.
 - Nunca mostrar CLOSED, zero ou vazio. Plataforma sem número com fonte e data fica fora da fileira. Nunca inventamos número.
 - Os números são os mesmos da tela principal do site.
 - Os pontos seguem a fatia medida de cada rede, e a tela avisa que não são posts individuais.
