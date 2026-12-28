@@ -4,6 +4,11 @@ name: Reels (2 videos a day)
 # Woken once a day by keeper.yml (10 UTC); can also be run by hand.
 on:
   workflow_dispatch:
+    inputs:
+      redo:
+        description: Build today's two videos again and replace the ones already published today
+        type: boolean
+        default: false
   schedule:
     - cron: '20 10 * * *'
 permissions:
@@ -21,10 +26,11 @@ jobs:
         id: chk
         env:
           GH_TOKEN: ${{ github.token }}
+          REDO: ${{ inputs.redo }}
         run: |
           TAG="reels-$(date -u +%Y-%m-%d)"
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
-          if gh release view "$TAG" -R "${{ github.repository }}" >/dev/null 2>&1; then echo "exists=1" >> "$GITHUB_OUTPUT"; else echo "exists=0" >> "$GITHUB_OUTPUT"; fi
+          if gh release view "$TAG" -R "${{ github.repository }}" >/dev/null 2>&1; then echo "published=1" >> "$GITHUB_OUTPUT"; if [ "$REDO" = "true" ]; then echo "exists=0"; else echo "exists=1"; fi >> "$GITHUB_OUTPUT"; else echo "exists=0" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-node@v4
         if: steps.chk.outputs.exists == '0'
         with:
@@ -49,5 +55,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           DAY=$(node -e "console.log(require('./reels-out/manifest.json').day)")
+          if [ "${{ steps.chk.outputs.published }}" = "1" ]; then
+            gh release upload "${{ steps.chk.outputs.tag }}" reels-out/*.mp4 reels-out/*-cover.jpg reels-out/*.txt --clobber -R "${{ github.repository }}"
+            gh release edit "${{ steps.chk.outputs.tag }}" -R "${{ github.repository }}" --notes-file reels-out/NOTES.md
+            exit 0
+          fi
           gh release create "${{ steps.chk.outputs.tag }}" reels-out/*.mp4 reels-out/*-cover.jpg reels-out/*.txt \
             -R "${{ github.repository }}" --title "Reels · Day $DAY · $(date -u +%Y-%m-%d)" --notes-file reels-out/NOTES.md
