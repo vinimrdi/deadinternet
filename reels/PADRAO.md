@@ -52,3 +52,8 @@ Todo Reel gerado pelo robô segue estas regras. Elas estão no código do gerado
 
 ## 9. Reels acompanham o site
 - Sempre que o site ganhar dado novo, plataforma nova ou função nova que faça sentido em vídeo, o gerador dos Reels é atualizado junto, seguindo este padrão.
+
+## 10. Trilha
+- Três faixas aprovadas em 28/12/2026, em rodízio na ordem de publicação: Xenon Sentry, Resonance, Against Time. Day 8 abre com Xenon Sentry, Files 08 usa Resonance, Day 9 usa Against Time, Files 09 volta para Xenon Sentry, e assim por diante. Nunca repete em sequência.
+- Todas são CC BY 4.0. O crédito sai sozinho na legenda, acima das hashtags, e não pode ser apagado ao postar. Detalhes em `reels/audio/CREDITS.md`.
+- Não adicionar música da biblioteca do app e não registrar estas faixas em Content ID.
