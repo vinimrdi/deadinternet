@@ -255,7 +255,7 @@ function examplesPage() {
     desc: 'Shrimp Jesus, the AI band on Spotify, the bots that closed Digg. Documented cases behind the dead internet theory, with dates, sources and what each one proves.',
     updated: CS.checked,
     graph: [{ '@type': 'ItemList', '@id': SITE + url + '#list', name: 'Documented examples of the dead internet theory', numberOfItems: CASES.length, itemListElement: CASES.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c[1], url: `${SITE}${url}#case-${i + 1}` })) }],
-    body: `<div class="ans"><p>These ${many(CASES.length)} cases are documented, and anyone can check them. They show bots and AI passing as people on social networks, in music and in the press. They do not show that anyone planned it.</p></div>
+    body: `<div class="ans"><p>These ${many(CASES.length)} cases are documented, and anyone can check them. They show bots and AI passing as people on social networks, in music, in books and in the press. They do not show that anyone planned it.</p></div>
 ${CASES.map((c, i) => `<h2 id="case-${i + 1}">${c[1]}</h2>
 <p class="up">${c[0]}</p>
 <p>${c[2]}</p>
