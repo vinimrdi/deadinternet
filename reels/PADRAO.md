@@ -51,3 +51,9 @@ Todo Reel gerado pelo robô segue estas regras. Elas estão no código do gerado
 
 ## 9. Reels acompanham o site
 - Sempre que o site ganhar dado novo, plataforma nova ou função nova que faça sentido em vídeo, o gerador dos Reels é atualizado junto, seguindo este padrão.
+
+## 10. Trilha
+- Todo Reel sai com a faixa própria "Dead Signal" (`reels/audio/dead-signal.flac`), sempre a partir do segundo 0, para todos carregarem a mesma gravação. O gerador soma um baque curto em cada troca de cena.
+- A faixa é composição própria, sintetizada do zero por `scripts/reels-track.py`, sem amostras de terceiros. 120 BPM, 4/4, sem melodia. Todo corte de cena cai em meio segundo, ou seja, sempre em cima da batida. Cena nova segue essa regra.
+- Nunca trocar por música da biblioteca do Instagram ou do TikTok na hora de postar: o áudio próprio já está no arquivo.
+- Não regravar a faixa sem motivo: mudar o arquivo quebra a identidade do áudio do perfil.
