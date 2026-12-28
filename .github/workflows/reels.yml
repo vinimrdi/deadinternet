@@ -43,9 +43,9 @@ jobs:
           which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
           mkdir -p reels/fonts
           F=https://raw.githubusercontent.com/google/fonts/main/ofl
-          curl -sfL -o "reels/fonts/Newsreader[opsz,wght].ttf" "$F/newsreader/Newsreader%5Bopsz,wght%5D.ttf"
-          curl -sfL -o "reels/fonts/Newsreader-Italic[opsz,wght].ttf" "$F/newsreader/Newsreader-Italic%5Bopsz,wght%5D.ttf"
-          curl -sfL -o "reels/fonts/JetBrainsMono[wght].ttf" "$F/jetbrainsmono/JetBrainsMono%5Bwght%5D.ttf"
+          curl -sfL --retry 6 --retry-delay 5 --retry-all-errors -o "reels/fonts/Newsreader[opsz,wght].ttf" "$F/newsreader/Newsreader%5Bopsz,wght%5D.ttf"
+          curl -sfL --retry 6 --retry-delay 5 --retry-all-errors -o "reels/fonts/Newsreader-Italic[opsz,wght].ttf" "$F/newsreader/Newsreader-Italic%5Bopsz,wght%5D.ttf"
+          curl -sfL --retry 6 --retry-delay 5 --retry-all-errors -o "reels/fonts/JetBrainsMono[wght].ttf" "$F/jetbrainsmono/JetBrainsMono%5Bwght%5D.ttf"
       - name: Render today's two videos
         if: steps.chk.outputs.exists == '0'
         run: node scripts/reels.mjs reels-out
