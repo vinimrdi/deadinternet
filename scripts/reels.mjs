@@ -166,7 +166,7 @@ function files() {
       LIVE.hf ? { ...LIVE.hf } : { k: 'text', text: 'And more and more new AI is built _from other AI._', size: 60 },
       { k: 'text', text: 'Every AI post online becomes _training data_ for the next model.', size: 58 }, SAME, CLOSE],
       cap: 'A 2024 study in Nature trained AI on its own output, round after round. It got worse each time, then collapsed ("model collapse").\n\n' + (LIVE.hf ? LIVE.hf.cap : ''), tags: '#artificialintelligence' },
-    { title: 'The dead internet theory began as a *2021* forum post.', cards: [
+    { title: 'Dead internet theory began as a *2021* forum post.', cards: [
       { k: 'text', text: 'In 2021, an anonymous post claimed most of the internet was _bots talking to bots._', size: 56 },
       { k: 'text', text: 'It sounded crazy. _The Atlantic_ wrote about it that year.', size: 60 },
       { k: 'num', pre0: 'LINKEDIN · 2026', v: 42, text: 'of posts seen in feeds were written by AI.', src: 'GPTZERO · OCT 2026' },
