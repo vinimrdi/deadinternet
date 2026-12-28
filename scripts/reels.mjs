@@ -223,7 +223,7 @@ for (const job of [daily(), files()]) {
   if (errs.length) throw new Error(`${job.name}: ${errs.join(' | ')}`);
   await page.close();
   const track = trackFor(job.name);
-  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(tmp, 'f%05d.jpg'), '-i', path.join(ROOT, 'reels', 'audio', track.file), '-filter_complex', MIX(job.dur), '-map', '0:v', '-map', '[a]', '-c:v', 'libx264', '-crf', '19', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', path.join(OUT, base + '.mp4')]);
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(tmp, 'f%05d.jpg'), '-i', path.join(ROOT, 'reels', 'audio', track.file), '-filter_complex', MIX(job.dur), '-map', '0:v', '-map', '[a]', '-c:v', 'libx264', '-crf', '19', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-shortest', '-movflags', '+faststart', path.join(OUT, base + '.mp4')]);
   fs.copyFileSync(path.join(tmp, 'f00000.jpg'), path.join(OUT, base + '-cover.jpg'));
   fs.writeFileSync(path.join(OUT, base + '.txt'), withCredit(job.caption, track.credit) + '\n');
   fs.rmSync(tmp, { recursive: true, force: true });
