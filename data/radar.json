@@ -2,7 +2,7 @@
  "source": "Cloudflare Radar",
  "license": "CC BY-NC 4.0",
  "url": "https://radar.cloudflare.com",
- "generated": "2026-12-29T23:10:52.543Z",
+ "generated": "2026-12-29T23:45:17.449Z",
  "ok": 13,
  "fail": 0,
  "blocks": {
@@ -15,9 +15,9 @@
     "startTime": "2026-12-28T23:00:00Z",
     "endTime": "2026-12-29T23:00:00Z"
    },
-   "updated": "2026-12-29T22:35:00Z",
+   "updated": "2026-12-29T23:05:00Z",
    "confidence": null,
-   "fetched": "2026-12-29T23:10:43.422Z"
+   "fetched": "2026-12-29T23:45:07.159Z"
   },
   "traffic_world_prev_1d": {
    "data": {
@@ -28,22 +28,22 @@
     "startTime": "2026-12-21T23:00:00Z",
     "endTime": "2026-12-22T23:00:00Z"
    },
-   "updated": "2026-12-29T22:20:00Z",
+   "updated": "2026-12-29T23:05:00Z",
    "confidence": null,
-   "fetched": "2026-12-29T23:10:44.273Z"
+   "fetched": "2026-12-29T23:45:08.437Z"
   },
   "traffic_br_1d": {
    "data": {
-    "human": 75.060753,
-    "bot": 24.939247
+    "human": 75.028962,
+    "bot": 24.971038
    },
    "range": {
     "startTime": "2026-12-28T23:00:00Z",
     "endTime": "2026-12-29T23:00:00Z"
    },
-   "updated": "2026-12-29T22:35:00Z",
+   "updated": "2026-12-29T23:05:00Z",
    "confidence": null,
-   "fetched": "2026-12-29T23:10:45.005Z"
+   "fetched": "2026-12-29T23:45:08.907Z"
   },
   "traffic_us_1d": {
    "data": {
@@ -54,9 +54,9 @@
     "startTime": "2026-12-28T23:00:00Z",
     "endTime": "2026-12-29T23:00:00Z"
    },
-   "updated": "2026-12-29T22:20:00Z",
+   "updated": "2026-12-29T23:05:00Z",
    "confidence": null,
-   "fetched": "2026-12-29T23:10:46.011Z"
+   "fetched": "2026-12-29T23:45:09.463Z"
   },
   "ai_bots_7d": {
    "data": {
@@ -77,7 +77,7 @@
    },
    "updated": "2026-12-29T14:30:00Z",
    "confidence": null,
-   "fetched": "2026-12-29T23:10:50.388Z"
+   "fetched": "2026-12-29T23:45:14.050Z"
   },
   "ai_purpose_7d": {
    "data": {
@@ -93,7 +93,7 @@
    },
    "updated": "2026-12-29T14:30:00Z",
    "confidence": null,
-   "fetched": "2026-12-29T23:10:51.025Z"
+   "fetched": "2026-12-29T23:45:14.529Z"
   },
   "crawl_refer_7d": {
    "data": {
@@ -113,7 +113,7 @@
    },
    "updated": "2026-12-29T14:30:00Z",
    "confidence": null,
-   "fetched": "2026-12-29T23:10:51.500Z"
+   "fetched": "2026-12-29T23:45:16.376Z"
   },
   "ai_bots_all_7d": {
    "data": {
@@ -164,7 +164,7 @@
    },
    "updated": "2026-12-29T14:30:00Z",
    "confidence": null,
-   "fetched": "2026-12-29T23:10:52.023Z"
+   "fetched": "2026-12-29T23:45:16.875Z"
   },
   "genai_rank": {
    "data": {
@@ -201,46 +201,46 @@
    },
    "range": "2026-12-29",
    "updated": null,
-   "fetched": "2026-12-29T23:10:52.543Z"
+   "fetched": "2026-12-29T23:45:17.448Z"
   },
   "pages_world_1d": {
    "data": {
-    "bot": 60.713808,
-    "human": 39.286192
+    "bot": 60.720131,
+    "human": 39.279869
    },
    "range": {
     "startTime": "2026-12-28T23:00:00Z",
     "endTime": "2026-12-29T23:00:00Z"
    },
-   "updated": "2026-12-29T21:45:00Z",
+   "updated": "2026-12-29T22:30:00Z",
    "confidence": null,
-   "fetched": "2026-12-29T23:10:46.849Z"
+   "fetched": "2026-12-29T23:45:10.345Z"
   },
   "pages_br_1d": {
    "data": {
-    "human": 54.132818,
-    "bot": 45.867182
+    "human": 54.235783,
+    "bot": 45.764217
    },
    "range": {
     "startTime": "2026-12-28T23:00:00Z",
     "endTime": "2026-12-29T23:00:00Z"
    },
-   "updated": "2026-12-29T21:45:00Z",
+   "updated": "2026-12-29T22:15:00Z",
    "confidence": null,
-   "fetched": "2026-12-29T23:10:47.614Z"
+   "fetched": "2026-12-29T23:45:11.873Z"
   },
   "pages_us_1d": {
    "data": {
-    "bot": 74.515271,
-    "human": 25.484729
+    "bot": 74.457709,
+    "human": 25.542291
    },
    "range": {
     "startTime": "2026-12-28T23:00:00Z",
     "endTime": "2026-12-29T23:00:00Z"
    },
-   "updated": "2026-12-29T21:45:00Z",
+   "updated": "2026-12-29T22:15:00Z",
    "confidence": null,
-   "fetched": "2026-12-29T23:10:48.672Z"
+   "fetched": "2026-12-29T23:45:12.777Z"
   },
   "pages_weekly": {
    "data": [
@@ -385,8 +385,8 @@
      64.28
     ]
    ],
-   "updated": "2026-12-29T21:45:00Z",
-   "fetched": "2026-12-29T23:10:49.984Z"
+   "updated": "2026-12-29T22:30:00Z",
+   "fetched": "2026-12-29T23:45:13.345Z"
   }
  }
 }
