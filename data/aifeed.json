@@ -1,48 +1,48 @@
 {
  "source": "Hugging Face Hub public API",
  "window_days": 7,
- "generated": "2026-12-29T05:26:37.489Z",
+ "generated": "2026-12-29T13:27:43.082Z",
  "models": {
-  "total": 26020,
-  "built": 13300,
+  "total": 26320,
+  "built": 13457,
   "how": {
-   "quantized": 5429,
-   "finetune": 5251,
-   "adapter": 1998,
-   "merge": 573,
-   "drafter": 49
+   "finetune": 5323,
+   "drafter": 51,
+   "quantized": 5514,
+   "adapter": 1961,
+   "merge": 608
   },
   "family": {
-   "Qwen (Alibaba)": 4369,
-   "Llama (Meta)": 244,
-   "other": 6483,
-   "Gemma (Google)": 719,
-   "gpt-oss (OpenAI)": 153,
-   "Mistral": 329,
+   "other": 6568,
+   "Mistral": 340,
+   "Qwen (Alibaba)": 4407,
+   "Gemma (Google)": 703,
+   "Phi (Microsoft)": 144,
+   "Llama (Meta)": 279,
+   "DeepSeek": 215,
+   "SmolLM (HF)": 145,
+   "gpt-oss (OpenAI)": 154,
    "Nemotron (NVIDIA)": 355,
-   "DeepSeek": 223,
-   "SmolLM (HF)": 140,
-   "GLM (Zhipu)": 134,
-   "Phi (Microsoft)": 138,
-   "Kimi (Moonshot)": 11,
+   "Kimi (Moonshot)": 12,
+   "GLM (Zhipu)": 133,
    "Grok (xAI)": 2
   },
   "complete": true
  },
  "datasets": {
-  "total": 16445,
-  "synthetic": 1179,
+  "total": 16562,
+  "synthetic": 1154,
   "brand": {
+   "Alibaba (Qwen)": 421,
+   "Meta (Llama, Muse)": 88,
    "Google (Gemini, Gemma)": 50,
-   "Alibaba (Qwen)": 401,
+   "Anthropic (Claude)": 298,
+   "OpenAI (GPT, ChatGPT)": 65,
+   "DeepSeek": 31,
+   "Zhipu (GLM)": 11,
    "xAI (Grok)": 3,
-   "Meta (Llama, Muse)": 86,
    "Moonshot (Kimi)": 4,
-   "Zhipu (GLM)": 10,
-   "DeepSeek": 32,
-   "OpenAI (GPT, ChatGPT)": 64,
-   "Anthropic (Claude)": 299,
-   "Mistral": 11
+   "Mistral": 10
   },
   "complete": true
  },
@@ -112,10 +112,10 @@
   },
   {
    "d": "2026-12-29",
-   "models": 26020,
-   "built": 13300,
-   "datasets": 16445,
-   "synthetic": 1179
+   "models": 26320,
+   "built": 13457,
+   "datasets": 16562,
+   "synthetic": 1154
   }
  ]
 }
