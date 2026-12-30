@@ -2,22 +2,22 @@
  "source": "Cloudflare Radar",
  "license": "CC BY-NC 4.0",
  "url": "https://radar.cloudflare.com",
- "generated": "2026-12-30T06:05:16.164Z",
+ "generated": "2026-12-30T06:44:05.052Z",
  "ok": 13,
  "fail": 0,
  "blocks": {
   "traffic_world_1d": {
    "data": {
-    "human": 61.078949,
-    "bot": 38.921051
+    "human": 61.0624,
+    "bot": 38.9376
    },
    "range": {
     "startTime": "2026-12-29T06:00:00Z",
     "endTime": "2026-12-30T06:00:00Z"
    },
-   "updated": "2026-12-30T05:20:00Z",
+   "updated": "2026-12-30T06:05:00Z",
    "confidence": null,
-   "fetched": "2026-12-30T06:05:04.293Z"
+   "fetched": "2026-12-30T06:43:52.631Z"
   },
   "traffic_world_prev_1d": {
    "data": {
@@ -28,22 +28,22 @@
     "startTime": "2026-12-22T06:00:00Z",
     "endTime": "2026-12-23T06:00:00Z"
    },
-   "updated": "2026-12-30T05:35:00Z",
+   "updated": "2026-12-30T06:05:00Z",
    "confidence": null,
-   "fetched": "2026-12-30T06:05:06.679Z"
+   "fetched": "2026-12-30T06:43:53.638Z"
   },
   "traffic_br_1d": {
    "data": {
-    "human": 75.09082,
-    "bot": 24.90918
+    "human": 75.005632,
+    "bot": 24.994368
    },
    "range": {
     "startTime": "2026-12-29T06:00:00Z",
     "endTime": "2026-12-30T06:00:00Z"
    },
-   "updated": "2026-12-30T05:20:00Z",
+   "updated": "2026-12-30T06:05:00Z",
    "confidence": null,
-   "fetched": "2026-12-30T06:05:07.552Z"
+   "fetched": "2026-12-30T06:43:54.562Z"
   },
   "traffic_us_1d": {
    "data": {
@@ -54,9 +54,9 @@
     "startTime": "2026-12-29T06:00:00Z",
     "endTime": "2026-12-30T06:00:00Z"
    },
-   "updated": "2026-12-30T05:35:00Z",
+   "updated": "2026-12-30T06:05:00Z",
    "confidence": null,
-   "fetched": "2026-12-30T06:05:08.541Z"
+   "fetched": "2026-12-30T06:43:55.049Z"
   },
   "ai_bots_7d": {
    "data": {
@@ -77,7 +77,7 @@
    },
    "updated": "2026-12-29T21:30:00Z",
    "confidence": null,
-   "fetched": "2026-12-30T06:05:13.304Z"
+   "fetched": "2026-12-30T06:44:01.816Z"
   },
   "ai_purpose_7d": {
    "data": {
@@ -93,7 +93,7 @@
    },
    "updated": "2026-12-29T21:30:00Z",
    "confidence": null,
-   "fetched": "2026-12-30T06:05:14.213Z"
+   "fetched": "2026-12-30T06:44:02.394Z"
   },
   "crawl_refer_7d": {
    "data": {
@@ -113,7 +113,7 @@
    },
    "updated": "2026-12-29T21:30:00Z",
    "confidence": null,
-   "fetched": "2026-12-30T06:05:15.098Z"
+   "fetched": "2026-12-30T06:44:04.070Z"
   },
   "ai_bots_all_7d": {
    "data": {
@@ -164,7 +164,7 @@
    },
    "updated": "2026-12-29T21:30:00Z",
    "confidence": null,
-   "fetched": "2026-12-30T06:05:15.696Z"
+   "fetched": "2026-12-30T06:44:04.585Z"
   },
   "genai_rank": {
    "data": {
@@ -201,46 +201,46 @@
    },
    "range": "2026-12-30",
    "updated": null,
-   "fetched": "2026-12-30T06:05:16.163Z"
+   "fetched": "2026-12-30T06:44:05.052Z"
   },
   "pages_world_1d": {
    "data": {
-    "bot": 60.725084,
-    "human": 39.274916
+    "bot": 60.791526,
+    "human": 39.208474
    },
    "range": {
     "startTime": "2026-12-29T06:00:00Z",
     "endTime": "2026-12-30T06:00:00Z"
    },
-   "updated": "2026-12-30T04:45:00Z",
+   "updated": "2026-12-30T05:30:00Z",
    "confidence": null,
-   "fetched": "2026-12-30T06:05:09.905Z"
+   "fetched": "2026-12-30T06:43:56.187Z"
   },
   "pages_br_1d": {
    "data": {
-    "human": 54.180096,
-    "bot": 45.819904
+    "human": 54.068453,
+    "bot": 45.931547
    },
    "range": {
     "startTime": "2026-12-29T06:00:00Z",
     "endTime": "2026-12-30T06:00:00Z"
    },
-   "updated": "2026-12-30T04:45:00Z",
+   "updated": "2026-12-30T05:30:00Z",
    "confidence": null,
-   "fetched": "2026-12-30T06:05:10.989Z"
+   "fetched": "2026-12-30T06:43:56.905Z"
   },
   "pages_us_1d": {
    "data": {
-    "bot": 74.767353,
-    "human": 25.232647
+    "bot": 74.811605,
+    "human": 25.188395
    },
    "range": {
     "startTime": "2026-12-29T06:00:00Z",
     "endTime": "2026-12-30T06:00:00Z"
    },
-   "updated": "2026-12-30T04:45:00Z",
+   "updated": "2026-12-30T05:30:00Z",
    "confidence": null,
-   "fetched": "2026-12-30T06:05:12.364Z"
+   "fetched": "2026-12-30T06:43:57.663Z"
   },
   "pages_weekly": {
    "data": [
@@ -385,8 +385,8 @@
      64.28
     ]
    ],
-   "updated": "2026-12-30T04:45:00Z",
-   "fetched": "2026-12-30T06:05:12.912Z"
+   "updated": "2026-12-30T05:30:00Z",
+   "fetched": "2026-12-30T06:44:01.255Z"
   }
  }
 }
