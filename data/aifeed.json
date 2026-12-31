@@ -1,48 +1,50 @@
 {
  "source": "Hugging Face Hub public API",
  "window_days": 7,
- "generated": "2026-12-30T12:44:35.704Z",
+ "generated": "2026-12-31T05:43:39.853Z",
  "models": {
-  "total": 26289,
-  "built": 13465,
+  "total": 26631,
+  "built": 13486,
   "how": {
-   "finetune": 5339,
-   "quantized": 5613,
-   "adapter": 1870,
-   "merge": 603,
-   "drafter": 40
+   "finetune": 5363,
+   "quantized": 5655,
+   "adapter": 1831,
+   "drafter": 53,
+   "merge": 582,
+   "https": 1,
+   "javascript": 1
   },
   "family": {
-   "gpt-oss (OpenAI)": 161,
-   "other": 6702,
-   "Qwen (Alibaba)": 4330,
-   "Llama (Meta)": 250,
-   "Gemma (Google)": 704,
-   "DeepSeek": 213,
-   "Mistral": 334,
-   "Nemotron (NVIDIA)": 339,
-   "SmolLM (HF)": 147,
-   "Phi (Microsoft)": 124,
-   "GLM (Zhipu)": 143,
-   "Kimi (Moonshot)": 15,
-   "Grok (xAI)": 3
+   "Qwen (Alibaba)": 4269,
+   "Gemma (Google)": 743,
+   "other": 6839,
+   "Mistral": 339,
+   "gpt-oss (OpenAI)": 150,
+   "GLM (Zhipu)": 111,
+   "Nemotron (NVIDIA)": 317,
+   "Phi (Microsoft)": 128,
+   "DeepSeek": 201,
+   "Llama (Meta)": 236,
+   "SmolLM (HF)": 137,
+   "Grok (xAI)": 2,
+   "Kimi (Moonshot)": 14
   },
   "complete": true
  },
  "datasets": {
-  "total": 17926,
-  "synthetic": 1509,
+  "total": 18567,
+  "synthetic": 1481,
   "brand": {
-   "DeepSeek": 49,
-   "Alibaba (Qwen)": 429,
-   "Anthropic (Claude)": 358,
-   "Google (Gemini, Gemma)": 63,
-   "OpenAI (GPT, ChatGPT)": 71,
-   "Moonshot (Kimi)": 10,
+   "Alibaba (Qwen)": 450,
+   "Anthropic (Claude)": 351,
+   "Google (Gemini, Gemma)": 60,
+   "Meta (Llama, Muse)": 88,
    "Mistral": 13,
-   "Meta (Llama, Muse)": 89,
+   "DeepSeek": 48,
+   "OpenAI (GPT, ChatGPT)": 64,
+   "Moonshot (Kimi)": 10,
    "Zhipu (GLM)": 13,
-   "xAI (Grok)": 3
+   "xAI (Grok)": 1
   },
   "complete": true
  },
@@ -123,6 +125,13 @@
    "built": 13465,
    "datasets": 17926,
    "synthetic": 1509
+  },
+  {
+   "d": "2026-12-31",
+   "models": 26631,
+   "built": 13486,
+   "datasets": 18567,
+   "synthetic": 1481
   }
  ]
 }
