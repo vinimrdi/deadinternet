@@ -1,95 +1,95 @@
 {
- "generated": "2026-12-31T20:30:30.949Z",
+ "generated": "2026-12-31T21:01:45.806Z",
  "note": "Said by the companies themselves. Titles and quotes are word for word.",
  "sources": {
   "OpenAI": {
    "url": "https://openai.com/news/rss.xml",
    "ok": true,
-   "last_ok": "2026-12-31T20:30:30.949Z",
+   "last_ok": "2026-12-31T21:01:45.806Z",
    "posts_read": 1492
   },
   "Anthropic": {
    "url": "https://www.anthropic.com/sitemap.xml",
    "ok": true,
-   "last_ok": "2026-12-31T20:30:30.949Z",
+   "last_ok": "2026-12-31T21:01:45.806Z",
    "posts_read": 531
   },
   "Google DeepMind": {
    "url": "https://deepmind.google/blog/rss.xml",
    "ok": true,
-   "last_ok": "2026-12-31T20:30:30.949Z",
+   "last_ok": "2026-12-31T21:01:45.806Z",
    "posts_read": 100
   },
   "Google": {
    "url": "https://blog.google/innovation-and-ai/technology/ai/rss/",
    "ok": true,
-   "last_ok": "2026-12-31T20:30:30.949Z",
+   "last_ok": "2026-12-31T21:01:45.806Z",
    "posts_read": 20
   },
   "Meta": {
    "url": "https://about.fb.com/news/feed/",
    "ok": true,
-   "last_ok": "2026-12-31T20:30:30.949Z",
+   "last_ok": "2026-12-31T21:01:45.806Z",
    "posts_read": 10
   },
   "Meta AI": {
    "url": "https://ai.meta.com/blog/",
    "ok": true,
-   "last_ok": "2026-12-31T20:30:30.949Z",
+   "last_ok": "2026-12-31T21:01:45.806Z",
    "posts_read": 10
   },
   "Microsoft": {
    "url": "https://blogs.microsoft.com/feed/",
    "ok": true,
-   "last_ok": "2026-12-31T20:30:30.949Z",
+   "last_ok": "2026-12-31T21:01:45.806Z",
    "posts_read": 10
   },
   "xAI": {
    "url": "https://spacexsi.com/sitemap.xml",
    "ok": true,
-   "last_ok": "2026-12-31T20:30:30.949Z",
-   "posts_read": 17
+   "last_ok": "2026-12-31T21:01:45.806Z",
+   "posts_read": 18
   },
   "Mistral": {
    "url": "https://mistral.ai/news/rss",
    "ok": true,
-   "last_ok": "2026-12-31T20:30:30.949Z",
+   "last_ok": "2026-12-31T21:01:45.806Z",
    "posts_read": 101
   },
   "NVIDIA": {
    "url": "https://blogs.nvidia.com/feed/",
    "ok": true,
-   "last_ok": "2026-12-31T20:30:30.949Z",
+   "last_ok": "2026-12-31T21:01:45.806Z",
    "posts_read": 18
   },
   "Hugging Face": {
    "url": "https://huggingface.co/blog/feed.xml",
    "ok": true,
-   "last_ok": "2026-12-31T20:30:30.949Z",
+   "last_ok": "2026-12-31T21:01:45.806Z",
    "posts_read": 100
   },
   "ElevenLabs": {
    "url": "https://elevenlabs.io/blog/rss.xml",
    "ok": true,
-   "last_ok": "2026-12-31T20:30:30.949Z",
+   "last_ok": "2026-12-31T21:01:45.806Z",
    "posts_read": 50
   },
   "Suno": {
    "url": "https://suno.com/blog/rss.xml",
    "ok": true,
-   "last_ok": "2026-12-31T20:30:30.949Z",
+   "last_ok": "2026-12-31T21:01:45.806Z",
    "posts_read": 50
   },
   "Stability AI": {
    "url": "https://stability.ai/sitemap.xml",
    "ok": true,
-   "last_ok": "2026-12-31T20:30:30.949Z",
+   "last_ok": "2026-12-31T21:01:45.806Z",
    "posts_read": 13
   },
   "DeepSeek": {
    "url": "https://api-docs.deepseek.com/sitemap.xml",
    "ok": true,
-   "last_ok": "2026-12-31T20:30:30.949Z",
+   "last_ok": "2026-12-31T21:01:45.806Z",
    "posts_read": 15
   }
  },
@@ -298,6 +298,7 @@
   "https://spacexsi.com/news/grok-4-6-microsoft-foundry",
   "https://spacexsi.com/news/grok-4-6-vertex-ai",
   "https://spacexsi.com/news/grok-4-7",
+  "https://spacexsi.com/news/grok-5",
   "https://spacexsi.com/news/grok-amazon-bedrock",
   "https://spacexsi.com/news/grok-databricks",
   "https://spacexsi.com/news/grok-github-copilot",
