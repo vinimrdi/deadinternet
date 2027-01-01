@@ -2,7 +2,7 @@
  "source": "Cloudflare Radar",
  "license": "CC BY-NC 4.0",
  "url": "https://radar.cloudflare.com",
- "generated": "2027-01-01T08:20:10.709Z",
+ "generated": "2027-01-01T08:30:49.695Z",
  "ok": 13,
  "fail": 0,
  "blocks": {
@@ -15,9 +15,9 @@
     "startTime": "2026-12-31T08:00:00Z",
     "endTime": "2027-01-01T08:00:00Z"
    },
-   "updated": "2027-01-01T07:35:00Z",
+   "updated": "2027-01-01T07:50:00Z",
    "confidence": null,
-   "fetched": "2027-01-01T08:19:59.863Z"
+   "fetched": "2027-01-01T08:30:42.762Z"
   },
   "traffic_world_prev_1d": {
    "data": {
@@ -28,9 +28,9 @@
     "startTime": "2026-12-24T08:00:00Z",
     "endTime": "2026-12-25T08:00:00Z"
    },
-   "updated": "2027-01-01T07:35:00Z",
+   "updated": "2027-01-01T07:50:00Z",
    "confidence": null,
-   "fetched": "2027-01-01T08:20:00.637Z"
+   "fetched": "2027-01-01T08:30:43.283Z"
   },
   "traffic_br_1d": {
    "data": {
@@ -41,9 +41,9 @@
     "startTime": "2026-12-31T08:00:00Z",
     "endTime": "2027-01-01T08:00:00Z"
    },
-   "updated": "2027-01-01T07:35:00Z",
+   "updated": "2027-01-01T07:50:00Z",
    "confidence": null,
-   "fetched": "2027-01-01T08:20:01.288Z"
+   "fetched": "2027-01-01T08:30:43.754Z"
   },
   "traffic_us_1d": {
    "data": {
@@ -54,9 +54,9 @@
     "startTime": "2026-12-31T08:00:00Z",
     "endTime": "2027-01-01T08:00:00Z"
    },
-   "updated": "2027-01-01T07:35:00Z",
+   "updated": "2027-01-01T07:50:00Z",
    "confidence": null,
-   "fetched": "2027-01-01T08:20:01.961Z"
+   "fetched": "2027-01-01T08:30:44.337Z"
   },
   "ai_bots_7d": {
    "data": {
@@ -77,15 +77,15 @@
    },
    "updated": "2026-12-31T23:30:00Z",
    "confidence": null,
-   "fetched": "2027-01-01T08:20:07.894Z"
+   "fetched": "2027-01-01T08:30:47.897Z"
   },
   "ai_purpose_7d": {
    "data": {
-    "Mixed Purpose": 46.609874,
-    "Training": 42.30697,
-    "Search": 9.713102,
-    "User Action": 1.040931,
-    "Undeclared": 0.329123
+    "Mixed Purpose": 46.49151,
+    "Training": 42.402959,
+    "Search": 9.730359,
+    "User Action": 1.043871,
+    "Undeclared": 0.331302
    },
    "range": {
     "startTime": "2026-12-25T08:00:00Z",
@@ -93,7 +93,7 @@
    },
    "updated": "2026-12-31T23:30:00Z",
    "confidence": null,
-   "fetched": "2027-01-01T08:20:08.243Z"
+   "fetched": "2027-01-01T08:30:48.362Z"
   },
   "crawl_refer_7d": {
    "data": {
@@ -113,7 +113,7 @@
    },
    "updated": "2026-12-31T23:30:00Z",
    "confidence": null,
-   "fetched": "2027-01-01T08:20:09.549Z"
+   "fetched": "2027-01-01T08:30:48.930Z"
   },
   "ai_bots_all_7d": {
    "data": {
@@ -164,7 +164,7 @@
    },
    "updated": "2026-12-31T23:30:00Z",
    "confidence": null,
-   "fetched": "2027-01-01T08:20:10.019Z"
+   "fetched": "2027-01-01T08:30:49.219Z"
   },
   "genai_rank": {
    "data": {
@@ -201,7 +201,7 @@
    },
    "range": "2027-01-01",
    "updated": null,
-   "fetched": "2027-01-01T08:20:10.709Z"
+   "fetched": "2027-01-01T08:30:49.695Z"
   },
   "pages_world_1d": {
    "data": {
@@ -212,14 +212,14 @@
     "startTime": "2026-12-31T08:00:00Z",
     "endTime": "2027-01-01T08:00:00Z"
    },
-   "updated": "2027-01-01T07:00:00Z",
+   "updated": "2027-01-01T07:15:00Z",
    "confidence": null,
-   "fetched": "2027-01-01T08:20:03.889Z"
+   "fetched": "2027-01-01T08:30:44.970Z"
   },
   "pages_br_1d": {
    "data": {
-    "bot": 52.928727,
-    "human": 47.071273
+    "bot": 53.035221,
+    "human": 46.964779
    },
    "range": {
     "startTime": "2026-12-31T08:00:00Z",
@@ -227,12 +227,12 @@
    },
    "updated": "2027-01-01T07:00:00Z",
    "confidence": null,
-   "fetched": "2027-01-01T08:20:04.535Z"
+   "fetched": "2027-01-01T08:30:45.689Z"
   },
   "pages_us_1d": {
    "data": {
-    "bot": 76.869536,
-    "human": 23.130464
+    "bot": 76.918848,
+    "human": 23.081152
    },
    "range": {
     "startTime": "2026-12-31T08:00:00Z",
@@ -240,7 +240,7 @@
    },
    "updated": "2027-01-01T07:00:00Z",
    "confidence": null,
-   "fetched": "2027-01-01T08:20:05.879Z"
+   "fetched": "2027-01-01T08:30:46.381Z"
   },
   "pages_weekly": {
    "data": [
@@ -385,8 +385,8 @@
      64.28
     ]
    ],
-   "updated": "2027-01-01T07:00:00Z",
-   "fetched": "2027-01-01T08:20:07.479Z"
+   "updated": "2027-01-01T07:15:00Z",
+   "fetched": "2027-01-01T08:30:47.175Z"
   }
  }
 }
