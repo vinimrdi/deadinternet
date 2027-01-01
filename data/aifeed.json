@@ -1,50 +1,51 @@
 {
  "source": "Hugging Face Hub public API",
  "window_days": 7,
- "generated": "2026-12-31T12:59:28.999Z",
+ "generated": "2027-01-01T05:22:37.270Z",
  "models": {
-  "total": 26779,
-  "built": 13389,
+  "total": 27134,
+  "built": 13317,
   "how": {
-   "drafter": 54,
-   "quantized": 5583,
-   "finetune": 5307,
-   "adapter": 1858,
-   "merge": 585,
+   "quantized": 5565,
+   "finetune": 5269,
+   "adapter": 1846,
+   "derived": 1,
+   "merge": 582,
+   "drafter": 52,
    "https": 1,
    "javascript": 1
   },
   "family": {
-   "other": 6796,
-   "Qwen (Alibaba)": 4255,
-   "SmolLM (HF)": 135,
-   "Gemma (Google)": 714,
-   "DeepSeek": 200,
+   "other": 6830,
+   "Qwen (Alibaba)": 4183,
+   "DeepSeek": 198,
+   "Mistral": 301,
+   "Nemotron (NVIDIA)": 324,
+   "GLM (Zhipu)": 100,
+   "Gemma (Google)": 709,
+   "SmolLM (HF)": 124,
    "gpt-oss (OpenAI)": 153,
-   "Nemotron (NVIDIA)": 321,
-   "Mistral": 326,
-   "Phi (Microsoft)": 127,
-   "GLM (Zhipu)": 111,
-   "Llama (Meta)": 235,
-   "Grok (xAI)": 2,
-   "Kimi (Moonshot)": 14
+   "Llama (Meta)": 253,
+   "Phi (Microsoft)": 125,
+   "Kimi (Moonshot)": 15,
+   "Grok (xAI)": 2
   },
   "complete": true
  },
  "datasets": {
-  "total": 19359,
-  "synthetic": 1643,
+  "total": 20005,
+  "synthetic": 1594,
   "brand": {
-   "Meta (Llama, Muse)": 79,
-   "Moonshot (Kimi)": 11,
-   "Google (Gemini, Gemma)": 65,
-   "Alibaba (Qwen)": 457,
-   "Anthropic (Claude)": 400,
-   "OpenAI (GPT, ChatGPT)": 63,
-   "Mistral": 13,
-   "DeepSeek": 46,
-   "Zhipu (GLM)": 14,
-   "xAI (Grok)": 1
+   "Google (Gemini, Gemma)": 64,
+   "Alibaba (Qwen)": 471,
+   "Zhipu (GLM)": 13,
+   "Meta (Llama, Muse)": 60,
+   "xAI (Grok)": 2,
+   "Anthropic (Claude)": 348,
+   "DeepSeek": 41,
+   "Moonshot (Kimi)": 10,
+   "OpenAI (GPT, ChatGPT)": 53,
+   "Mistral": 11
   },
   "complete": true
  },
@@ -132,6 +133,13 @@
    "built": 13389,
    "datasets": 19359,
    "synthetic": 1643
+  },
+  {
+   "d": "2027-01-01",
+   "models": 27134,
+   "built": 13317,
+   "datasets": 20005,
+   "synthetic": 1594
   }
  ]
 }
